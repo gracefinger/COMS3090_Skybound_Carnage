@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="bbef8b09-e88f-4b73-8399-692587c3357c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/Readme.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application.java" beforeDir="false" afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/src/main/java/coms309/Application.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WelcomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/tutorials-springboot_unit1_1_helloworld/helloworld/src/main/java/coms309/WelcomeController.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="2bgVQicYUxQgCNKSjwbclvruNlX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "U:/COMS309/mk1_5/Experiments/Sofi/experiment1/tutorials-springboot_unit1_1_helloworld"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bbef8b09-e88f-4b73-8399-692587c3357c" name="Changes" comment="" />
+      <created>1706636697533</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1706636697533</updated>
+    </task>
+    <servers />
+  </component>
+</project>
