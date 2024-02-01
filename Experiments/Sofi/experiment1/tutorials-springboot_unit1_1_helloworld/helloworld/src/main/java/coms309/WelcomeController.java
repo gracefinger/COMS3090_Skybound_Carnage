@@ -9,11 +9,11 @@ class WelcomeController {
 
     @GetMapping("/")
     public String welcome() {
-        return "Hello and welcome to COMS 309, my name is Sofi and I am a student";
+        return "Hello and welcome to Skybound Slaughter. Your mission is to reach the top of the building, now that won't be an easy quest. There are monster in every floor stopping anyone who faces them. Defeat them and get stronger. You can not fail, the world needs you.";
     }
 
     @GetMapping("/{name}")
     public String welcome(@PathVariable String name) {
-        return "Hello and welcome to COMS 309: " + name + "I am in this class too, nice to meet you:)";
+        return "Hello and welcome to Skybound Slaughter " + name + ". Your mission is to reach the top of the building, now that won't be an easy quest. There are monster in every floor stopping anyone who faces them. Defeat them and get stronger. You can not fail, the world needs you.";
     }
 }
