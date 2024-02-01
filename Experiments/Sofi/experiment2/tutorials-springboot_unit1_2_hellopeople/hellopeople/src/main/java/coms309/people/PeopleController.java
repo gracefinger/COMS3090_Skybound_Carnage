@@ -74,7 +74,7 @@ public class PeopleController {
     @PutMapping("/people/{firstName}")
     public Person updatePerson(@PathVariable String firstName, Person p) {
         peopleList.replace(firstName, p);
-        return peopleList.get(firstName);
+        return ppeopleList.get(firstName);
     }
 
     // THIS IS THE DELETE OPERATION
