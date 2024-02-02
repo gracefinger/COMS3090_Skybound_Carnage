@@ -7,3 +7,35 @@
 
 # ignore ALL files in ANY directory named temp
 temp/
+
+#built application files
+*.apk
+*.ap_
+
+#files for the dex VM
+*.dex
+
+#Java class files
+*.class
+
+#generated files
+bin/
+gen/
+
+#local config file (sdk path, etc.)
+local.properties
+
+#windows thumbnail db
+Thumbs.db
+
+#Android Studio
+*.iml
+#idea/workspace.xml - remove # and delete if necessary
+.gradle
+.navigation
+captures/
+output.json
+
+#NDK
+obj/
+.externalNativeBuild
