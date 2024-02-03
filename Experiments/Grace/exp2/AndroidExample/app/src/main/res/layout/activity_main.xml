@@ -5,17 +5,20 @@
     tools:context=".MainActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/pastel_green">
+
+<!--    I added this color to use as the background for the main activity-->
 
     <TextView
         android:id="@+id/main_msg_txt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Intent Example"
+        android:text="Buttons!"
         android:layout_gravity="center"
         android:layout_marginTop="200dp"
         android:textSize="30dp"
-        android:textColor="#3F51B5">
+        android:textColor="#555555">
     </TextView>
 
     <Button
@@ -24,7 +27,18 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="100dp"
         android:layout_gravity="center"
-        android:text="To the Counter Activity"
+        android:text="Counting"
+        android:textSize="20sp"
+        android:textColor="#ffffff">
+    </Button>
+
+    <Button
+        android:id="@+id/main_punching_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="100dp"
+        android:layout_gravity="center"
+        android:text="Punching Bag"
         android:textSize="20sp"
         android:textColor="#ffffff">
     </Button>
