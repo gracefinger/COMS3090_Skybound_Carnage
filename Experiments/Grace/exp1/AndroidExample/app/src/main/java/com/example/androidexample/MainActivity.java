@@ -12,16 +12,27 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView messageText;   // define message textview variable
+    // define message textview variables
+    private TextView messageText1;
+    private TextView messageText2;
+    private TextView messageText3;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);             // link to Main activity XML
+        // link to Main activity XML
+        setContentView(R.layout.activity_main);
 
         /* initialize UI elements */
-        messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        messageText.setText("HELLO WORLD!");
+        // link to message textview in the Main activity XML
+        messageText1 = findViewById(R.id.main_msg_txt);
+        messageText1.setText("Hey there!");
+
+        messageText2 = findViewById(R.id.main_msg_txt2);
+        messageText2.setText("How are you?");
+
+        messageText3 = findViewById(R.id.main_msg_txt3);
+        messageText3.setText("I hope you have a great day!");
     }
 }
