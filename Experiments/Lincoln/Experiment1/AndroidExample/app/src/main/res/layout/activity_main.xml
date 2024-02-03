@@ -5,8 +5,16 @@
     tools:context=".MainActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#808080">
 
+    <!--Changed "android:background" above to make screen gray.
+        Used Three textview blocks to create the three lines of text.
+        First textview block: Used the defaults, changed the code color
+        in the MainActivity.java file
+        Second textview block: Changed size, bold and italicized it.
+        Third textview block: Just changed fonts as well, once again
+        edited text in MainActivity.java file-->
     <TextView
         android:id="@+id/main_msg_txt"
         android:layout_width="wrap_content"
@@ -14,8 +22,29 @@
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="50dp"
-        android:textSize="50dp"
+        android:textSize="30sp"
         android:textColor="#000000" >
+    </TextView>
+
+    <TextView
+        android:id="@+id/main_msg_txt2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="50dp"
+        android:textStyle="bold|italic"
+        android:textSize="40sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/main_msg_txt3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="100dp"
+        android:layout_marginBottom="50dp"
+        android:textSize="30sp">
     </TextView>
 
 </androidx.appcompat.widget.LinearLayoutCompat>
