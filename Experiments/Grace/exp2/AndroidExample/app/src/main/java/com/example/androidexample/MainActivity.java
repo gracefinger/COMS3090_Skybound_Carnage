@@ -12,9 +12,16 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
+    //In this experiment, I kept the counting activity as is, but I added another
+    //activity in which you are prompted to "punch" someone. There is a button
+    //to punch them, in which the app responds by saying "Ouch, that hurt."
+    //The next button I added is to apologize, in which the app responds
+    //by forgiving you. Finally, you can return to the main screen with
+    //the third button.
+
     private TextView messageText;     // define message textview variable
     private Button counterButton;     // define counter button variable
-    private Button punchButton;       //define punch button variable
+    private Button punchButton;       // I added this punch button variable
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -7,7 +7,6 @@
     android:layout_width="match_parent"
     android:orientation="vertical"
     android:background="@color/pastel_green">
-
 <!--    I added this color to use as the background for the main activity-->
 
     <TextView

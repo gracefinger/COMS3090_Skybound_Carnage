@@ -34,7 +34,7 @@ public class PunchingBagActivity extends AppCompatActivity {
         /* when apology btn is pressed, message forgives user */
         apologyBtn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) { punchText.setText("That's okay. I forgive you. :)");
+            public void onClick(View v) { punchText.setText("I forgive you. :)");
             }
         });
 
