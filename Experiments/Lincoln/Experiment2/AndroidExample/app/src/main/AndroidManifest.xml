@@ -24,6 +24,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".SideActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HaveFun"
+            android:exported="false" />
+
     </application>
 
 </manifest>

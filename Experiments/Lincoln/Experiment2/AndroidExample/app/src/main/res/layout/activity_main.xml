@@ -5,28 +5,64 @@
     tools:context=".MainActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
+    android:background="#FF0000"
     android:orientation="vertical">
 
+    <!--Used for the "Skybound" word on the opening screen-->
+    <TextView
+        android:id="@+id/skybound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Skybound"
+        android:layout_gravity="center"
+        android:layout_marginTop="100dp"
+        android:textSize="50dp"
+        android:textColor="#000000">
+    </TextView>
+
+    <!--Used for the "Carnage" word on the opening screen-->
+    <TextView
+        android:id="@+id/carnage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Carnage"
+        android:layout_gravity="center"
+        android:textSize="40dp"
+        android:textColor="#000000">
+    </TextView>
+
+    <!--Used for the "prepare for chaos" and user count messages-->
     <TextView
         android:id="@+id/main_msg_txt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Intent Example"
         android:layout_gravity="center"
         android:layout_marginTop="200dp"
         android:textSize="30dp"
         android:textColor="#3F51B5">
     </TextView>
 
+    <!--Used for the "have fun" and difficulty messages-->
+    <TextView
+        android:id="@+id/sideText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:textSize="30dp"
+        android:textColor="#3F51B5">
+    </TextView>
+
+    <!--Used for the play button that advances you to the next activity/screen-->
     <Button
         android:id="@+id/main_counter_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="100dp"
         android:layout_gravity="center"
-        android:text="To the Counter Activity"
+        android:text="Play!"
         android:textSize="20sp"
-        android:textColor="#ffffff">
+        android:textColor="#000000">
     </Button>
 
 </androidx.appcompat.widget.LinearLayoutCompat>
