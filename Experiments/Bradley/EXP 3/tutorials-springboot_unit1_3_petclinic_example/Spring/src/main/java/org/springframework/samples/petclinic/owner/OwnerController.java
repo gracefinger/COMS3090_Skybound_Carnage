@@ -72,9 +72,12 @@ class OwnerController {
         Optional<Owners> results = ownersRepository.findById(id);
         return results;
     }
-    @PutMapping("/people/{ownerId}")
+    @PutMapping("/owners/{ownerId}")
     public Optional<Owners> updateOwner(@PathVariable("ownerId") int id, @RequestBody Owners oN) {
-        ownersRepository.save(oN);
+        ownersRepository.getReferenceById(id).setFirstName(oN.getFirstName());
+        ownersRepository.getReferenceById(id).setLastName(oN.getLastName());
+        ownersRepository.getReferenceById(id).setAddress(oN.getAddress());
+        ownersRepository.getReferenceById(id).setTelephone(oN.getTelephone());
         return ownersRepository.findById(id);
     }
 }
