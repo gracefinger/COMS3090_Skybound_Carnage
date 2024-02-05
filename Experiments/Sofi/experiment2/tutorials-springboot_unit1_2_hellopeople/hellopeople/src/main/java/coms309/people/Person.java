@@ -11,7 +11,7 @@ public class Person {
 
     private String userName;
 
-    private String preferedName;
+    private String preferredName;
 
     private String lastName;
 
@@ -21,9 +21,9 @@ public class Person {
         
     }
 
-    public Person(String userName, String preferedName, String lastName, String playerNumber){
+    public Person(String userName, String preferredName, String lastName, String playerNumber){
         this.userName = userName;
-        this.preferedName = preferedName;
+        this.preferredName = preferredName;
         this.lastName = lastName;
         this.playerNumber = playerNumber;
     }
@@ -36,12 +36,12 @@ public class Person {
         return this.userName;
     }
 
-    public String getPreferedNameName() {
-        return this.preferedName;
+    public String getPreferredNameName() {
+        return this.preferredName;
     }
 
-    public void setPreferedName(String lastName) {
-        this.preferedName = preferedName;
+    public void setPreferredName(String preferredName) {
+        this.preferredName = preferredName;
     }
 
     public String getLastName() {
@@ -62,9 +62,6 @@ public class Person {
 
     @Override
     public String toString() {
-        return userName + " "
-               + preferedName + " "
-               + lastName + " "
-               + playerNumber;
+        return userName + " " + preferredName + " " + lastName + " " + playerNumber;
     }
 }

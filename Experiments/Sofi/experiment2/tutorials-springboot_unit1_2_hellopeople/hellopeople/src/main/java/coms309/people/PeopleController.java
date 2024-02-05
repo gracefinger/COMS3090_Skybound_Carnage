@@ -46,10 +46,10 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To CREATE we use POST method
     @PostMapping("/people")
-    public  String createPerson(Person person) {
+    public @ResponseBody String createPerson(@RequestBody Person person) {
         System.out.println(person);
         peopleList.put(person.getUserName(), person);
-        return "Solider "+ person.getUserName() + ", the world needs you. Make it up to the top floor to save humanity";
+        return "Solider "+ person.getUserName() + ", the world needs you. Make it up to the top floor to save humanity.";
     }
 
     // THIS IS THE READ OPERATION
@@ -59,7 +59,7 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To READ we use GET method
     @GetMapping("/people/{userName}")
-    public Person getPerson(@PathVariable String userName) {
+    public @ResponseBody Person getPerson(@PathVariable String userName) {
         Person p = peopleList.get(userName);
         return p;
     }
@@ -84,7 +84,7 @@ public class PeopleController {
     // Note: To DELETE we use delete method
     
     @DeleteMapping("/people/{userName}")
-    public HashMap<String, Person> deletePerson(@PathVariable String userName) {
+    public @ResponseBody HashMap<String, Person> deletePerson(@PathVariable String userName) {
         peopleList.remove(userName);
         return peopleList;
     }
