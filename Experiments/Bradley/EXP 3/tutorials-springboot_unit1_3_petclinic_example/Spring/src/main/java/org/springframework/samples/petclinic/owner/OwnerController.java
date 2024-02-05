@@ -74,7 +74,6 @@ class OwnerController {
     }
     @PutMapping("/people/{ownerId}")
     public Optional<Owners> updateOwner(@PathVariable("ownerId") int id, @RequestBody Owners oN) {
-        ownersRepository.deleteById(id);
         ownersRepository.save(oN);
         return ownersRepository.findById(id);
     }

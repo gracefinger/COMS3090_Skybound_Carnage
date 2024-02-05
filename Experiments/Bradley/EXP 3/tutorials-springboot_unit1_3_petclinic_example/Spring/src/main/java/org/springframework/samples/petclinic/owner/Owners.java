@@ -33,7 +33,7 @@ import org.springframework.core.style.ToStringCreator;
  * @author Juergen Hoeller
  * @author Sam Brannen
  * @author Michael Isvy
- * @ModifiedBy Tanmay Ghosh
+ * @Modified By Tanmay Ghosh
  * @Modified By Vivek Bengre
  */
 @Entity
