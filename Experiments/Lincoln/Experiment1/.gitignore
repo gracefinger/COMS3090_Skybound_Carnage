@@ -1,0 +1,42 @@
+#built application files
+*.apk
+*.ap_
+
+#Java class files
+*.class
+
+#files for the dex VM
+*.dex
+
+#generated files
+bin/
+gen/
+
+#local configuration file (sdk path, etc)
+local.properties
+
+#Windows thumbnail db
+Thumbs.db
+
+#OSX files
+.DS_Store
+
+#Android Studio
+*.iml
+.idea
+#.idea/workspace.xml - potentially delete #.idea
+.gradle
+build/
+.navigation
+captures/
+output.json
+
+#NDK
+obj/
+.externalNativeBuild
+
+#ignore all .log files
+*.log
+
+#ignore all files in any directory named temp
+temp/
