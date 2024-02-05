@@ -12,6 +12,12 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
+    /*The main edits I made to this experiment were to
+    * make it a truly functioning login. So, you can only
+    * login if you have previously signed up, and if you enter
+    * the wrong username or password on the login, you cannot
+    * enter the application.*/
+
     private TextView messageText;   // define message textview variable
     private TextView usernameText;  // define username textview variable
     private Button loginButton;     // define login button variable

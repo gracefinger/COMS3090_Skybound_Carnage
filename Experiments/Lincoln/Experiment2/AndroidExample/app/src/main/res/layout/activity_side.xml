@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    tools:context=".MainActivity"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:orientation="vertical">
+
+    <!--Puts Select your difficulty at the top of the screen bold and italicized-->
+    <TextView
+        android:id="@+id/difficultySelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_gravity="center"
+        android:text="Select your difficulty"
+        android:textStyle="bold|italic"
+        android:textSize="30sp"
+        android:textColor="#0B0A0A">
+    </TextView>
+
+    <!--Used for the effortless button-->
+    <Button
+        android:id="@+id/effortless"
+        android:layout_width="200dp"
+        android:layout_height="65dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="100dp"
+        android:text="Effortless">
+    </Button>
+
+    <!--Used for the challenging button-->
+    <Button
+        android:id="@+id/challenging"
+        android:layout_width="200dp"
+        android:layout_height="65dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:text="Challenging?">
+    </Button>
+
+    <!--Used for the nightmare button-->
+    <Button
+        android:id="@+id/nightmare"
+        android:layout_width="200dp"
+        android:layout_height="65dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:text="NIGHTMARE!!!">
+    </Button>
+
+    <!--Used for the continue button-->
+    <Button
+        android:id="@+id/carryon"
+        android:layout_width="175dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="15dp"
+        android:text="Continue">
+    </Button>
+
+    <!--Once a button is pressed, it will output that text
+    to the screen under the "continue" button. For example,
+    the user selects the effortless diffculty, it will put
+    "effortless" under the continue button-->
+    <TextView
+        android:id="@+id/difficulty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_gravity="center"
+        android:textStyle="bold|italic"
+        android:textSize="30sp"
+        android:textColor="#0B0A0A">
+    </TextView>
+
+    <!--Used for helping the user get home-->
+    <Button
+        android:id="@+id/homeBtn"
+        android:layout_width="175dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="15dp"
+        android:text="Back to home">
+    </Button>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

@@ -7,6 +7,7 @@
     android:layout_width="match_parent"
     android:orientation="vertical">
 
+    <!--Used to output the number for amount of players-->
     <TextView
         android:id="@+id/number"
         android:layout_width="wrap_content"
@@ -18,15 +19,28 @@
         android:text="0" >
     </TextView>
 
+    <!--used to output the player count-->
+    <TextView
+        android:id="@+id/playerCountText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_gravity="center"
+        android:textSize="25sp"
+        android:textColor="#FD0227">
+    </TextView>
+
+    <!--Used to increase the player count-->
     <Button
         android:id="@+id/counter_increase_btn"
         android:layout_width="250dp"
         android:layout_height="80dp"
         android:layout_gravity="center"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="50dp"
         android:text="Increase">
     </Button>
 
+    <!--Used to decrease the player count-->
     <Button
         android:id="@+id/counter_decrease_btn"
         android:layout_width="250dp"
@@ -36,14 +50,25 @@
         android:text="Decrease">
     </Button>
 
+    <!--Takes the user back to the home screen-->
     <Button
         android:id="@+id/counter_back_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="50dp"
-        android:text="Back to Main" >
+        android:layout_marginTop="30dp"
+        android:text="Back to Home" >
 
+    </Button>
+
+    <!--Takes the user to the next activity which is difficulty selection-->
+    <Button
+        android:id="@+id/switch_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:text="Continue">
     </Button>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

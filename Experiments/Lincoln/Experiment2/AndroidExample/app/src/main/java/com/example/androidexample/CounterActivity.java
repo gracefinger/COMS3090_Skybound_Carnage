@@ -11,9 +11,11 @@ import android.widget.TextView;
 public class CounterActivity extends AppCompatActivity {
 
     private TextView numberTxt; // define number textview variable
+    private TextView playerCountText; // define player count
     private Button increaseBtn; // define increase button variable
     private Button decreaseBtn; // define decrease button variable
     private Button backBtn;     // define back button variable
+    private Button counterSwitchBtn; //Variable used to take you to the next screen
 
     private int counter = 0;    // counter variable
 
@@ -26,13 +28,24 @@ public class CounterActivity extends AppCompatActivity {
         numberTxt = findViewById(R.id.number);
         increaseBtn = findViewById(R.id.counter_increase_btn);
         decreaseBtn = findViewById(R.id.counter_decrease_btn);
+        counterSwitchBtn = findViewById(R.id.switch_button);
         backBtn = findViewById(R.id.counter_back_btn);
+        playerCountText = findViewById((R.id.playerCountText));
+
+        playerCountText.setText("Enter player count: ");
+
+
 
         /* when increase btn is pressed, counter++, reset number textview */
         increaseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 numberTxt.setText(String.valueOf(++counter));
+                //Makes sure that player count never goes above 4
+                if (counter > 4) {
+                    numberTxt.setText("4");
+                    counter = 4;
+                }
             }
         });
 
@@ -41,6 +54,11 @@ public class CounterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 numberTxt.setText(String.valueOf(--counter));
+                //Makes sure that player count never goes below 0
+                if (counter < 0) {
+                    numberTxt.setText("0");
+                    counter = 0;
+                }
             }
         });
 
@@ -48,9 +66,18 @@ public class CounterActivity extends AppCompatActivity {
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                //Intent used to get the player count number back to the home screen
                 Intent intent = new Intent(CounterActivity.this, MainActivity.class);
                 intent.putExtra("NUM", String.valueOf(counter));  // key-value to pass to the MainActivity
                 startActivity(intent);
+            }
+        });
+        counterSwitchBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                //Intent used to get the user to the next activity which is the difficulty choice in this case
+                Intent sideIntent = new Intent(CounterActivity.this, SideActivity.class);
+                startActivity(sideIntent);
             }
         });
 

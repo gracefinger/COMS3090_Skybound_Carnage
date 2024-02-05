@@ -8,9 +8,10 @@
     android:orientation="vertical">
 
     <TextView
+        android:id="@+id/signup_top_message"
+        android:text="Signup Activity"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Signup Example"
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="80dp"
