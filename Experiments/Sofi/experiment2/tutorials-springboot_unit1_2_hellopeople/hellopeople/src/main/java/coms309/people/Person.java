@@ -9,62 +9,59 @@ package coms309.people;
 
 public class Person {
 
-    private String firstName;
+    private String userName;
+
+    private String preferredName;
 
     private String lastName;
 
-    private String address;
-
-    private String telephone;
+    private String playerNumber;
 
     public Person(){
         
     }
 
-    public Person(String firstName, String lastName, String address, String telephone){
-        this.firstName = firstName;
+    public Person(String userName, String preferredName, String lastName, String playerNumber){
+        this.userName = userName;
+        this.preferredName = preferredName;
         this.lastName = lastName;
-        this.address = address;
-        this.telephone = telephone;
+        this.playerNumber = playerNumber;
     }
 
-    public String getFirstName() {
-        return this.firstName;
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public String getUserName() {
+        return this.userName;
+    }
+
+    public String getPreferredNameName() {
+        return this.preferredName;
+    }
+
+    public void setPreferredName(String preferredName) {
+        this.preferredName = preferredName;
     }
 
     public String getLastName() {
         return this.lastName;
     }
 
-    public void setLastName(String lastName) {
+    public void setLastName(String address) {
         this.lastName = lastName;
     }
 
-    public String getAddress() {
-        return this.address;
+    public String getPlayerNumber() {
+        return this.playerNumber;
     }
 
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getTelephone() {
-        return this.telephone;
-    }
-
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
+    public void setPlayerNumber(String playerNumber) {
+        this.playerNumber = playerNumber;
     }
 
     @Override
     public String toString() {
-        return firstName + " " 
-               + lastName + " "
-               + address + " "
-               + telephone;
+        return userName + " " + preferredName + " " + lastName + " " + playerNumber;
     }
 }

@@ -46,10 +46,10 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To CREATE we use POST method
     @PostMapping("/people")
-    public  String createPerson(Person person) {
+    public @ResponseBody String createPerson(@RequestBody Person person) {
         System.out.println(person);
-        peopleList.put(person.getFirstName(), person);
-        return "New person "+ person.getFirstName() + " Saved";
+        peopleList.put(person.getUserName(), person);
+        return "Solider "+ person.getUserName() + ", the world needs you. Make it up to the top floor to save humanity.";
     }
 
     // THIS IS THE READ OPERATION
@@ -58,9 +58,9 @@ public class PeopleController {
     // springboot automatically converts Person to JSON format when we return it
     // in this case because of @ResponseBody
     // Note: To READ we use GET method
-    @GetMapping("/people/{firstName}")
-    public Person getPerson(@PathVariable String firstName) {
-        Person p = peopleList.get(firstName);
+    @GetMapping("/people/{userName}")
+    public @ResponseBody Person getPerson(@PathVariable String userName) {
+        Person p = peopleList.get(userName);
         return p;
     }
 
@@ -71,10 +71,10 @@ public class PeopleController {
     // Here we are returning what we sent to the method
     // in this case because of @ResponseBody
     // Note: To UPDATE we use PUT method
-    @PutMapping("/people/{firstName}")
-    public Person updatePerson(@PathVariable String firstName, Person p) {
-        peopleList.replace(firstName, p);
-        return ppeopleList.get(firstName);
+    @PutMapping("/people/{userName}")
+    public Person updatePerson(@PathVariable String userName, Person p) {
+        peopleList.replace(userName, p);
+        return peopleList.get(userName);
     }
 
     // THIS IS THE DELETE OPERATION
@@ -83,9 +83,9 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To DELETE we use delete method
     
-    @DeleteMapping("/people/{firstName}")
-    public HashMap<String, Person> deletePerson(@PathVariable String firstName) {
-        peopleList.remove(firstName);
+    @DeleteMapping("/people/{userName}")
+    public @ResponseBody HashMap<String, Person> deletePerson(@PathVariable String userName) {
+        peopleList.remove(userName);
         return peopleList;
     }
 }
