@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.api.ApiClientFactory.GetPostApi;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -8,6 +10,10 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.example.androidexample.api.SlimCallback;
+import com.example.androidexample.model.Post;
+import com.example.androidexample.api.SlimCallback;
+import com.example.androidexample.model.Post;
 import com.google.gson.annotations.SerializedName;
 
 import retrofit2.Call;
@@ -38,14 +44,14 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         jsonArrBtn.setOnClickListener(this);
         imgBtn.setOnClickListener(this);
 
-        Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl("https://jsonplaceholder.typicode.com/")
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
+        GetPostApi().getFirstPost().enqueue(new SlimCallback<Post>(response -> {
+            String result = "ID:  " + response.getId()
+                    + "\n Title:  " + response.getTitle()
+                    + "\n Body   " + response.getBigText();
+            apiText1.setText(result);
 
-        PostApi apiClient = retrofit.create(PostApi.class);
-
-        apiClient.getFirstPost().enqueue(new Callback<Post>() {
+        }, "CustomTagForFirstApi"));
+            /**
             @Override
             public void onResponse(Call<Post> call, Response<Post> response) {
                 apiText1.setText(response.body().getBigText());
@@ -55,7 +61,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             public void onFailure(Call<Post> call, Throwable t) {
                 //Use to log failures by logging t
             }
-        });
+            **/
     }
 
     @Override
@@ -71,50 +77,4 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             startActivity(new Intent(MainActivity.this, ImageReqActivity.class));
         }
     }
-}
-
-interface PostApi{
-    @GET("posts/1")
-    Call<Post> getFirstPost();
-}
-
-class Post {
-    private int userId;
-    private int id;
-    private String title;
-    @SerializedName("body")
-    private String bigText;
-
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getBigText() {
-        return bigText;
-    }
-
-    public void setBigText(String bigText) {
-        this.bigText = bigText;
-    }
-
 }
