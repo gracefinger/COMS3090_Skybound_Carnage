@@ -9,6 +9,10 @@ import onetoone.Laptops.Laptop;
 import onetoone.Laptops.LaptopRepository;
 import onetoone.Users.User;
 import onetoone.Users.UserRepository;
+import onetoone.Players.Player;
+import onetoone.Players.PlayerRepository;
+import onetoone.Items.Item;
+import onetoone.Items.ItemRepository;
 
 /**
  * 
@@ -46,6 +50,29 @@ class Main {
             userRepository.save(user1);
             userRepository.save(user2);
             userRepository.save(user3);
+
+
+
+        };
+    }
+
+    @Bean
+    CommandLineRunner initPlayer(PlayerRepository playerRepository, ItemRepository itemRepository) {
+        return args -> {
+            Player player1 = new Player("Bradford", "Ten");
+            Player player2 = new Player("Grace", "Eleven");
+            Player player3 = new Player("Lync", "Twelve");
+            Item item1 = new Item( 1, 4, 8, "Axe", 300);
+            Item item2 = new Item( 3, 6, 13, "Bow", 250);
+            Item item3 = new Item( 2, 7, 14, "Spear", 400);
+            player1.setItem(item1);
+            player2.setItem(item2);
+            player3.setItem(item3);
+            playerRepository.save(player1);
+            playerRepository.save(player2);
+            playerRepository.save(player3);
+
+
 
         };
     }
