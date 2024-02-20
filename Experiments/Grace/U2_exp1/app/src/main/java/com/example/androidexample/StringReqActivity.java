@@ -27,6 +27,7 @@ public class StringReqActivity extends AppCompatActivity {
     //   public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users/1";
 
     private static final String URL_STRING_REQ = "http://ip.jsontest.com/";
+    //this should make a call to the JSONtest IP address string endpoint
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
