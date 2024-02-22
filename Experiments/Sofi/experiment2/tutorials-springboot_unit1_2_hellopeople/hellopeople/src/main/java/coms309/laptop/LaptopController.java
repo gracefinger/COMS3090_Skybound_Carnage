@@ -1,77 +1,76 @@
 package coms309.laptop;
 
-import coms309.people.Person;
-import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
-import java.util.HashMap;
+import coms309.user.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import coms309.Users.User;
+import coms309.Users.UserRepository;
 
 /**
- * Controller used to showcase Create and Read from a LIST
  *
  * @author Vivek Bengre
+ *
  */
 
 @RestController
 public class LaptopController {
 
-    // Note that there is only ONE instance of PeopleController in 
-    // Springboot system.
-    HashMap<String, Laptop> laptopList = new  HashMap<>();
+    @Autowired
+    LaptopRepository laptopRepository;
 
-    //CRUDL (create/read/update/delete/list)
-    // use POST, GET, PUT, DELETE, GET methods for CRUDL
+    @Autowired
+    UserRepository userRepository;
 
-    // THIS IS THE LIST OPERATION
-    // gets all the people in the list and returns it in JSON format
-    // This controller takes no input. 
-    // Springboot automatically converts the list to JSON format 
-    // in this case because of @ResponseBody
-    // Note: To LIST, we use the GET method
-    @GetMapping("/laptops")
-    public  HashMap<String,Laptop> getAllLaptop() {
-        return laptopList;
+    private String success = "{\"message\":\"success\"}";
+    private String failure = "{\"message\":\"failure\"}";
+
+    @GetMapping(path = "/laptops")
+    List<Laptop> getAllLaptops(){
+        return laptopRepository.findAll();
     }
 
-
-    // THIS IS THE READ OPERATION
-    // Springboot gets the PATHVARIABLE from the URL
-    // We extract the person from the HashMap.
-    // springboot automatically converts Person to JSON format when we return it
-    // in this case because of @ResponseBody
-    // Note: To READ we use GET method
-
-    //sofi edits
-    @GetMapping("/laptops")
-    public @ResponseBody Laptop getLaptop(@PathVariable String laptop) {
-        Laptop l = laptopList.get(laptop);
-        return l;
+    @GetMapping(path = "/laptops/{id}")
+    Laptop getLaptopById(@PathVariable int id){
+        return laptopRepository.findById(id);
     }
 
-    //end of sofi edits
+    @PostMapping(path = "/laptops")
+    String createLaptop(@RequestBody Laptop Laptop){
+        if (Laptop == null)
+            return failure;
+        laptopRepository.save(Laptop);
+        return success;
+    }
 
-    // THIS IS THE UPDATE OPERATION
-    // We extract the person from the HashMap and modify it.
-    // Springboot automatically converts the Person to JSON format
-    // Springboot gets the PATHVARIABLE from the URL
-    // Here we are returning what we sent to the method
-    // in this case because of @ResponseBody
-    // Note: To UPDATE we use PUT method
-//    @PutMapping("/laptops/{userName}")
-//    public Laptop updateLaptop(@PathVariable String laptop, Laptop l) {
-//        laptopList.replace(laptop, l);
-//        return laptopList.get(laptop);
-//    }
+    @PutMapping(path = "/laptops/{id}")
+    Laptop updateLaptop(@PathVariable int id, @RequestBody Laptop request){
+        Laptop laptop = laptopRepository.findById(id);
+        if(laptop == null)
+            return null;
+        laptopRepository.save(request);
+        return laptopRepository.findById(id);
+    }
 
-    // THIS IS THE DELETE OPERATION
-    // Springboot gets the PATHVARIABLE from the URL
-    // We return the entire list -- converted to JSON
-    // in this case because of @ResponseBody
-    // Note: To DELETE we use delete method
-    
-//    @DeleteMapping("/laptops/{userName}")
-//    public @ResponseBody HashMap<String, Laptop> deletePerson(@PathVariable String laptop) {
-//        laptopList.remove(laptop);
-//        return laptopList;
-//    }
+    @DeleteMapping(path = "/laptops/{id}")
+    String deleteLaptop(@PathVariable int id){
+
+        // Check if there is an object depending on user and then remove the dependency
+        User user = userRepository.findByLaptop_Id(id);
+        user.setLaptop(null);
+        userRepository.save(user);
+
+        // delete the laptop if the changes have not been reflected by the above statement
+        laptopRepository.deleteById(id);
+        return success;
+    }
 }
-
