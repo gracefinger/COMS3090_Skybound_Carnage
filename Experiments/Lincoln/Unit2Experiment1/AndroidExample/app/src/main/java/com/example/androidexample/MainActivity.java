@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         jsonObjBtn = findViewById(R.id.btnJsonObjRequest);
         jsonArrBtn = findViewById(R.id.btnJsonArrRequest);
         imgBtn = findViewById(R.id.btnImageRequest);
-        TextView apiText1 = findViewById(R.id.activity_main_textView1);
+        //TextView apiText1 = findViewById(R.id.activity_main_textView1);
 
         /* button click listeners */
         strBtn.setOnClickListener(this);
@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         jsonArrBtn.setOnClickListener(this);
         imgBtn.setOnClickListener(this);
 
+        /*
         GetPostApi().getFirstPost().enqueue(new SlimCallback<Post>(response -> {
             String result = "ID:  " + response.getId()
                     + "\n Title:  " + response.getTitle()
@@ -62,6 +63,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 //Use to log failures by logging t
             }
             **/
+
     }
 
     @Override

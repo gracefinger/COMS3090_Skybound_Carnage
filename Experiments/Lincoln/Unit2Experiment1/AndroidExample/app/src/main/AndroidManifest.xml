@@ -27,6 +27,10 @@
             android:name=".StringReqActivity"
             android:exported="false" />
         <activity
+            android:name=".Leaderboards"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
