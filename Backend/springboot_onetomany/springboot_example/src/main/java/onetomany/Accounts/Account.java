@@ -18,15 +18,15 @@ public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private String name;
+    private String username;
     private String emailId;
-    private Date joiningDate;
+    private String password;
     private boolean ifActive;
 
     /*
      * @OneToOne creates a relation between the current entity/table(Settings) with the entity/table defined below it(Account), the cascade option tells springboot
      * to create the child entity if not present already (in this case it is settings)
-     * @JoinColumn specifies the ownership of the key i.e. The Account table will contain a foreign key from the settings table and the column name will be settings_id
+     * @JoinColumn specifies the ownership of the key i.e. The Account table will contain a foreign key from the settings table and the column username will be settings_id
      */
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "settings_id")
@@ -41,10 +41,10 @@ public class Account {
      // =============================== Constructors ================================== //
 
 
-    public Account(String name, String emailId, Date joiningDate) {
-        this.name = name;
+    public Account(String username, String emailId, String password) {
+        this.username = username;
         this.emailId = emailId;
-        this.joiningDate = joiningDate;
+        this.password = password;
         this.ifActive = true;
         players = new ArrayList<>();
     }
@@ -65,12 +65,12 @@ public class Account {
         this.id = id;
     }
 
-    public String getName(){
-        return name;
+    public String getUsername(){
+        return username;
     }
 
-    public void setName(String name){
-        this.name = name;
+    public void setUsername(String username){
+        this.username = username;
     }
 
     public String getEmailId(){
@@ -81,12 +81,12 @@ public class Account {
         this.emailId = emailId;
     }
 
-    public Date getJoiningDate(){
-        return joiningDate;
+    public String getPassword(){
+        return password;
     }
 
-    public void setJoiningDate(Date joiningDate){
-        this.joiningDate = joiningDate;
+    public void setPassword(String password){
+        this.password = password;
     }
 
     public boolean getIsActive(){

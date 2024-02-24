@@ -15,15 +15,20 @@ public class Player {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private int id;
-    private String name;
-    private String manufacturer;
-    private double cameraQuality;
-    private double battery;
-    private int price;
+    private int color;
+    private int shape;
+    private double health;
+    private double xp;
+    private int difficulty;
+    private int level;
+    private Boolean isSingleplayer;
+    private int statsId;
+    private int saveId;
+
 
     /*
      * @ManyToOne tells springboot that multiple instances of Player can map to one instance of OR multiple rows of the Player table can map to one Account row
-     * @JoinColumn specifies the ownership of the key i.e. The Player table will contain a foreign key from the Account table and the column name will be Account_id
+     * @JoinColumn specifies the ownership of the key i.e. The Player table will contain a foreign key from the Account table and the column color will be Account_id
      * @JsonIgnore is to assure that there is no infinite loop while returning either Account/Player objects (Player->Account->[Players]->...)
      */
     @ManyToOne
@@ -37,12 +42,16 @@ public class Player {
 
     }
     
-    public Player( String manufacturer, double cameraQuality, double battery, String name, int price) {
-        this.manufacturer = manufacturer;
-        this.cameraQuality = cameraQuality;
-        this.battery = battery;
-        this.name = name;
-        this.price = price;
+    public Player( int shape, double health, double xp, int color, int difficulty, int level, Boolean isSingleplayer, int statsId, int saveId) {
+        this.shape = shape;
+        this.health = health;
+        this.xp = xp;
+        this.color = color;
+        this.difficulty = difficulty;
+        this.level = level;
+        this.isSingleplayer = isSingleplayer;
+        this.statsId = statsId;
+        this.saveId = saveId;
     }
 
 
@@ -57,28 +66,28 @@ public class Player {
         this.id = id;
     }
 
-    public String getManufacturer() {
-        return manufacturer;
+    public int getShape() {
+        return shape;
     }
 
-    public void setManufacturer(String manufacturer) {
-        this.manufacturer = manufacturer;
+    public void setShape(int shape) {
+        this.shape = shape;
     }
 
-    public double getCameraQuality() {
-        return cameraQuality;
+    public double getHealth() {
+        return health;
     }
 
-    public void setCameraQuality(double cameraQuality) {
-        this.cameraQuality = cameraQuality;
+    public void setHealth(double health) {
+        this.health = health;
     }
 
-    public double getBattery() {
-        return battery;
+    public double getXp() {
+        return xp;
     }
 
-    public void setBattery(double battery) {
-        this.battery = battery;
+    public void setXp(double xp) {
+        this.xp = xp;
     }
 
     public Account getAccount() {
@@ -89,20 +98,53 @@ public class Player {
         this.Account = Account;
     }
 
-    public int getPrice() {
-        return price;
+    public int getDifficulty() {
+        return difficulty;
     }
 
-    public void setPrice(int price) {
-        this.price = price;
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
     }
 
-    public String getName() {
-        return name;
+    public int getColor() {
+        return color;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setColor(int color) {
+        this.color = color;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+
+    public Boolean getIsSingleplayer() {
+        return isSingleplayer;
+    }
+
+    public void setIsSingleplayer(Boolean isSingleplayer) {
+        this.isSingleplayer = isSingleplayer;
+    }
+
+    public int getStatsId() {
+        return statsId;
+    }
+
+    public void setStatsId(int statsId) {
+        this.statsId = statsId;
+    }
+
+    public int getSaveId() {
+        return saveId;
+    }
+
+    public void setSaveId(int saveId) {
+        this.saveId = saveId;
     }
 
 }

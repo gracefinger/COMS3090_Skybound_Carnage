@@ -20,11 +20,13 @@ public class Settings {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private double cpuClock;
-    private int cpuCores;
-    private int ram;
-    private String manufacturer;
-    private int cost;
+    private double masterVolume;
+    private boolean masterSound;
+    private double musicVolume;
+    private boolean musicSound;
+    private double sfxVolume;
+
+    private boolean sfxSound;
 
     /*
      * @OneToOne creates a relation between the current entity/table(Settings) with the entity/table defined below it(Account)
@@ -38,12 +40,13 @@ public class Settings {
      // =============================== Constructors ================================== //
 
 
-    public Settings( double cpuClock, int cpuCores, int ram, String manufacturer, int cost) {
-        this.cpuClock = cpuClock;
-        this.cpuCores = cpuCores;
-        this.ram = ram;
-        this.manufacturer = manufacturer;
-        this.cost = cost;
+    public Settings( double masterVolume, boolean masterSound, double musicVolume, boolean musicSound, double sfxVolume, boolean sfxSound) {
+        this.masterVolume = masterVolume;
+        this.masterSound = masterSound;
+        this.musicVolume = musicVolume;
+        this.musicSound = musicSound;
+        this.sfxVolume = sfxVolume;
+        this.sfxSound = sfxSound;
     }
 
     public Settings() {
@@ -59,36 +62,44 @@ public class Settings {
         this.id = id;
     }
 
-    public double getCpuClock(){
-        return cpuClock;
+    public double getMasterVolume(){
+        return masterVolume;
     }
 
-    public void setCpuClock(double cpuClock){
-        this.cpuClock = cpuClock;
+    public void setMasterVolume(double masterVolume){
+        this.masterVolume = masterVolume;
     }
 
-    public int getCpuCores(){
-        return cpuCores;
+    public Boolean getMasterSound(){
+        return masterSound;
     }
 
-    public void setCpuCores(int cpuCores){
-        this.cpuCores = cpuCores;
+    public void setMasterSound(Boolean masterSound){
+        this.masterSound = masterSound;
     }
 
-    public String getManufacturer(){
-        return manufacturer;
+    public boolean getMusicSound(){
+        return musicSound;
     }
 
-    public void setManufacturer(String manufacturer){
-        this.manufacturer = manufacturer;
+    public void setMusicSound(Boolean musicSound){
+        this.musicSound = musicSound;
     }
 
-    public int getCost(){
-        return cost;
+    public double getSfxVolume(){
+        return sfxVolume;
     }
 
-    public void setCost(int cost){
-        this.cost = cost;
+    public void setSfxVolume(double sfxVolume){
+        this.sfxVolume = sfxVolume;
+    }
+
+    public Boolean getSfxSound(){
+        return sfxSound;
+    }
+
+    public void setSfxSound(Boolean sfxSound){
+        this.sfxSound = sfxSound;
     }
 
     public Account getAccount(){
@@ -99,12 +110,12 @@ public class Settings {
         this.Account = Account;
     }
 
-    public int getRam(){
-        return ram;
+    public double getMusicVolume(){
+        return musicVolume;
     }
 
-    public void setRam(int ram){
-        this.ram = ram;
+    public void setMusicVolume(double musicVolume){
+        this.musicVolume = musicVolume;
     }
 
 }
