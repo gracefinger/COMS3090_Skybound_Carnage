@@ -1,76 +1,113 @@
 package coms309.laptop;
 
 
+import coms309.user.User;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import coms309.user.User;
+
 /**
- * Provides the Definition/Structure for the people row
  *
  * @author Vivek Bengre
  */
 
+@Entity
 public class Laptop {
 
-    private String cpuClock;
-    private String cpuCores;
-    private String ram;
-    private String manufacture;
-    private String cost;
+    /*
+     * The annotation @ID marks the field below as the primary key for the table created by springboot
+     * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
+     */
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+    private double cpuClock;
+    private int cpuCores;
+    private int ram;
+    private String manufacturer;
+    private int cost;
+
+    /*
+     * @OneToOne creates a relation between the current entity/table(Laptop) with the entity/table defined below it(User)
+     * @JsonIgnore is to assure that there is no infinite loop while returning either user/laptop objects (laptop->user->laptop->...)
+     */
+    @OneToOne
+    @JsonIgnore
+    private User user;
+
+    public Laptop( double cpuClock, int cpuCores, int ram, String manufacturer, int cost) {
+        this.cpuClock = cpuClock;
+        this.cpuCores = cpuCores;
+        this.ram = ram;
+        this.manufacturer = manufacturer;
+        this.cost = cost;
+    }
 
     public Laptop() {
     }
 
+    // =============================== Getters and Setters for each field ================================== //
 
+    public int getId(){
+        return id;
+    }
 
-     public Laptop(String cpuClock, String cpuCores, String ram, String manufacture, String cost) {
-            this.cpuClock = cpuClock;
-            this.cpuCores = cpuCores;
-            this.ram = ram;
-            this.manufacture = manufacture;
-            this.cost = cost;
-        }
+    public void setId(int id){
+        this.id = id;
+    }
 
+    public double getCpuClock(){
+        return cpuClock;
+    }
 
-    public void setCpuClock(String cpuClock) {
+    public void setCpuClock(double cpuClock){
         this.cpuClock = cpuClock;
     }
 
-    public String getCpuClock() {
-        return this.cpuClock;
+    public int getCpuCores(){
+        return cpuCores;
     }
 
-    public String getCpuCores() {
-        return this.cpuCores;
-    }
-
-    public void setCpuCores(String cpuCores) {
+    public void setCpuCores(int cpuCores){
         this.cpuCores = cpuCores;
     }
 
-    public String getRam() {
-        return this.ram;
+    public String getManufacturer(){
+        return manufacturer;
     }
 
-    public void setRam(String ram) {
-        this.ram = ram;
+    public void setManufacturer(String manufacturer){
+        this.manufacturer = manufacturer;
     }
 
-    public String getManufacture() {
-        return this.manufacture;
+    public int getCost(){
+        return cost;
     }
 
-    public void setManufacture(String manufacture) {
-        this.manufacture = manufacture;
-    }
-
-    public String getCost() {
-        return this.cost;
-    }
-
-    public void setCost(String cost) {
+    public void setCost(int cost){
         this.cost = cost;
     }
 
-    @Override
-    public String toString() {
-        return cpuClock + " " + cpuCores + " " + ram + " " + manufacture + " " + cost + " ";
+    public User getUser(){
+        return user;
     }
+
+    public void setUser(User user){
+        this.user = user;
+    }
+
+    public int getRam(){
+        return ram;
+    }
+
+    public void setRam(int ram){
+        this.ram = ram;
+    }
+
 }

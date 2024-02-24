@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="57fdb85e-c98c-4865-93b9-76a61350eb20" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/item/Item.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/item/ItemController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/item/ItemRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/player/Player.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/player/PlayerController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/player/PlayerRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/user/User.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/user/UserController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/user/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/Application.java" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/Application.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/ExceptionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/ExceptionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/WelcomeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/WelcomeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/laptop/Laptop.java" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/laptop/Laptop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/laptop/LaptopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/laptop/LaptopController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java/coms309/laptop/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../experiment2/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/resources/application.properties" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="2cZEvy2uZpktut3wpnLd00UeqwC" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "Z:/COMS309/mk1_5/Experiments/Sofi/demo2/tutorials-springboot_unit2_1_demo2/springboot_example/src/main/java/demo2"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-11.0.22-corretto-11.0.22-4caba194b151-868cef46" />
+        <option value="jdk-21.0.2-corretto-21.0.2-4caba194b151-51586f01" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="57fdb85e-c98c-4865-93b9-76a61350eb20" name="Changes" comment="" />
+      <created>1708310935125</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1708310935125</updated>
+    </task>
+    <servers />
+  </component>
+</project>
