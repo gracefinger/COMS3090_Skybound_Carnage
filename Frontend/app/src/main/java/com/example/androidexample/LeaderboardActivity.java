@@ -11,56 +11,59 @@ import android.widget.TextView;
 
 public class LeaderboardActivity extends AppCompatActivity {
 
-    private EditText usernameEditText;  // define username edittext variable
-    private EditText passwordEditText;  // define password edittext variable
-    private String username_data;   //variable to hold the username entered in signup
-    private String password_data;   //variable to hold the password entered in signup
-    private TextView TopMessage; //variable for the message at the top
+    private TextView Row0Col0; //variable holding text in row 0, column 0 of the grid
+    private TextView Row1Col0; //variable holding text in row 1, column 0 of the grid
+    private TextView Row2Col0; //variable holding text in row 2, column 0 of the grid
+    private TextView Row0Col1; //variable holding text in row 0, column 1 of the grid
+    private TextView Row1Col1; //variable holding text in row 1, column 1 of the grid
+    private TextView Row2Col1; //variable holding text in row 2, column 1 of the grid
+    private TextView Row0Col2; //variable holding text in row 0, column 2 of the grid
+    private TextView Row1Col2; //variable holding text in row 1, column 2 of the grid
+    private TextView Row2Col2; //variable holding text in row 2, column 2 of the grid
+    private TextView Row0Col3; //variable holding text in row 0, column 3 of the grid
+    private TextView Row1Col3; //variable holding text in row 1, column 3 of the grid
+    private TextView Row2Col3; //variable holding text in row 2, column 3 of the grid
+
+    private TextView rank; //variable holding player's rank
+    private TextView name; //variable holding player's name
+    private TextView floor; //variable holding player's floor
+    private TextView time; //variable holding player's completion time
+    private TextView leaderboard; //variable holding leaderboard textview in xml
+
+    private Button backBtn; //Takes user back to main screen
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_leaderboard);            // link to Login activity XML
+        setContentView(R.layout.activity_leaderboard);
 
-        /* initialize UI elements */
-        /*
-        usernameEditText = findViewById(R.id.login_username_edt);
-        passwordEditText = findViewById(R.id.login_password_edt);
-        TopMessage = findViewById(R.id.login_top_message); //link to top message in XML */
 
-        //I added the following block in to ensure that you can only login if you have previously signed up
-        /* extract data passed into this activity from another activity */
-        Bundle extras = getIntent().getExtras();
-        if(extras != null) {
-            username_data = extras.getString("USERNAME"); //username comes from SignupActivity
-            password_data = extras.getString("PASSWORD"); //password comes from SignupActivity
-        }
+        //Initializing each text block on the grid
+        Row0Col0 = findViewById(R.id.Row0Col0);
+        Row1Col0 = findViewById(R.id.Row1Col0);
+        Row2Col0 = findViewById(R.id.Row2Col0);
+        Row0Col1 = findViewById(R.id.Row0Col1);
+        Row1Col1 = findViewById(R.id.Row1Col1);
+        Row2Col1 = findViewById(R.id.Row2Col1);
+        Row0Col2 = findViewById(R.id.Row0Col2);
+        Row1Col2 = findViewById(R.id.Row1Col2);
+        Row2Col2 = findViewById(R.id.Row2Col2);
+        Row0Col3 = findViewById(R.id.Row0Col3);
+        Row1Col3 = findViewById(R.id.Row1Col3);
+        Row2Col3 = findViewById(R.id.Row2Col3);
 
-        /* click listener on login button pressed */
-        /*
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        //Initializing the other textview objects
+        rank = findViewById(R.id.rank);
+        name = findViewById(R.id.name); //link to top message in XML
+        floor = findViewById(R.id.floor);
+        time = findViewById(R.id.time);
+        leaderboard = findViewById(R.id.leaderboard);
 
-                //grab strings from user inputs
-                String username = usernameEditText.getText().toString();
-                String password = passwordEditText.getText().toString();
+        //Button that takes user back to main screen
+        backBtn = findViewById(R.id.backBtn);
 
-                //check to see if entered user and pass match the extras Bundle data user and pass
-                if(username.equals(username_data) && password.equals(password_data)){
-                    //when login button is pressed, use intent to switch to Login Activity
-                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                    intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
-                    intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
-                    startActivity(intent);  // go to MainActivity with the key-value data
-                }else{
-                    //if data does not match, user cannot login, so they stay on the login page
-                    TopMessage.setText("Incorrect. Please try again.");
-                }
-            }
-        });
-        */
 
+        //KEEPING THIS FOR NOW BECAUSE WE WILL HAVE TO USE INTENTS TO SWITCH SCREENS
         /* click listener on signup button pressed */
         /*
         signupButton.setOnClickListener(new View.OnClickListener() {
