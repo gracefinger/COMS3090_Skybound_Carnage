@@ -18,6 +18,7 @@ public class SignupActivity extends AppCompatActivity {
     private EditText confirmEditText;   // define confirm edittext variable
     private Button loginButton;         // define login button variable
     private Button signupButton;        // define signup button variable
+    private Button backButton;          //define back button variable - takes back to Home
     private boolean hasSignedUp = false; //define a boolean to determine if user has signed up yet
     private String username; //username variable
     private String password; //password variable
@@ -34,9 +35,8 @@ public class SignupActivity extends AppCompatActivity {
         confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
         loginButton = findViewById(R.id.signup_login_btn);    // link to login button in the Signup activity XML
         signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
+        backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
         TopMessage = findViewById(R.id.signup_top_message); //link to top message in the XML
-
-        TopMessage.setText("Signup Activity");
 
         /* click listener on login button pressed */
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -72,6 +72,15 @@ public class SignupActivity extends AppCompatActivity {
                 else {
                     Toast.makeText(getApplicationContext(), "Password does not match", Toast.LENGTH_LONG).show();
                 }
+            }
+        });
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                /* when back button is pressed, use intent to switch back to Home*/
+                Intent intent = new Intent(SignupActivity.this, HomeScreen.class);
+                startActivity(intent);  // go to LoginActivity
             }
         });
     }
