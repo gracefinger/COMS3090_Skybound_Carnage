@@ -51,7 +51,7 @@ public class LoginActivity extends AppCompatActivity {
                 //check to see if entered user and pass match the extras Bundle data user and pass
                 if(username.equals(username_data) && password.equals(password_data)){
                     /* when login button is pressed, use intent to switch to Login Activity */
-                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                    Intent intent = new Intent(LoginActivity.this, HomeScreen.class);
                     intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
                     intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
                     startActivity(intent);  // go to MainActivity with the key-value data
