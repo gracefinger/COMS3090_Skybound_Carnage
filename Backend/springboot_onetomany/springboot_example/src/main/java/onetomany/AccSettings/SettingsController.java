@@ -20,17 +20,17 @@ public class SettingsController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/Settingss")
+    @GetMapping(path = "/Settings")
     List<Settings> getAllSettingss(){
         return SettingsRepository.findAll();
     }
 
-    @GetMapping(path = "/Settingss/{id}")
+    @GetMapping(path = "/Settings/{id}")
     Settings getSettingsById(@PathVariable int id){
         return SettingsRepository.findById(id);
     }
 
-    @PostMapping(path = "/Settingss")
+    @PostMapping(path = "/Settings")
     String createSettings(@RequestBody Settings Settings){
         if (Settings == null)
             return failure;
@@ -38,7 +38,7 @@ public class SettingsController {
         return success;
     }
 
-    @PutMapping(path = "/Settingss/{id}")
+    @PutMapping(path = "/Settings/{id}")
     Settings updateSettings(@PathVariable int id, @RequestBody Settings request){
         Settings Settings = SettingsRepository.findById(id);
         if(Settings == null)
@@ -47,7 +47,7 @@ public class SettingsController {
         return SettingsRepository.findById(id);
     }
 
-    @DeleteMapping(path = "/Settingss/{id}")
+    @DeleteMapping(path = "/Settings/{id}")
     String deleteSettings(@PathVariable int id){
         SettingsRepository.deleteById(id);
         return success;

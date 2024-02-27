@@ -32,10 +32,12 @@ public class Account {
     @JoinColumn(name = "settings_id")
     private Settings settings;
 
+
+
      /*
      * @OneToMany tells springboot that one instance of Account can map to multiple instances of Player OR one Account row can map to multiple rows of the player table 
      */
-    @OneToMany
+    @OneToMany(mappedBy = "Account" )
     private List<Player> players;
 
      // =============================== Constructors ================================== //
