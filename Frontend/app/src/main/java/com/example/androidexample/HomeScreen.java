@@ -8,42 +8,37 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import org.w3c.dom.Text;
+public class HomeScreen extends AppCompatActivity {
 
-public class MainActivity extends AppCompatActivity {
-
-    /*The main edits I made to this experiment were to
-    * make it a truly functioning login. So, you can only
-    * login if you have previously signed up, and if you enter
-    * the wrong username or password on the login, you cannot
-    * enter the application.*/
-
-    private TextView messageText;   // define message textview variable
-    private TextView usernameText;  // define username textview variable
+    //private TextView messageText;   // define message textview variable
+    //private TextView usernameText;  // define username textview variable
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
+
+    //FIXME: implement settings and leaderboard buttons
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);             // link to Main activity XML
+        setContentView(R.layout.activity_home);             // link to Main activity XML
 
         /* initialize UI elements */
-        messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        usernameText = findViewById(R.id.main_username_txt);// link to username textview in the Main activity XML
+        //messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
+        //usernameText = findViewById(R.id.main_username_txt);// link to username textview in the Main activity XML
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Main activity XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Main activity XML
 
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras == null) {
-            messageText.setText("Home Page");
-            usernameText.setVisibility(View.INVISIBLE);             // set username text invisible initially
+            //messageText.setText("Home Page");
+            //usernameText.setVisibility(View.INVISIBLE);             // set username text invisible initially
         } else {
-            messageText.setText("Welcome");
-            usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
+            //messageText.setText("Welcome");
+            //usernameText.setText(extras.getString("USERNAME")); // this will come from LoginActivity
             loginButton.setVisibility(View.INVISIBLE);              // set login button invisible
             signupButton.setVisibility(View.INVISIBLE);             // set signup button invisible
+            //FIXME: set settings and leaderboard buttons invisible
         }
 
         /* click listener on login button pressed */
@@ -52,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when login button is pressed, use intent to switch to Login Activity */
-                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                Intent intent = new Intent(HomeScreen.this, LoginActivity.class);
                 startActivity(intent);
             }
         });
@@ -63,7 +58,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
-                Intent intent = new Intent(MainActivity.this, SignupActivity.class);
+                Intent intent = new Intent(HomeScreen.this, SignupActivity.class);
                 startActivity(intent);
             }
         });
