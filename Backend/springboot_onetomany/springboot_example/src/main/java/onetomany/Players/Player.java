@@ -2,6 +2,7 @@ package onetomany.Players;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.Accounts.Account;
+import onetomany.Stats.Stats;
 
 import javax.persistence.*;
 
@@ -22,7 +23,6 @@ public class Player {
     private int difficulty;
     private int level;
     private Boolean isSingleplayer;
-    private int statsId;
     private int saveId;
 
 
@@ -36,13 +36,18 @@ public class Player {
     @JsonIgnore
     private Account Account;
 
+    @OneToOne
+    @JoinColumn(name = "Stat_id")
+    @JsonIgnore
+    private Stats Stats;
+
      // =============================== Constructors ================================== //
 
     public Player(){
 
     }
     
-    public Player( int shape, double health, double xp, int color, int difficulty, int level, Boolean isSingleplayer, int statsId, int saveId) {
+    public Player( int shape, double health, double xp, int color, int difficulty, int level, Boolean isSingleplayer, int saveId) {
         this.shape = shape;
         this.health = health;
         this.xp = xp;
@@ -50,7 +55,6 @@ public class Player {
         this.difficulty = difficulty;
         this.level = level;
         this.isSingleplayer = isSingleplayer;
-        this.statsId = statsId;
         this.saveId = saveId;
     }
 
@@ -98,6 +102,10 @@ public class Player {
         this.Account = Account;
     }
 
+    public Stats getStats() {return Stats; }
+
+    public void setStats(Stats Stats) { this.Stats = Stats; }
+
     public int getDifficulty() {
         return difficulty;
     }
@@ -129,14 +137,6 @@ public class Player {
 
     public void setIsSingleplayer(Boolean isSingleplayer) {
         this.isSingleplayer = isSingleplayer;
-    }
-
-    public int getStatsId() {
-        return statsId;
-    }
-
-    public void setStatsId(int statsId) {
-        this.statsId = statsId;
     }
 
     public int getSaveId() {

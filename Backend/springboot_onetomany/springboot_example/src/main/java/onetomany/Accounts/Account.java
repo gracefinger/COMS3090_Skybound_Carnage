@@ -1,5 +1,6 @@
 package onetomany.Accounts;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.AccSettings.Settings;
 import onetomany.Players.Player;
 
@@ -38,6 +39,7 @@ public class Account {
      * @OneToMany tells springboot that one instance of Account can map to multiple instances of Player OR one Account row can map to multiple rows of the player table 
      */
     @OneToMany(mappedBy = "Account" )
+    @JsonIgnore
     private List<Player> players;
 
      // =============================== Constructors ================================== //

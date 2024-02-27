@@ -1,6 +1,7 @@
 package onetomany.AccSettings;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import onetomany.Accounts.Account;
 
 import javax.persistence.*;
@@ -33,7 +34,7 @@ public class Settings {
      * @JsonIgnore is to assure that there is no infinite loop while returning either Account/Settings objects (Settings->Account->Settings->...)
      */
     @OneToOne(mappedBy = "settings" )
-    @JsonIgnore
+    @JsonIgnoreProperties("account")
     private Account Account;
 
     
