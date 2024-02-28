@@ -64,18 +64,15 @@ public class LeaderboardActivity extends AppCompatActivity {
         backBtn = findViewById(R.id.backBtn);
 
 
-        //KEEPING THIS FOR NOW BECAUSE WE WILL HAVE TO USE INTENTS TO SWITCH SCREENS
         /* click listener on signup button pressed */
-        /*
-        signupButton.setOnClickListener(new View.OnClickListener() {
+        backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
                 //when signup button is pressed, use intent to switch to Signup Activity
-                Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
+                Intent intent = new Intent(LeaderboardActivity.this, Home.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });
-         */
     }
 }
