@@ -10,7 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-public class SignupActivity extends AppCompatActivity {
+public class Signup extends AppCompatActivity {
 
     private TextView TopMessage;   //this is the message at the top
     private EditText usernameEditText;  // define username edittext variable
@@ -27,7 +27,7 @@ public class SignupActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_signup);
+        setContentView(R.layout.signup);
 
         /* initialize UI elements */
         usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML
@@ -45,7 +45,7 @@ public class SignupActivity extends AppCompatActivity {
 
                 if(hasSignedUp) {
                     /* when login button is pressed, use intent to switch to Login Activity */
-                    Intent intent = new Intent(SignupActivity.this, LoginActivity.class);
+                    Intent intent = new Intent(Signup.this, Login.class);
                     intent.putExtra("USERNAME", username);  // key-value to pass to the LoginActivity
                     intent.putExtra("PASSWORD", password);  // key-value to pass to the LoginActivity
                     startActivity(intent);  // go to LoginActivity

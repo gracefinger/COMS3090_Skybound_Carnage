@@ -9,7 +9,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-public class LoginActivity extends AppCompatActivity {
+public class Login extends AppCompatActivity {
 
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);            // link to Login activity XML
+        setContentView(R.layout.login);            // link to Login activity XML
 
         /* initialize UI elements */
         usernameEditText = findViewById(R.id.login_username_edt);
@@ -33,7 +33,6 @@ public class LoginActivity extends AppCompatActivity {
         backButton = findViewById(R.id.login_back_btn);
         TopMessage = findViewById(R.id.login_top_message); //link to top message in XML
 
-        //I added the following block in to ensure that you can only login if you have previously signed up
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras != null) {
@@ -54,7 +53,7 @@ public class LoginActivity extends AppCompatActivity {
                 if(username.equals(username_data) && password.equals(password_data)){
                     /* when login button is pressed, use intent to switch to Character Customization */
                     //FIXME create Character Customization Screen to switch to
-                    Intent intent = new Intent(LoginActivity.this, HomeScreen.class);
+                    Intent intent = new Intent(Login.this, Home.class);
                     intent.putExtra("USERNAME", username);  // key-value to send to Database
                     intent.putExtra("PASSWORD", password);  // key-value to send to Database
                     startActivity(intent);  // go to CharacterCustomization with key value data to refer to player
@@ -71,7 +70,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when signup button is pressed, use intent to switch to Signup Activity */
-                Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
+                Intent intent = new Intent(Login.this, Signup.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });
@@ -80,7 +79,8 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 /* when back button is pressed, use intent to switch back to Home*/
-                Intent intent = new Intent(LoginActivity.this, HomeScreen.class);
+                Intent intent = new Intent(Login.this, Home.class);
+
                 startActivity(intent);  // go to LoginActivity
             }
         });

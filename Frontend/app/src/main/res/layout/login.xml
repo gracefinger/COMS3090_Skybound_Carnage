@@ -2,20 +2,20 @@
 <androidx.appcompat.widget.LinearLayoutCompat
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:context=".HomeScreen"
+    tools:context=".Home"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:background="#fb6f92"
     android:orientation="vertical">
 
     <TextView
-        android:id="@+id/signup_top_message"
-        android:text="Signup Activity"
+        android:id="@+id/login_top_message"
+        android:text="@string/login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="25dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="25dp"
         android:textSize="30dp"
         android:textColor="#ffffff">
     </TextView>
@@ -24,7 +24,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginBottom="5dp"
+        android:layout_marginBottom="30dp"
         android:orientation="horizontal">
 
         <TextView
@@ -36,7 +36,7 @@
         </TextView>
 
         <EditText
-            android:id="@+id/signup_username_edt"
+            android:id="@+id/login_username_edt"
             android:layout_width="wrap_content"
             android:layout_height="50dp"
             android:hint="Enter Username Here">
@@ -59,7 +59,7 @@
         </TextView>
 
         <EditText
-            android:id="@+id/signup_password_edt"
+            android:id="@+id/login_password_edt"
             android:layout_width="wrap_content"
             android:inputType="textPassword"
             android:layout_height="50dp"
@@ -72,58 +72,33 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="70sp"
-            android:text="confirm\npassword: "
-            android:textSize="20dp"
-            android:textColor="#ffffff">
-        </TextView>
-
-        <EditText
-            android:id="@+id/signup_confirm_edt"
-            android:layout_width="wrap_content"
-            android:inputType="textPassword"
-            android:layout_height="70dp"
-            android:hint="Enter Password Here">
-        </EditText>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="50dp"
         android:orientation="horizontal">
 
         <Button
-            android:id="@+id/signup_login_btn"
+            android:id="@+id/login_login_btn"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginRight="10dp"
             android:text="Login"
-            android:backgroundTint="@color/black"
             android:textSize="20sp"
+            android:backgroundTint="@color/black"
             android:textColor="#ffffff">
         </Button>
 
         <Button
-            android:id="@+id/signup_signup_btn"
+            android:id="@+id/login_signup_btn"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
-            android:layout_marginRight="10dp"
             android:text="Signup"
-            android:backgroundTint="@color/black"
             android:textSize="20sp"
+            android:backgroundTint="@color/black"
             android:textColor="#ffffff">
         </Button>
 
         <Button
-            android:id="@+id/signup_back_btn"
+            android:id="@+id/login_back_btn"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
