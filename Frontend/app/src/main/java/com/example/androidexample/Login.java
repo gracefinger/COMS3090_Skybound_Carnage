@@ -80,6 +80,7 @@ public class Login extends AppCompatActivity {
             public void onClick(View v) {
                 /* when back button is pressed, use intent to switch back to Home*/
                 Intent intent = new Intent(Login.this, Home.class);
+
                 startActivity(intent);  // go to LoginActivity
             }
         });
