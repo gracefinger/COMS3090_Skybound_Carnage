@@ -13,8 +13,8 @@ public class Home extends AppCompatActivity {
     //private TextView usernameText;  // define username textview variable
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
-   // private Button settingsButton;  //define settings button variable
-//    private Button leaderboardButton;//define leaderboard button variable
+    private Button settingsButton;  //define settings button variable
+    private Button leaderboardButton;//define leaderboard button variable
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,8 +24,8 @@ public class Home extends AppCompatActivity {
         /* initialize UI elements */
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Home XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
-        //settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
-       // leaderboardButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
+        settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
+        leaderboardButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -47,22 +47,22 @@ public class Home extends AppCompatActivity {
             }
         });
 
-       // settingsButton.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                /* when settings button is pressed, use intent to switch to settings Activity */
-//                Intent intent = new Intent(Home.this, Settings.class);
-//                startActivity(intent);
-//            }
-      //  });
+        settingsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                /* when settings button is pressed, use intent to switch to settings Activity */
+                Intent intent = new Intent(Home.this, SettingsActivity.class);
+                startActivity(intent);
+            }
+        });
 
-     //   leaderboardButton.setOnClickListener(new View.OnClickListener() {
-           // @Override
-//            public void onClick(View v) {
-//                /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
-//                Intent intent = new Intent(Home.this, Leaderboard.class);
-//                startActivity(intent);
-//            }
-       // });
+        leaderboardButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
+                Intent intent = new Intent(Home.this, LeaderboardActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 }
