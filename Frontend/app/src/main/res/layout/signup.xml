@@ -115,7 +115,19 @@
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
             android:text="Signup"
+            android:backgroundTint="@color/black"
+            android:textSize="20sp"
+            android:textColor="#ffffff">
+        </Button>
+
+        <Button
+            android:id="@+id/signup_back_btn"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="Back"
             android:backgroundTint="@color/black"
             android:textSize="20sp"
             android:textColor="#ffffff">
