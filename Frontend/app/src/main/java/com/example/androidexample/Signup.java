@@ -79,7 +79,7 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 /* when back button is pressed, use intent to switch back to Home*/
-                Intent intent = new Intent(SignupActivity.this, HomeScreen.class);
+                Intent intent = new Intent(Signup.this, Home.class);
                 startActivity(intent);  // go to LoginActivity
             }
         });
