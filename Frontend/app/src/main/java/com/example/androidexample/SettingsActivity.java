@@ -114,26 +114,10 @@ public class SettingsActivity extends AppCompatActivity {
                 startActivity(intent);  // go to SignupActivity
             }
         });
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-        sendButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //url = etUrl.getText().toString();
-                requestBody = etRequest.getText().toString();
-
-=======
-=======
->>>>>>> cc8af9360437d4531e0309c2506d427d21ecfe7c
         applyBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //send PUT request to server
-<<<<<<< HEAD
->>>>>>> main
-=======
->>>>>>> cc8af9360437d4531e0309c2506d427d21ecfe7c
             }
         });
     }
