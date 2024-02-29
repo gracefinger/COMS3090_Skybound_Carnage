@@ -52,7 +52,7 @@ public class AccountController {
         return AccountRepository.findById(id);
     }   
     
-    @PutMapping("/Accounts/{AccountId}/settingss/{settingsId}")
+    @PutMapping("/Accounts/{AccountId}/settings/{settingsId}")
     String assignSettingsToAccount(@PathVariable int AccountId,@PathVariable int settingsId){
         Account Account = AccountRepository.findById(AccountId);
         Settings settings = settingsRepository.findById(settingsId);

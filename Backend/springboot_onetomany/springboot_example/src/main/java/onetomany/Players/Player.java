@@ -32,7 +32,7 @@ public class Player {
      * @JsonIgnore is to assure that there is no infinite loop while returning either Account/Player objects (Player->Account->[Players]->...)
      */
     @ManyToOne
-    @JoinColumn(name = "Account_id")
+    @JoinColumn(name = "account_id")
     @JsonIgnore
     private Account Account;
 

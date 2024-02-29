@@ -38,8 +38,7 @@ public class Account {
      /*
      * @OneToMany tells springboot that one instance of Account can map to multiple instances of Player OR one Account row can map to multiple rows of the player table 
      */
-    @OneToMany(mappedBy = "Account" )
-    @JsonIgnore
+    @OneToMany
     private List<Player> players;
 
      // =============================== Constructors ================================== //
