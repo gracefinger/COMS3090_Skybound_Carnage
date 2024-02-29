@@ -29,7 +29,7 @@ public class JsonArrReqActivity extends AppCompatActivity {
     private ListAdapter adapter;
     private ListView listView;
 
-    private static final String URL_JSON_ARRAY = "https://4959def0-a25b-483b-9ddf-f353b2db266d.mock.pstmn.io/leaderboard";
+    private static final String URL_JSON_ARRAY = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
