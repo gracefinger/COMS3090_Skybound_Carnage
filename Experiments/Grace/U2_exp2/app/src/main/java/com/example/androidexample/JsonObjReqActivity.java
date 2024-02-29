@@ -24,9 +24,9 @@ import java.util.Map;
 public class JsonObjReqActivity extends AppCompatActivity {
 
     private Button btnJsonObjReq;
-    private TextView tvName, tvEmail, tvPhone;
+    private TextView tvUserName, tvPassword;
 
-    private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
+    private static final String URL_JSON_OBJECT = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/user";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,9 +34,8 @@ public class JsonObjReqActivity extends AppCompatActivity {
         setContentView(R.layout.activity_json_obj_req);
 
         btnJsonObjReq = findViewById(R.id.btnJsonObj);
-        tvName = findViewById(R.id.nameTv);
-        tvEmail = findViewById(R.id.emailTv);
-        tvPhone = findViewById(R.id.phoneTv);
+        tvUserName = findViewById(R.id.usernameTv);
+        tvPassword = findViewById(R.id.passwordTv);
 
         btnJsonObjReq.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -60,14 +59,12 @@ public class JsonObjReqActivity extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
                         try {
                             // Parse JSON object data
-                            String name = response.getString("name");
-                            String email = response.getString("email");
-                            String phone = response.getString("phone");
+                            String username = response.getString("username");
+                            String password = response.getString("password");
 
                             // Populate text views with the parsed data
-                            tvName.setText(name);
-                            tvEmail.setText(email);
-                            tvPhone.setText(phone);
+                            tvUserName.setText(username);
+                            tvPassword.setText(password);
 
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -78,22 +75,24 @@ public class JsonObjReqActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
+                        tvUserName.setText("Error");
+                        tvPassword.setText("Error");
                     }
                 }
         ) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
                 return headers;
             }
 
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
+                params.put("param1", "value1");
+                params.put("param2", "value2");
                 return params;
             }
         };
