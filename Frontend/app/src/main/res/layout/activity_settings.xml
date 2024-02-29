@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    tools:context=".Home"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:background="@color/main_theme_pink"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/Settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:text="Settings"
+        android:textColor="@color/white"
+        android:layout_gravity="center"
+        android:textSize="30sp">
+    </TextView>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
+        android:layout_marginLeft="10dp">
+        <TextView
+            android:id="@+id/Enable_Master_Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:text="Enable Master Volume:"
+            android:textSize="20sp">
+        </TextView>
+
+        <ToggleButton
+            android:id="@+id/MasterSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp">
+        </ToggleButton>
+
+        <TextView
+            android:id="@+id/Master_Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:text="Master Volume:"
+            android:textColor="@color/white"
+            android:textSize="20sp">
+        </TextView>
+
+        <EditText
+            android:id="@+id/editMasterVolume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ems="8"
+            android:hint="1-100"
+            android:inputType="number"
+            android:minHeight="48dp">
+        </EditText>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginLeft="10dp">
+        <TextView
+            android:id="@+id/Enable_Music_Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:text="Enable Music Volume:"
+            android:textSize="20sp">
+        </TextView>
+
+        <ToggleButton
+            android:id="@+id/MusicSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp">
+        </ToggleButton>
+
+        <TextView
+            android:id="@+id/Music_Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="17dp"
+            android:text="Music Volume:"
+            android:textColor="@color/white"
+            android:textSize="20sp">
+        </TextView>
+
+        <EditText
+            android:id="@+id/editMusicVolume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ems="8"
+            android:hint="1-100"
+            android:inputType="number"
+            android:minHeight="48dp">
+        </EditText>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginLeft="10dp">
+        <TextView
+            android:id="@+id/Enable_Sound_Effects"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:text="Enable Sound Effects:"
+            android:textSize="20sp">
+        </TextView>
+
+        <ToggleButton
+            android:id="@+id/EffectSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp">
+        </ToggleButton>
+
+        <TextView
+            android:id="@+id/Sound_Effects_Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sound Effects Volume:"
+            android:textColor="@color/white"
+            android:layout_marginLeft="20dp"
+            android:textSize="20sp">
+        </TextView>
+
+        <EditText
+            android:id="@+id/editEffectsVolume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ems="5"
+            android:hint="1-100"
+            android:inputType="number"
+            android:minHeight="48dp">
+        </EditText>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="25dp"
+        android:layout_gravity="center">
+
+        <Button
+            android:id="@+id/backBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Back to Menu"
+            android:layout_marginRight="10dp"
+            android:backgroundTint="@color/black">
+        </Button>
+
+        <Button
+            android:id="@+id/ApplyBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Apply Settings"
+            android:layout_marginLeft="10dp"
+            android:backgroundTint="@color/black">
+        </Button>
+
+    </LinearLayout>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/linearLayoutCompat"
+    android:background="@color/main_theme_pink"
+    tools:context=".Home">
+
+    <TextView
+        android:id="@+id/main_msg_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="79dp"
+        android:text="@string/app_name"
+        android:textColor="#ffffff"
+        android:textSize="50sp"
+        app:layout_constraintBottom_toTopOf="@+id/main_signup_btn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/main_signup_btn"
+        android:layout_width="175dp"
+        android:layout_height="75dp"
+        android:layout_marginStart="44dp"
+        android:layout_marginEnd="225dp"
+        android:layout_marginBottom="25dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/signup"
+        android:textColor="#ffffff"
+        android:textSize="21sp"
+        app:layout_constraintBottom_toTopOf="@+id/main_leaderboard_btn"
+        app:layout_constraintEnd_toStartOf="@+id/main_login_btn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/main_msg_txt" />
+
+    <Button
+        android:id="@+id/main_login_btn"
+        android:layout_width="175dp"
+        android:layout_height="75dp"
+        android:layout_marginEnd="64dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/login"
+        android:textColor="#ffffff"
+        android:textSize="21sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/main_signup_btn"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/main_settings_btn"
+        android:layout_width="175dp"
+        android:layout_height="75dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginEnd="225dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/settings"
+        android:textColor="#ffffff"
+        android:textSize="21sp"
+        app:layout_constraintBottom_toBottomOf="@+id/main_leaderboard_btn"
+        app:layout_constraintEnd_toStartOf="@+id/main_leaderboard_btn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/main_leaderboard_btn" />
+
+    <Button
+        android:id="@+id/main_leaderboard_btn"
+        android:layout_width="175dp"
+        android:layout_height="75dp"
+        android:layout_marginEnd="63dp"
+        android:layout_marginBottom="56dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/leaderboard"
+        android:textColor="#ffffff"
+        android:textSize="21sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/main_settings_btn"
+        app:layout_constraintTop_toBottomOf="@+id/main_signup_btn" />
+
+    <!--    <TextView-->
+    <!--        android:id="@+id/main_username_txt"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:text="{{username}}"-->
+    <!--        android:layout_gravity="center"-->
+    <!--        android:layout_marginTop="10dp"-->
+    <!--        android:layout_marginBottom="100dp"-->
+    <!--        android:textSize="30sp"-->
+    <!--        android:textColor="#000000">-->
+    <!--    </TextView>-->
+
+</androidx.constraintlayout.widget.ConstraintLayout>
