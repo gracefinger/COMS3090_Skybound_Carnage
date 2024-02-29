@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.ToggleButton;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -32,14 +33,15 @@ public class SettingsActivity extends AppCompatActivity {
     private TextView masterVolume; //variable master volume text
     private TextView musicVolume; //variable holding music volume text
     private TextView soundEffectVolume; //variable holding sound effect volume text
-    private Switch masterSwitch; //variable holding master switch data?
-    private Switch musicSwitch; //variable holding music switch data?
-    private Switch soundEffectSwitch; //variable holding sound effect switch data?
+    private ToggleButton masterSwitch; //variable holding master switch data?
+    private ToggleButton musicSwitch; //variable holding music switch data?
+    private ToggleButton soundEffectSwitch; //variable holding sound effect switch data?
     private EditText userMasterVolume; //Variable holding user num input for master volume
     private EditText userMusicVolume; //Variable holding user num input for music volume
     private EditText userSoundEffectVolume; //Variable holding user num input for sound effect volume
 
     private Button backBtn; //Takes user back to main screen
+    private Button applyBtn; //sends a put request to server to save user's settings
 
 
     private String url = "https://jsonplaceholder.typicode.com/users/1";
@@ -68,7 +70,7 @@ public class SettingsActivity extends AppCompatActivity {
         musicVolume = findViewById(R.id.Music_Volume);
         soundEffectVolume = findViewById(R.id.Sound_Effects_Volume);
 
-        //Initializing switches
+        //Initializing toggle buttons
         masterSwitch = findViewById(R.id.MasterSwitch);
         musicSwitch = findViewById(R.id.MusicSwitch);
         soundEffectSwitch = findViewById(R.id.EffectSwitch);
@@ -81,6 +83,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         //Button that takes user back to main screen
         backBtn = findViewById(R.id.backBtn);
+        //button that applies settings; sending a PUT request to server
+        applyBtn = findViewById(R.id.ApplyBtn);
 
 
         //Temp method for how I think I will keep user input volume >0 and <100
@@ -102,23 +106,19 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
 
-        /* click listener on signup button pressed */
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                //when signup button is pressed, use intent to switch to Signup Activity
+                //when back button is pressed, use intent to switch to Home screen
                 Intent intent = new Intent(SettingsActivity.this, Home.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });
 
-        sendButton.setOnClickListener(new View.OnClickListener() {
+        applyBtn.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                //url = etUrl.getText().toString();
-                requestBody = etRequest.getText().toString();
-
+            public void onClick(View view) {
+                //send PUT request to server
             }
         });
     }
