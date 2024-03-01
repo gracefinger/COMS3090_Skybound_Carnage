@@ -35,6 +35,9 @@ public class AccountController {
         return AccountRepository.findById(id);
     }
 
+    @GetMapping(path = "/Accounts/user/{user}")
+    Account getAccountByUser(@PathVariable String user) {return AccountRepository.findByUsername(user);}
+
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
@@ -62,6 +65,12 @@ public class AccountController {
         Account.setSettings(settings);
         AccountRepository.save(Account);
         return success;
+    }
+
+    @GetMapping("/Accounts/{AccountId}/settings")
+    Settings getSettingsOfAccount(@PathVariable int AccountId){
+        int SettingsId = AccountRepository.findById(AccountId).getSettings().getId();
+        return settingsRepository.findById(SettingsId);
     }
 
     @DeleteMapping(path = "/Accounts/{id}")

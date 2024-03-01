@@ -32,7 +32,7 @@ public class Stats {
      * @OneToOne creates a relation between the current entity/table(Stats) with the entity/table defined below it(Player)
      * @JsonIgnore is to assure that there is no infinite loop while returning either Player/Stats objects (Stats->Player->Stats->...)
      */
-    @OneToOne(mappedBy = "Stats" )
+    @OneToOne
     @JsonIgnore
     private Player Player;
 

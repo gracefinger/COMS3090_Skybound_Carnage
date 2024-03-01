@@ -36,9 +36,8 @@ public class Player {
     @JsonIgnore
     private Account Account;
 
-    @OneToOne
-    @JoinColumn(name = "Stat_id")
-    @JsonIgnore
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "stats_id")
     private Stats Stats;
 
      // =============================== Constructors ================================== //
