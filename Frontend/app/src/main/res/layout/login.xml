@@ -87,6 +87,17 @@
         </Button>
 
         <Button
+            android:id="@+id/login_begin_btn"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="10dp"
+            android:text="Begin"
+            android:textSize="20sp"
+            android:backgroundTint="@color/black"
+            android:textColor="#ffffff">
+        </Button>
+
+        <Button
             android:id="@+id/login_signup_btn"
             android:layout_width="150dp"
             android:layout_height="wrap_content"

@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class Signup extends AppCompatActivity {
 
-    private static final String POST_ACCOUNT = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/accounts";
+    private static final String POST_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
     private TextView TopMessage;   //this is the message at the top
     private EditText usernameEditText;  // define username edittext variable
     private EditText emailEditText;     //define email edittext variable
@@ -83,9 +83,11 @@ public class Signup extends AppCompatActivity {
                 password = passwordEditText.getText().toString();
                 confirm = confirmEditText.getText().toString();
 
+                JSONObject object = makeString(username, email, password);
+
                 if (password.equals(confirm)){
                     Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
-                    makeJsonObjReq();
+                    makeJsonObjReq(object);
                 }else {
                     Toast.makeText(getApplicationContext(), "Password does not match", Toast.LENGTH_LONG).show();
                 }
@@ -102,18 +104,22 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-    //this block of code creates a JSON object using the username, email, and password info sent in from the user
-    String jsonString = "{\"username\":\"" + username + "\", \"email\":\"" + email + "\", \"password\":\"" + password + "\"}";
-    JSONObject obj;
-    {
-        try {
-            obj = new JSONObject(jsonString);
-        } catch (JSONException err) {
-            Log.d("Failure to make JSON obj", err.toString());
+    //this method creates a JSON object using the username, email, and password info sent in from the user
+    JSONObject makeString(String username, String email, String password) {
+        String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\"}", username, email, password);
+        JSONObject obj;
+        {
+            try {
+                obj = new JSONObject(jsonString);
+                return obj;
+            } catch (JSONException err) {
+                Log.d("Failure to make JSON obj", err.toString());
+                return null;
+            }
         }
     }
 
-    private void makeJsonObjReq() {
+    private void makeJsonObjReq(JSONObject obj) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
                 POST_ACCOUNT,

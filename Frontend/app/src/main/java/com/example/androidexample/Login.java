@@ -26,18 +26,20 @@ import java.util.Map;
 
 public class Login extends AppCompatActivity {
 
-    private static final String GET_ACCOUNT = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/accounts/gracie";
+    private static final String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
 
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
     private Button loginButton;         // define login button variable
     private Button signupButton;        // define signup button variable
     private Button backButton;          //define back button variable
+    private Button beginButton;
     private String username_data;   //variable to hold the username entered in signup
     private String password_data;   //variable to hold the password entered in signup
     private TextView TopMessage; //variable for the message at the top
 
     private TextView id, username, email, password;
+    private boolean loggedIn = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +52,7 @@ public class Login extends AppCompatActivity {
         loginButton = findViewById(R.id.login_login_btn);    // link to login button in the Login activity XML
         signupButton = findViewById(R.id.login_signup_btn);  // link to signup button in the Login activity XML
         backButton = findViewById(R.id.login_back_btn);
+        beginButton = findViewById(R.id.login_begin_btn);
         TopMessage = findViewById(R.id.login_top_message); //link to top message in XML
         id = findViewById(R.id.userid);
         username = findViewById(R.id.username);
@@ -69,7 +72,6 @@ public class Login extends AppCompatActivity {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                makeJsonObjReq();
                 /* grab strings from user inputs */
                 String usernameEntered = usernameEditText.getText().toString();
                 String passwordEntered = passwordEditText.getText().toString();
@@ -78,10 +80,7 @@ public class Login extends AppCompatActivity {
                 if(usernameEntered.equals(username_data) && passwordEntered.equals(password_data)){
                     //get the user data from database and send it as a bundle to the next activity
                     makeJsonObjReq();
-                    /* when login button is pressed, use intent to switch to Character Customization */
-                    Intent intent = new Intent(Login.this, CharacterCustomization.class);
-                    intent.putExtra("USERNAME", username.getText().toString());  // key-value to send to CharacterCustomization
-                    startActivity(intent);  // go to CharacterCustomization with key value data to refer to player
+                    loggedIn = true;
                 }else{
                     //if data does not match, user cannot login, so they stay on the login page
                     TopMessage.setText("Incorrect. Please try again.");
@@ -109,6 +108,19 @@ public class Login extends AppCompatActivity {
                 startActivity(intent);  // go to Home
             }
         });
+
+        beginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(loggedIn) {
+                    /* when begin button is pressed, use intent to switch to Character Customization*/
+                    Intent intent = new Intent(Login.this, CharacterCustomization.class);
+                    startActivity(intent);  // go to Character Customization
+                }else{
+                    Toast.makeText(getApplicationContext(), "you are not logged in", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
     }
 
     private void makeJsonObjReq() {
@@ -124,7 +136,7 @@ public class Login extends AppCompatActivity {
                             // Parse JSON object data
                             int idX = response.getInt("id");
                             String usernameX = response.getString("username");
-                            String emailX = response.getString("email");
+                            String emailX = response.getString("emailId");
                             String passwordX = response.getString("password");
 
                             id.setText(idX);
@@ -135,6 +147,7 @@ public class Login extends AppCompatActivity {
                             Toast.makeText(getApplicationContext(), "successful login", Toast.LENGTH_LONG).show();
                         } catch (JSONException e) {
                             e.printStackTrace();
+                            Toast.makeText(getApplicationContext(), "login failure", Toast.LENGTH_LONG).show();
                         }
                     }
                 },
