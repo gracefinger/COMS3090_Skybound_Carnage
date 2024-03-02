@@ -22,6 +22,7 @@ public class Account {
     private String username;
     private String emailId;
     private String password;
+    @JsonIgnore
     private boolean ifActive;
 
     /*
@@ -31,6 +32,7 @@ public class Account {
      */
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "settings_id")
+    @JsonIgnore
     private Settings settings;
 
 
@@ -39,6 +41,7 @@ public class Account {
      * @OneToMany tells springboot that one instance of Account can map to multiple instances of Player OR one Account row can map to multiple rows of the player table 
      */
     @OneToMany
+    @JsonIgnore
     private List<Player> players;
 
      // =============================== Constructors ================================== //
