@@ -33,8 +33,8 @@ public class Settings {
      * @OneToOne creates a relation between the current entity/table(Settings) with the entity/table defined below it(Account)
      * @JsonIgnore is to assure that there is no infinite loop while returning either Account/Settings objects (Settings->Account->Settings->...)
      */
-    @OneToOne(mappedBy = "settings" )
-    @JsonIgnoreProperties("account")
+    @OneToOne
+    @JsonIgnore
     private Account Account;
 
     

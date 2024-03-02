@@ -55,7 +55,10 @@ public class UserController {
         User user = userRepository.findById(id);
         if(user == null)
             return null;
-        userRepository.save(request);
+        userRepository.findById(id).setEmailId(request.getEmailId());
+        userRepository.findById(id).setIfActive(request.getIsActive());
+        userRepository.findById(id).setJoiningDate(request.getJoiningDate());
+        userRepository.findById(id).setName(request.getName());
         return userRepository.findById(id);
     }   
     

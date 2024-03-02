@@ -36,7 +36,13 @@ public class PlayerController {
         Player Player = PlayerRepository.findById(id);
         if(Player == null)
             return null;
-        PlayerRepository.save(request);
+        PlayerRepository.findById(id).setColor(request.getColor());
+        PlayerRepository.findById(id).setDifficulty(request.getDifficulty());
+        PlayerRepository.findById(id).setHealth(request.getHealth());
+        PlayerRepository.findById(id).setIsSingleplayer(request.getIsSingleplayer());
+        PlayerRepository.findById(id).setLevel(request.getLevel());
+        PlayerRepository.findById(id).setXp(request.getXp());
+        PlayerRepository.findById(id).setShape(request.getShape());
         return PlayerRepository.findById(id);
     } 
       

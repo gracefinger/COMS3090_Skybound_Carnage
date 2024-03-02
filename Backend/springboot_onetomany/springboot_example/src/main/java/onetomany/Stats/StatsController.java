@@ -1,5 +1,6 @@
 package onetomany.Stats;
 
+import onetomany.Users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,7 +44,13 @@ public class StatsController {
         Stats Stats = StatsRepository.findById(id);
         if(Stats == null)
             return null;
-        StatsRepository.save(request);
+        StatsRepository.findById(id).setFloor(request.getFloor());
+        StatsRepository.findById(id).setHealth(request.getHealth());
+        StatsRepository.findById(id).setItems(request.getItems());
+        StatsRepository.findById(id).setKills(request.getKills());
+        StatsRepository.findById(id).setLevel(request.getLevel());
+        StatsRepository.findById(id).setTimeLeft(request.getTimeLeft());
+        StatsRepository.findById(id).setXp(request.getXp());
         return StatsRepository.findById(id);
     }
 

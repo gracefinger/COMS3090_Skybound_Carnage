@@ -43,7 +43,14 @@ public class SettingsController {
         Settings Settings = SettingsRepository.findById(id);
         if(Settings == null)
             return null;
-        SettingsRepository.save(request);
+//        SettingsRepository.save(request);
+//        return SettingsRepository.findById(id);
+        SettingsRepository.findById(id).setMasterSound(request.getMasterSound());
+        SettingsRepository.findById(id).setMasterVolume(request.getMasterVolume());
+        SettingsRepository.findById(id).setMusicSound(request.getMusicSound());
+        SettingsRepository.findById(id).setMusicVolume(request.getMusicVolume());
+        SettingsRepository.findById(id).setSfxSound(request.getSfxSound());
+        SettingsRepository.findById(id).setSfxVolume(request.getSfxVolume());
         return SettingsRepository.findById(id);
     }
 

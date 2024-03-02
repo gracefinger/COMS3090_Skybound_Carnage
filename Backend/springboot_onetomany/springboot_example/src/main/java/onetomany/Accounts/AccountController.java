@@ -1,10 +1,12 @@
 package onetomany.Accounts;
 
+import com.fasterxml.jackson.databind.util.JSONPObject;
 import onetomany.AccSettings.Settings;
 import onetomany.AccSettings.SettingsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.transaction.Transactional;
 import java.util.List;
 
 /**
@@ -35,10 +37,16 @@ public class AccountController {
         return AccountRepository.findById(id);
     }
 
+    @GetMapping(path = "/Accounts/user/{user}")
+    Account getAccountByUser(@PathVariable String user) {return AccountRepository.findByUsername(user);}
+
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
             return failure;
+        Settings setting = new Settings();
+        settingsRepository.save(setting);
+        Account.setSettings(setting);
         AccountRepository.save(Account);
         return success;
     }
@@ -48,7 +56,13 @@ public class AccountController {
         Account Account = AccountRepository.findById(id);
         if(Account == null)
             return null;
-        AccountRepository.save(request);
+        AccountRepository.findById(id).setUsername(request.getUsername());
+        AccountRepository.findById(id).setPassword(request.getPassword());
+        AccountRepository.findById(id).setEmailId(request.getEmailId());
+        AccountRepository.findById(id).setSettings(request.getSettings());
+        AccountRepository.findById(id).setPlayers(request.getPlayers());
+        AccountRepository.findById(id).setIfActive(request.getIsActive());
+
         return AccountRepository.findById(id);
     }   
     
@@ -63,6 +77,13 @@ public class AccountController {
         AccountRepository.save(Account);
         return success;
     }
+
+    @GetMapping("/Accounts/{AccountId}/settings")
+    Settings getSettingsOfAccount(@PathVariable int AccountId){
+        int SettingsId = AccountRepository.findById(AccountId).getSettings().getId();
+        return settingsRepository.findById(SettingsId);
+    }
+
 
     @DeleteMapping(path = "/Accounts/{id}")
     String deleteSettings(@PathVariable int id){
