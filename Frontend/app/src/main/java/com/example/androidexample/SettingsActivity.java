@@ -11,6 +11,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.ToggleButton;
 
 import com.android.volley.AuthFailureError;
@@ -46,7 +47,9 @@ public class SettingsActivity extends AppCompatActivity {
     private Button applyBtn; //sends a put request to server to save user's settings
 
 
-    private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Settings";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/5";
+    //"https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Settings"
+    //"http://coms-309-020.class.las.iastate.edu:8080/Settings/5"
     private Button sendButton;
     //private TextView tvResponse;
     private Spinner spMethod;
@@ -138,13 +141,8 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(View view) {
                 //send PUT request to server
                 putRequest();
-            }
-        });
+                Toast.makeText(getApplicationContext(), "success", Toast.LENGTH_LONG).show();
 
-        editMasterVolume.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //when back button is pressed, use intent to switch to Home screen
             }
         });
     }
@@ -231,6 +229,15 @@ public class SettingsActivity extends AppCompatActivity {
                         "\"masterSound\":\"" + isMasterEnabled + "\",  " +
                         "\"musicSound\":\"" + isMusicEnabled + "\",    " +
                         "\"sfxSound\":\"" + isEffectsEnabled + "\"}");
+
+                /*
+                "{\"masterVolume\":\"" + masterVolume + "\",   " +
+                        "\"musicVolume\":\"" + musicVolume + "\",    " +
+                        "\"sfxVolume\":\"" + effectsVolume + "\",    " +
+                        "\"masterSound\":\"" + isMasterEnabled + "\",  " +
+                        "\"musicSound\":\"" + isMusicEnabled + "\",    " +
+                        "\"sfxSound\":\"" + isEffectsEnabled + "\"}"
+                 */
 
             } catch (Exception e) {
                 e.printStackTrace();
