@@ -80,7 +80,6 @@ public class Login extends AppCompatActivity {
                 if(usernameEntered.equals(username_data) && passwordEntered.equals(password_data)){
                     //get the user data from database and send it as a bundle to the next activity
                     makeJsonObjReq();
-                    loggedIn = true;
                 }else{
                     //if data does not match, user cannot login, so they stay on the login page
                     TopMessage.setText("Incorrect. Please try again.");
@@ -143,6 +142,8 @@ public class Login extends AppCompatActivity {
                             username.setText(usernameX);
                             email.setText(emailX);
                             password.setText(passwordX);
+
+                            loggedIn = true;
 
                             Toast.makeText(getApplicationContext(), "successful login", Toast.LENGTH_LONG).show();
                         } catch (JSONException e) {
