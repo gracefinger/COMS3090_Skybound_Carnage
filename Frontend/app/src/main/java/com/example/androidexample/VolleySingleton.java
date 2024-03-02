@@ -4,10 +4,12 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.util.LruCache;
 
+
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.Volley;
+
 
 public class VolleySingleton {
 
@@ -18,7 +20,8 @@ public class VolleySingleton {
 
     private VolleySingleton(Context context) {
         ctx = context;
-        requestQueue = getRequestQueue();
+        //requestQueue = getRequestQueue();
+
 
         imageLoader = new ImageLoader(requestQueue,
                 new ImageLoader.ImageCache() {
