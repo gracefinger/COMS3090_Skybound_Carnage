@@ -35,7 +35,7 @@ public class Home extends AppCompatActivity {
     private Button loginButton;     // define login button variable
     private Button signupButton;    // define signup button variable
     private Button settingsButton;  //define settings button variable
-    private Button leaderboardButton;//define leaderboard button variable
+    private Button adminButton;//define leaderboard button variable
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,7 +46,7 @@ public class Home extends AppCompatActivity {
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Home XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
         settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
-        leaderboardButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
+        adminButton = findViewById(R.id.main_admin_btn);// link to leaderboard button in the Home XML
 
 
 
@@ -79,11 +79,11 @@ public class Home extends AppCompatActivity {
             }
         });
 
-        leaderboardButton.setOnClickListener(new View.OnClickListener() {
+        adminButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
-                Intent intent = new Intent(Home.this, LeaderboardActivity.class);
+                Intent intent = new Intent(Home.this, Admin.class);
                 startActivity(intent);
             }
         });
