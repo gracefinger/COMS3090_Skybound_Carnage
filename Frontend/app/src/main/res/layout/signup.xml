@@ -8,17 +8,17 @@
     android:background="@color/main_theme_pink"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/signup_top_message"
-        android:text="Signup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="25dp"
-        android:layout_marginBottom="10dp"
-        android:textSize="30dp"
-        android:textColor="#ffffff">
-    </TextView>
+        <TextView
+            android:id="@+id/signup_top_message"
+            android:text="Signup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="20dp"
+            android:textColor="#ffffff">
+        </TextView>
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -31,15 +31,43 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="username: "
-            android:textSize="20dp"
-            android:textColor="#ffffff">
+            android:textColor="#ffffff"
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck">
         </TextView>
 
         <EditText
             android:id="@+id/signup_username_edt"
             android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:hint="Enter Username Here">
+            android:layout_height="40dp"
+            android:hint="Enter Username Here"
+            tools:ignore="TouchTargetSizeCheck">
+        </EditText>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="email: "
+            android:textColor="#ffffff"
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck">
+        </TextView>
+
+        <EditText
+            android:id="@+id/signup_email_edt"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:hint="Enter Email Here"
+            tools:ignore="TouchTargetSizeCheck">
         </EditText>
 
     </LinearLayout>
@@ -54,16 +82,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="password: "
-            android:textSize="20dp"
-            android:textColor="#ffffff">
+            android:textColor="#ffffff"
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck">
         </TextView>
 
         <EditText
             android:id="@+id/signup_password_edt"
             android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:hint="Enter Password Here"
             android:inputType="textPassword"
-            android:layout_height="50dp"
-            android:hint="Enter Password Here">
+            tools:ignore="TouchTargetSizeCheck">
         </EditText>
 
     </LinearLayout>
@@ -78,16 +108,19 @@
             android:layout_width="wrap_content"
             android:layout_height="70sp"
             android:text="confirm\npassword: "
-            android:textSize="20dp"
-            android:textColor="#ffffff">
+            android:textColor="#ffffff"
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck">
         </TextView>
 
         <EditText
             android:id="@+id/signup_confirm_edt"
             android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:hint="Confirm Password Here"
             android:inputType="textPassword"
-            android:layout_height="70dp"
-            android:hint="Enter Password Here">
+            tools:ignore="TouchTargetSizeCheck">
         </EditText>
 
     </LinearLayout>
@@ -96,7 +129,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="10dp"
         android:orientation="horizontal">
 
         <Button

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -28,6 +29,10 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
+        <activity android:name=".CharacterCustomization"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
         <activity
             android:name=".Home"
             android:exported="true"
