@@ -43,6 +43,7 @@ public class PlayerController {
         PlayerRepository.findById(id).setLevel(request.getLevel());
         PlayerRepository.findById(id).setXp(request.getXp());
         PlayerRepository.findById(id).setShape(request.getShape());
+        PlayerRepository.save(PlayerRepository.findById(id));
         return PlayerRepository.findById(id);
     } 
       

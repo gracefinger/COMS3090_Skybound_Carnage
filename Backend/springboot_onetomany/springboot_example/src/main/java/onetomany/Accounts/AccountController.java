@@ -62,6 +62,7 @@ public class AccountController {
         AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
+        AccountRepository.save(Accounnew skybrone etRepository.findById(id));
 
         return AccountRepository.findById(id);
     }   

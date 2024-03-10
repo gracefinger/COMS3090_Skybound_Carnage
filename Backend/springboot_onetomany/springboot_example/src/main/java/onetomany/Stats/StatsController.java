@@ -51,6 +51,7 @@ public class StatsController {
         StatsRepository.findById(id).setLevel(request.getLevel());
         StatsRepository.findById(id).setTimeLeft(request.getTimeLeft());
         StatsRepository.findById(id).setXp(request.getXp());
+        StatsRepository.save(StatsRepository.findById(id));
         return StatsRepository.findById(id);
     }
 
