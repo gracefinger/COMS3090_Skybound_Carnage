@@ -37,8 +37,6 @@ public class Login extends AppCompatActivity {
     private String username_data;   //variable to hold the username entered in signup
     private String password_data;   //variable to hold the password entered in signup
     private TextView TopMessage; //variable for the message at the top
-
-    private TextView id, username, email, password;
     private boolean loggedIn = false;
 
     @Override
@@ -54,10 +52,6 @@ public class Login extends AppCompatActivity {
         backButton = findViewById(R.id.login_back_btn);
         beginButton = findViewById(R.id.login_begin_btn);
         TopMessage = findViewById(R.id.login_top_message); //link to top message in XML
-        id = findViewById(R.id.userid);
-        username = findViewById(R.id.username);
-        email = findViewById(R.id.email);
-        password = findViewById(R.id.password);
 
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
@@ -137,11 +131,6 @@ public class Login extends AppCompatActivity {
                             String usernameX = response.getString("username");
                             String emailX = response.getString("emailId");
                             String passwordX = response.getString("password");
-
-                            id.setText(idX);
-                            username.setText(usernameX);
-                            email.setText(emailX);
-                            password.setText(passwordX);
 
                             loggedIn = true;
 

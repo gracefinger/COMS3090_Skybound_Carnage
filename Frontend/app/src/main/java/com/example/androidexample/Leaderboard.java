@@ -7,8 +7,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import com.android.volley.AuthFailureError;
@@ -23,7 +21,7 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-public class LeaderboardActivity extends AppCompatActivity {
+public class Leaderboard extends AppCompatActivity {
 
     private TextView Row0Col0; //variable holding text in row 0, column 0 of the grid
     private TextView Row1Col0; //variable holding text in row 1, column 0 of the grid
@@ -64,7 +62,7 @@ public class LeaderboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_leaderboard);
+        setContentView(R.layout.leaderboard);
 
 
         //Initializing each text block on the grid
@@ -108,7 +106,7 @@ public class LeaderboardActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 //when signup button is pressed, use intent to switch to Signup Activity
-                Intent intent = new Intent(LeaderboardActivity.this, Home.class);
+                Intent intent = new Intent(Leaderboard.this, Home.class);
                 startActivity(intent);  // go to SignupActivity
             }
         });

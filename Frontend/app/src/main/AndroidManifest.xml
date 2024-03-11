@@ -24,14 +24,20 @@
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
-            android:name=".LeaderboardActivity"
+            android:name=".Leaderboard"
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
-            android:name=".SettingsActivity"
+            android:name=".Settings"
             android:exported="false"
             android:screenOrientation="landscape"/>
-        <activity android:name=".CharacterCustomization"
+        <activity
+            android:name=".CharacterCustomization"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".GameModeSelect"
             android:exported="false"
             android:screenOrientation="landscape">
         </activity>
