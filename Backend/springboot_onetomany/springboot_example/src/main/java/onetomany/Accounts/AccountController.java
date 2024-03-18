@@ -37,18 +37,34 @@ public class AccountController {
         return AccountRepository.findById(id);
     }
 
-    @GetMapping(path = "/Accounts/user/{user}")
-    Account getAccountByUser(@PathVariable String user) {return AccountRepository.findByUsername(user);}
+    @GetMapping(path = "/Accounts/{username}/{password}")
+    String getAccountByUser(@PathVariable String username, @PathVariable String password) {
+        Account user = AccountRepository.findByUsername(username);
+        Account pass = AccountRepository.findByPassword(password);
+        if(user.equals(pass) && (user.getUsername() != null)){
+          return "" + user.getId();
+        }
+        
+        return failure;
+    }
 
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
             return failure;
+        if (AccountRepository.findByUsername(Account.getUsername()) != null){
+            return failure;
+        }
+        if (AccountRepository.findByPassword(Account.getPassword()) != null){
+            return failure;
+        }
         Settings setting = new Settings();
         settingsRepository.save(setting);
         Account.setSettings(setting);
         AccountRepository.save(Account);
-        return success;
+        setting.setAccount(Account);
+        settingsRepository.save(setting);
+        return "" + Account.getId();
     }
 
     @PutMapping("/Accounts/{id}")
@@ -62,7 +78,7 @@ public class AccountController {
         AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
-        AccountRepository.save(Accounnew skybrone etRepository.findById(id));
+        AccountRepository.save(AccountRepository.findById(id));
 
         return AccountRepository.findById(id);
     }   
