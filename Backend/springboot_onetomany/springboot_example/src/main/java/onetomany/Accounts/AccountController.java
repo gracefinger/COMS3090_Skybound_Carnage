@@ -48,6 +48,8 @@ public class AccountController {
         settingsRepository.save(setting);
         Account.setSettings(setting);
         AccountRepository.save(Account);
+        setting.setAccount(Account);
+        settingsRepository.save(setting);
         return success;
     }
 
@@ -62,7 +64,7 @@ public class AccountController {
         AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
-        AccountRepository.save(Accounnew skybrone etRepository.findById(id));
+        AccountRepository.save(AccountRepository.findById(id));
 
         return AccountRepository.findById(id);
     }   
