@@ -1,5 +1,9 @@
 package onetomany.Players;
 
+import onetomany.Stats.Stats;
+import onetomany.Stats.StatsRepository;
+import onetomany.Accounts.Account;
+import onetomany.Accounts.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,6 +14,10 @@ public class PlayerController {
 
     @Autowired
     PlayerRepository PlayerRepository;
+    @Autowired
+    AccountRepository AccountRepository;
+    @Autowired
+    StatsRepository StatsRepository;
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
@@ -29,6 +37,19 @@ public class PlayerController {
             return failure;
         PlayerRepository.save(Player);
         return success;
+    }
+
+    @PostMapping(path = "/{id}/Players")
+    String createNewPlayer(@PathVariable int id, @RequestBody Player Player){
+        if (Player == null){ return failure;}
+        Player.setAccount(AccountRepository.findById(id));
+        PlayerRepository.save(Player);
+        Stats stats = new Stats();
+        stats.setPlayer(PlayerRepository.findById(Player.getId()));
+        StatsRepository.save(stats);
+        Player.setStats(stats);
+        PlayerRepository.save(Player);
+        return String.valueOf(Player.getId());
     }
 
     @PutMapping("/Players/{id}")
