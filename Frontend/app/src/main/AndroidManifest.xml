@@ -31,6 +31,18 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="landscape"/>
+        <activity
+            android:name=".JoinOrCreateLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".JoinLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".CreateLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
         <activity android:name=".CharacterCustomization"
             android:exported="false"
             android:screenOrientation="landscape">

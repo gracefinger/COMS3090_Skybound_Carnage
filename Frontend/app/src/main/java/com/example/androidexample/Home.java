@@ -46,7 +46,7 @@ public class Home extends AppCompatActivity {
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Home XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
         settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
-        adminButton = findViewById(R.id.main_admin_btn);// link to leaderboard button in the Home XML
+        adminButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
 
 
 
