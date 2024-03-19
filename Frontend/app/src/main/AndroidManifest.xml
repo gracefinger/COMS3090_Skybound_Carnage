@@ -42,6 +42,21 @@
             android:screenOrientation="landscape">
         </activity>
         <activity
+            android:name=".SinglePlayerGameplay"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".MultiPlayerGameplay"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".Pause"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
             android:name=".Admin"
             android:exported="false"
             android:screenOrientation="landscape"/>
