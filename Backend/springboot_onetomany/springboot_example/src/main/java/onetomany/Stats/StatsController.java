@@ -4,6 +4,9 @@ import onetomany.Users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -20,6 +23,7 @@ public class StatsController {
     
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
+
 
     @GetMapping(path = "/Stats")
     List<Stats> getAllStats(){
@@ -51,6 +55,7 @@ public class StatsController {
         StatsRepository.findById(id).setLevel(request.getLevel());
         StatsRepository.findById(id).setTimeLeft(request.getTimeLeft());
         StatsRepository.findById(id).setXp(request.getXp());
+        StatsRepository.save(StatsRepository.findById(id));
         return StatsRepository.findById(id);
     }
 
@@ -58,5 +63,39 @@ public class StatsController {
     String deleteStats(@PathVariable int id){
         StatsRepository.deleteById(id);
         return success;
+    }
+
+    @GetMapping(path = "/Stats/global")
+    Stats[] leaderboard(){
+        List<Stats> statsList = StatsRepository.findAll();
+        Stats[] leaderboard = new Stats[statsList.size()];
+        for (Stats stats : statsList){
+            for (int i = 0; i < leaderboard.length - 1; i++){
+                //Case one, empty spot in leaderboard so fill it
+                if(leaderboard[i] == null){
+                    leaderboard[i] = stats;
+                    break;
+                }
+                //Case two, replace spot and leaderboard but shift everything down first
+                if(stats.getFloor() > leaderboard[i].getFloor()){
+                    for(int j = leaderboard.length - 1; j > i; j--){
+                        leaderboard[j] = leaderboard[j - 1];
+                    }
+                    leaderboard[i] = stats;
+                    break;
+                }
+                //Case three, we tie on getFloor so we check on time left for hierarchy
+                if(stats.getFloor() == leaderboard[i].getFloor()){
+                    if(stats.getTimeLeft() > leaderboard[i].getTimeLeft()){
+                        for(int j = leaderboard.length - 1; j > i; j--){
+                            leaderboard[j] = leaderboard[j - 1];
+                        }
+                        leaderboard[i] = stats;
+                        break;
+                    }
+                }
+            }
+        }
+        return leaderboard;
     }
 }
