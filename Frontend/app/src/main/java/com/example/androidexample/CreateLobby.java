@@ -28,6 +28,7 @@ public class CreateLobby extends AppCompatActivity{
     private Boolean isPublic = false;
     private int timeLimit = 0;
     private Button playButton;
+    public static Boolean fromCreate; //for Lobby class, to know whether player came from create lobby class or join lobby class
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -124,6 +125,9 @@ public class CreateLobby extends AppCompatActivity{
             public void onClick(View v) {
                 /* when settings button is pressed, use intent to switch to settings Activity */
                 //WILL GO TO GAME WHEN PRESSED, WILL EDIT LATER
+                fromCreate = true;
+                Intent intent = new Intent(CreateLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                startActivity(intent);
             }
         });
 
