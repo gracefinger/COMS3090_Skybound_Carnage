@@ -51,6 +51,7 @@ public class SettingsController {
         SettingsRepository.findById(id).setMusicVolume(request.getMusicVolume());
         SettingsRepository.findById(id).setSfxSound(request.getSfxSound());
         SettingsRepository.findById(id).setSfxVolume(request.getSfxVolume());
+        SettingsRepository.save(SettingsRepository.findById(id));
         return SettingsRepository.findById(id);
     }
 
