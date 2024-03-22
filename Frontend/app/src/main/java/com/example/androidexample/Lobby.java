@@ -28,16 +28,46 @@ public class Lobby extends AppCompatActivity{
     private TextView player3Name, player3Status;
     private TextView player4Name, player4Status;
 
+    private String[] player_array;
+    private String[] status_array;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.lobby);
 
-        //TODO - link player names and statuses
-
         backButton = findViewById(R.id.backBtn);
         playButton = findViewById(R.id.playBtn);
         lobbyChatButton = findViewById(R.id.LobbyChatButton);
+
+        player1Name = findViewById(R.id.Name1);
+        player2Name = findViewById(R.id.Name2);
+        player3Name = findViewById(R.id.Name3);
+        player4Name = findViewById(R.id.Name4);
+
+        player1Status = findViewById(R.id.is1Ready);
+        player2Status = findViewById(R.id.is2Ready);
+        player3Status = findViewById(R.id.is3Ready);
+        player4Status = findViewById(R.id.is4Ready);
+
+        Bundle extras = getIntent().getExtras();
+        if(extras != null) {
+            player_array = extras.getStringArray("PLAYER_ARRAY"); //link player array from chat to lobby
+            status_array = extras.getStringArray("STATUS_ARRAY"); //link status array from chat to lobby
+
+            player1Name.setText(player_array[0]);
+            player2Name.setText(player_array[1]);
+            player3Name.setText(player_array[2]);
+            player4Name.setText(player_array[3]);
+
+            player1Status.setText(status_array[0]);
+            player2Status.setText(status_array[1]);
+            player3Status.setText(status_array[2]);
+            player4Status.setText(status_array[3]);
+        }else{
+            Toast.makeText(getApplicationContext(), "Enter Lobby Chat to Ready Up!", Toast.LENGTH_LONG).show();
+        }
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override

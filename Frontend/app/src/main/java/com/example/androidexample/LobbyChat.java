@@ -28,6 +28,12 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     private TextView msgTv;
     private int numPlayers = 0;
 
+    private static final String noPlayer = "Empty";
+    private static final String playerNotReady = "Player Not Ready";
+    private static final String playerReady = "Ready";
+    private String[] players = {"", "", "", ""};
+    private String[] statuses = {noPlayer, noPlayer, noPlayer, noPlayer};
+
     private String base_URL = "ws://10.0.2.2:8080/chat/";
 
     @Override
@@ -50,8 +56,10 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
 //            WebSocketManager.getInstance().connectWebSocket(serverUrl);
 //            WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
 
-            //this is simply here for mini-demo functionality - delete later (Gracie)
+            //this is simply here for mini-demo functionality - modify later (Gracie)
             if(numPlayers < MAX_PLAYERS){
+                players[numPlayers] = username.getText().toString();
+                statuses[numPlayers] = playerNotReady;
                 numPlayers++;
                 // Establish WebSocket connection and set listener
                 WebSocketManager.getInstance().connectWebSocket(serverUrl);
@@ -73,10 +81,16 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
 
         readyButton.setOnClickListener(v -> {
             try {
-                String str = username.getText().toString();
-                str+= " is ready!";
+                String str = "User is ready to play!";
                 // send message that user has readied up
                 WebSocketManager.getInstance().sendMessage(str);
+
+                //add ready status to according player array
+                for(int i = 0; i < MAX_PLAYERS; i++){
+                    if(players[i].equals(username.getText().toString())){
+                        statuses[i] = playerReady;
+                    }
+                }
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
@@ -87,6 +101,8 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
             public void onClick(View v) {
                 /* when settings button is pressed, use intent to switch to settings Activity */
                 Intent intent = new Intent(LobbyChat.this, Lobby.class);
+                intent.putExtra("PLAYERS_ARRAY", players);  // key-value to pass to the Lobby
+                intent.putExtra("STATUS_ARRAY", statuses);  // key-value to pass to the Lobby
                 startActivity(intent);
             }
         });
