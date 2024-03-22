@@ -5,4 +5,8 @@
     <string name="settings">Settings</string>
     <string name="leaderboard">Leaderboard</string>
     <string name="admin">Admin</string>
+
+    <string name="noPlayer">Empty</string>
+    <string name="playerNotReady">Player Not Ready</string>
+    <string name="playerReady">Ready!</string>
 </resources>

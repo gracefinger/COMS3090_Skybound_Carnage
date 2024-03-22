@@ -39,6 +39,13 @@
         app:layout_constraintTop_toBottomOf="@+id/main_msg_txt" />
 
     <Button
+        android:id="@+id/test_lobby_chat_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="test lobby chat">
+    </Button>
+
+    <Button
         android:id="@+id/main_login_btn"
         android:layout_width="175dp"
         android:layout_height="75dp"

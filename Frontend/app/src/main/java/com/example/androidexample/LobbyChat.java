@@ -18,12 +18,15 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.w3c.dom.Text;
 
 public class LobbyChat extends AppCompatActivity implements WebSocketListener{
+    private static final int MAX_PLAYERS = 4;
     private Button backButton;
     private Button connectButton;
     private Button sendButton;
+    private Button readyButton;
     private EditText message;
     private EditText username;
     private TextView msgTv;
+    private int numPlayers = 0;
 
     private String base_URL = "ws://10.0.2.2:8080/chat/";
 
@@ -37,14 +40,25 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
         backButton = findViewById(R.id.backButton);
         connectButton = findViewById(R.id.connectButton);
         sendButton = findViewById(R.id.sendButton);
+        readyButton = findViewById(R.id.readyBtn);
         msgTv = findViewById(R.id.chatTextBox);
 
         connectButton.setOnClickListener(view -> {
             String serverUrl = base_URL + username.getText().toString();
 
-            // Establish WebSocket connection and set listener
-            WebSocketManager.getInstance().connectWebSocket(serverUrl);
-            WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
+//            // Establish WebSocket connection and set listener
+//            WebSocketManager.getInstance().connectWebSocket(serverUrl);
+//            WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
+
+            //this is simply here for mini-demo functionality - delete later (Gracie)
+            if(numPlayers < MAX_PLAYERS){
+                numPlayers++;
+                // Establish WebSocket connection and set listener
+                WebSocketManager.getInstance().connectWebSocket(serverUrl);
+                WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
+            }else{
+                Toast.makeText(getApplicationContext(), "Lobby is full.", Toast.LENGTH_LONG).show();
+            }
         });
 
         sendButton.setOnClickListener(v -> {
@@ -52,6 +66,17 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
 
                 // send message
                 WebSocketManager.getInstance().sendMessage(message.getText().toString());
+            } catch (Exception e) {
+                Log.d("ExceptionSendMessage:", e.getMessage().toString());
+            }
+        });
+
+        readyButton.setOnClickListener(v -> {
+            try {
+                String str = username.getText().toString();
+                str+= " is ready!";
+                // send message that user has readied up
+                WebSocketManager.getInstance().sendMessage(str);
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }

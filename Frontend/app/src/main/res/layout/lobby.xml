@@ -50,8 +50,16 @@
             android:textSize="20sp">
         </TextView>
 
-
-
+        <TextView
+            android:id="@+id/is1Ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:textSize="20sp"
+            android:text="@string/noPlayer">
+        </TextView>
 
     </LinearLayout>
 
@@ -85,6 +93,16 @@
             android:textSize="20sp">
         </TextView>
 
+        <TextView
+            android:id="@+id/is2Ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:textSize="20sp"
+            android:text="@string/noPlayer">
+        </TextView>
 
     </LinearLayout>
 
@@ -120,6 +138,16 @@
             android:textSize="20sp">
         </TextView>
 
+        <TextView
+            android:id="@+id/is3Ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:textSize="20sp"
+            android:text="@string/noPlayer">
+        </TextView>
 
     </LinearLayout>
 
@@ -153,9 +181,16 @@
             android:textSize="20sp">
         </TextView>
 
-
-
-
+        <TextView
+            android:id="@+id/is4Ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:textSize="20sp"
+            android:text="@string/noPlayer">
+        </TextView>
 
     </LinearLayout>
 

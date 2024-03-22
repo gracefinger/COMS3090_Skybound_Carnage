@@ -23,10 +23,17 @@ public class Lobby extends AppCompatActivity{
     private Button playButton;
     private Button lobbyChatButton;
 
+    private TextView player1Name, player1Status;
+    private TextView player2Name, player2Status;
+    private TextView player3Name, player3Status;
+    private TextView player4Name, player4Status;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.lobby);
+
+        //TODO - link player names and statuses
 
         backButton = findViewById(R.id.backBtn);
         playButton = findViewById(R.id.playBtn);

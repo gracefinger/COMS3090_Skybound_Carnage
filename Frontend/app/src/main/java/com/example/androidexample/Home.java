@@ -25,6 +25,7 @@ public class Home extends AppCompatActivity {
     private Button signupButton;    // define signup button variable
     private Button settingsButton;  //define settings button variable
     private Button adminButton;//define leaderboard button variable
+    private Button testChatBtn; //used for testing the chat functionality for demo 3
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +37,7 @@ public class Home extends AppCompatActivity {
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
         settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
         adminButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
+        testChatBtn = findViewById(R.id.test_lobby_chat_btn);
 
 
 
@@ -73,6 +75,15 @@ public class Home extends AppCompatActivity {
             public void onClick(View v) {
                 /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
                 Intent intent = new Intent(Home.this, Admin.class);
+                startActivity(intent);
+            }
+        });
+
+        testChatBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                /* when test Chat button is pressed, use intent to switch to lobby Chat Activity */
+                Intent intent = new Intent(Home.this, LobbyChat.class);
                 startActivity(intent);
             }
         });
