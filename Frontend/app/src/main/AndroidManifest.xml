@@ -79,6 +79,10 @@
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
+            android:name=".ReadyUp"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
             android:name=".Home"
             android:exported="true"
             android:screenOrientation="landscape">
