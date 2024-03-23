@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -12,7 +13,7 @@ import org.java_websocket.handshake.ServerHandshake;
 
 public class ChatActivity2 extends AppCompatActivity implements WebSocketListener{
 
-    private Button sendBtn;
+    private Button sendBtn, backBtn;
     private EditText msgEtx;
     private TextView msgTv;
 
@@ -23,6 +24,7 @@ public class ChatActivity2 extends AppCompatActivity implements WebSocketListene
 
         /* initialize UI elements */
         sendBtn = (Button) findViewById(R.id.sendBtn2);
+        backBtn = (Button) findViewById(R.id.backMainBtn2);
         msgEtx = (EditText) findViewById(R.id.msgEdt2);
         msgTv = (TextView) findViewById(R.id.tx2);
 
@@ -37,6 +39,13 @@ public class ChatActivity2 extends AppCompatActivity implements WebSocketListene
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
+        });
+
+        /* back button listener */
+        backBtn.setOnClickListener(v -> {
+            // go to main activity
+            Intent intent = new Intent(ChatActivity2.this, MainActivity.class);
+            startActivity(intent);
         });
     }
 
