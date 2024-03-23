@@ -1,2 +1,7 @@
-package onetomany.websocket;public class MessageRepository {
+package onetomany.websocket;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface MessageRepository extends JpaRepository<Message, Long>{
+
 }
+
