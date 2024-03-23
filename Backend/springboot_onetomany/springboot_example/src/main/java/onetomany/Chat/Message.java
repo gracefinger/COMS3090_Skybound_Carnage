@@ -1,2 +1,4 @@
-package onetomany.Chat;public class Message {
+package onetomany.Chat;
+
+public class Message {
 }

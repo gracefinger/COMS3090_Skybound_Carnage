@@ -1,2 +1,4 @@
-package onetomany.Chat;public interface MessageRepository {
+package onetomany.Chat;
+
+public interface MessageRepository {
 }

@@ -1,6 +1,6 @@
 package onetomany.Stats;
 
-import onetomany.Users.UserRepository;
+import onetomany.Players.PlayerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
