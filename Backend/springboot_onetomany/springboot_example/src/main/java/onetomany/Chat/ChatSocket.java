@@ -3,6 +3,7 @@ package onetomany.Chat;
 
 import java.io.IOException;
 import java.util.Hashtable;
+import java.util.List;
 import java.util.Map;
 
 import javax.websocket.*;
@@ -36,6 +37,7 @@ import org.springframework.stereotype.Controller;
 public class ChatSocket {
 
     private static AccountRepository AccRepo;
+    private static MessageRepository msgRepo;
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
     private static Map < Session, String > sessionUsernameMap = new Hashtable < > ();
@@ -48,6 +50,11 @@ public class ChatSocket {
     @Autowired
     public void setAccountRepository(AccountRepository repo) {
         AccRepo = repo;  // we are setting the static variable
+    }
+
+    @Autowired
+    public void setMessageRepository(MessageRepository repo) {
+        msgRepo = repo;  // we are setting the static variable
     }
 
     /**
@@ -75,7 +82,7 @@ public class ChatSocket {
                 usernameSessionMap.put(username, session);
 
                 // send to the user joining in
-                sendMessageToPArticularUser(username, "Welcome to the chat server, "+username);
+                sendMessageToPArticularUser(username, getChatHistory());
 
                 // send to everyone in the chat
                 broadcast("User: " + username + " has Joined the Chat");
@@ -116,6 +123,7 @@ public class ChatSocket {
         else { // Message to whole chat
             broadcast(username + ": " + message);
         }
+        msgRepo.save(new Message(username, message));
     }
 
     /**
@@ -184,4 +192,20 @@ public class ChatSocket {
             }
         });
     }
+
+    // Gets the Chat history from the repository
+    private String getChatHistory() {
+        List<Message> messages = msgRepo.findAll();
+
+        // convert the list to a string
+        StringBuilder sb = new StringBuilder();
+        if(messages != null && messages.size() != 0) {
+            for (Message message : messages) {
+                sb.append(message.getUsername() + ": " + message.getContent() + "\n");
+            }
+        }
+        return sb.toString();
+    }
+
+
 }

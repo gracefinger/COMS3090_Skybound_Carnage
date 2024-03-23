@@ -1,4 +1,6 @@
 package onetomany.Chat;
 
-public interface MessageRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface MessageRepository extends JpaRepository<Message, Long>{
+
 }
