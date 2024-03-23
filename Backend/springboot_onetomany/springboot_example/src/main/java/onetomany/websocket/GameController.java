@@ -73,49 +73,6 @@ public class GameController {
         // Broadcast readiness status to all connected clients
         broadcast(readyCount == playerCount);
     }
-//    public void onMessage(Session session, String message) throws IOException {
-//
-//        // Handle new messages
-//        logger.info("Entered into Message: Got Message:" + message);
-//        String username = sessionUsernameMap.get(session);
-//
-//        // Direct message to a user using the format "@username <message>"
-//        if (message.startsWith("@")) {
-//            String destUsername = message.split(" ")[0].substring(1);
-//
-//            // send the message to the sender and receiver
-//            sendMessageToPArticularUser(destUsername, "[DM] " + username + ": " + message);
-//            sendMessageToPArticularUser(username, "[DM] " + username + ": " + message);
-//
-//        } else { // broadcast
-//            broadcast(username + ": " + message);
-//        }
-//    }
-//    private void sendMessageToPArticularUser(String username, String message) {
-//        try {
-//            usernameSessionMap.get(username).getBasicRemote().sendText(message);
-//        }
-//        catch (IOException e) {
-//            logger.info("Exception: " + e.getMessage().toString());
-//            e.printStackTrace();
-//        }
-//    }
-
-
-
-//    private void broadcast(String message) {
-//        sessionUsernameMap.forEach((session, username) -> {
-//            try {
-//                session.getBasicRemote().sendText(message);
-//            }
-//            catch (IOException e) {
-//                logger.info("Exception: " + e.getMessage().toString());
-//                e.printStackTrace();
-//            }
-//
-//        });
-//
-//    }
 
     // Method to broadcast a message to all connected clients
     private void broadcast(boolean ready) {
