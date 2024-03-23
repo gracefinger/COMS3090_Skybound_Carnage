@@ -3,23 +3,14 @@ package onetomany.websocket;
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Map;
-
-import jakarta.websocket.OnClose;
-import jakarta.websocket.OnError;
-import jakarta.websocket.OnMessage;
-import jakarta.websocket.OnOpen;
-import jakarta.websocket.Session;
-import jakarta.websocket.server.PathParam;
-import jakarta.websocket.server.ServerEndpoint;
-
+import javax.websocket.*;
+import javax.websocket.server.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 
 @Controller
 @ServerEndpoint("/chat/{username}")
-//@Component
 public class GameController {
 
     // Logger for this class
@@ -37,12 +28,12 @@ public class GameController {
     @OnOpen
     public void onOpen(Session session, @PathParam("username") String username) throws IOException {
         // Add new session to the map
-        logger.info("WNRWE)");
+        logger.info("new session)");
         usernameSessionMap.put(username, session);
         sessionUsernameMap.put(session, username);
         logger.info("Session opened, ID: " + session.getId());
-        // Prompt the user if they are ready to play
-        //session.getBasicRemote().sendText("Are you ready to play?");
+        // Increment player count
+        playerCount++;
     }
 
     // Method to handle closing WebSocket connections
@@ -62,8 +53,6 @@ public class GameController {
     // Method to handle incoming WebSocket messages
     @OnMessage
     public void onMessage(String message, @PathParam("username") String username) {
-        // Increment player count
-        playerCount++;
         // Parse readiness status from message
         boolean ready = Boolean.parseBoolean(message);
         if (ready) {
