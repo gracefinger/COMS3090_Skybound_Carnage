@@ -21,7 +21,7 @@
     </TextView>
 
     <LinearLayout
-        android:layout_width="500dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_marginLeft="10dp">
 
@@ -61,10 +61,19 @@
             android:text="@string/noPlayer">
         </TextView>
 
+        <Button
+            android:id="@+id/player1ReadyUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:backgroundTint="@color/black"
+            android:text="Ready!">
+        </Button>
+
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="500dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_marginLeft="10dp">
 
@@ -104,12 +113,21 @@
             android:text="@string/noPlayer">
         </TextView>
 
+        <Button
+            android:id="@+id/player2ReadyUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:backgroundTint="@color/black"
+            android:text="Ready!">
+        </Button>
+
     </LinearLayout>
 
 
 
     <LinearLayout
-        android:layout_width="500dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_marginLeft="10dp">
 
@@ -149,10 +167,19 @@
             android:text="@string/noPlayer">
         </TextView>
 
+        <Button
+            android:id="@+id/player3ReadyUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:backgroundTint="@color/black"
+            android:text="Ready!">
+        </Button>
+
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="500dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_marginLeft="10dp">
 
@@ -191,6 +218,15 @@
             android:textSize="20sp"
             android:text="@string/noPlayer">
         </TextView>
+
+        <Button
+            android:id="@+id/player4ReadyUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:backgroundTint="@color/black"
+            android:text="Ready!">
+        </Button>
 
     </LinearLayout>
 

@@ -46,27 +46,27 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
         backButton = findViewById(R.id.backButton);
         connectButton = findViewById(R.id.connectButton);
         sendButton = findViewById(R.id.sendButton);
-        readyButton = findViewById(R.id.readyBtn);
+        //readyButton = findViewById(R.id.readyBtn);
         msgTv = findViewById(R.id.chatTextBox);
 
         connectButton.setOnClickListener(view -> {
             String serverUrl = base_URL + username.getText().toString();
 
-//            // Establish WebSocket connection and set listener
-//            WebSocketManager.getInstance().connectWebSocket(serverUrl);
-//            WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
+            // Establish WebSocket connection and set listener
+            WebSocketManager.getInstance().connectWebSocket(serverUrl);
+            WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
 
-            //this is simply here for mini-demo functionality - modify later (Gracie)
-            if(numPlayers < MAX_PLAYERS){
-                players[numPlayers] = username.getText().toString();
-                statuses[numPlayers] = playerNotReady;
-                numPlayers++;
-                // Establish WebSocket connection and set listener
-                WebSocketManager.getInstance().connectWebSocket(serverUrl);
-                WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
-            }else{
-                Toast.makeText(getApplicationContext(), "Lobby is full.", Toast.LENGTH_LONG).show();
-            }
+//            //this is simply here for mini-demo functionality - modify later (Gracie)
+//            if(numPlayers < MAX_PLAYERS){
+//                players[numPlayers] = username.getText().toString();
+//                statuses[numPlayers] = playerNotReady;
+//                numPlayers++;
+//                // Establish WebSocket connection and set listener
+//                WebSocketManager.getInstance().connectWebSocket(serverUrl);
+//                WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
+//            }else{
+//                Toast.makeText(getApplicationContext(), "Lobby is full.", Toast.LENGTH_LONG).show();
+//            }
         });
 
         sendButton.setOnClickListener(v -> {
@@ -79,22 +79,22 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
             }
         });
 
-        readyButton.setOnClickListener(v -> {
-            try {
-                String str = "User is ready to play!";
-                // send message that user has readied up
-                WebSocketManager.getInstance().sendMessage(str);
-
-                //add ready status to according player array
-                for(int i = 0; i < MAX_PLAYERS; i++){
-                    if(players[i].equals(username.getText().toString())){
-                        statuses[i] = playerReady;
-                    }
-                }
-            } catch (Exception e) {
-                Log.d("ExceptionSendMessage:", e.getMessage().toString());
-            }
-        });
+//        readyButton.setOnClickListener(v -> {
+//            try {
+//                String str = "User is ready to play!";
+//                // send message that user has readied up
+//                WebSocketManager.getInstance().sendMessage(str);
+//
+//                //add ready status to according player array
+//                for(int i = 0; i < MAX_PLAYERS; i++){
+//                    if(players[i].equals(username.getText().toString())){
+//                        statuses[i] = playerReady;
+//                    }
+//                }
+//            } catch (Exception e) {
+//                Log.d("ExceptionSendMessage:", e.getMessage().toString());
+//            }
+//        });
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override

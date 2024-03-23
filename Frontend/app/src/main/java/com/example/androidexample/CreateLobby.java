@@ -126,7 +126,7 @@ public class CreateLobby extends AppCompatActivity{
                 /* when settings button is pressed, use intent to switch to settings Activity */
                 //WILL GO TO GAME WHEN PRESSED, WILL EDIT LATER
                 fromCreate = true;
-                Intent intent = new Intent(CreateLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(CreateLobby.this, Lobby.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
                 startActivity(intent);
             }
         });
