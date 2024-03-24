@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
@@ -21,9 +22,13 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     private Button backButton;
     private Button connectButton;
     private Button sendButton;
+    private Button unmuteButton;
+    private Button muteButton;
+    private Button applyButton;
     private EditText message;
     private EditText username;
     private TextView msgTv;
+    private Boolean isMuted = false;
 
     private String base_URL = "ws://10.0.2.2:8080/chat/";
 
@@ -38,6 +43,11 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
         connectButton = findViewById(R.id.connectButton);
         sendButton = findViewById(R.id.sendButton);
         msgTv = findViewById(R.id.chatTextBox);
+        muteButton = findViewById(R.id.muteButton);
+        unmuteButton = findViewById(R.id.unmuteButton);
+        applyButton = findViewById(R.id.applyButton);
+
+        msgTv.setMovementMethod(new ScrollingMovementMethod());
 
         connectButton.setOnClickListener(view -> {
             String serverUrl = base_URL + username.getText().toString();
@@ -56,6 +66,21 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
         });
+
+        muteButton.setOnClickListener(v -> {
+            isMuted = true;
+        });
+
+        unmuteButton.setOnClickListener(v -> {
+            isMuted = false;
+        });
+
+        applyButton.setOnClickListener(v -> {
+            if (isMuted) {
+                msgTv.setText("");
+            }
+        });
+
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -100,8 +125,10 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
          * to occur safely from a background or non-UI thread.
          */
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n"+message);
+            if(isMuted == false) {
+                String s = msgTv.getText().toString();
+                msgTv.setText(s + "\n"+message);
+            }
         });
     }
 
@@ -115,7 +142,9 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     }
 
     @Override
-    public void onWebSocketOpen(ServerHandshake handshakedata) {}
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+        msgTv.setText("Salutations!");
+    }
 
     @Override
     public void onWebSocketError(Exception ex) {}
