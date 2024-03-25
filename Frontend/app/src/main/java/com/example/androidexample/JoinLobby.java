@@ -17,6 +17,7 @@ import org.w3c.dom.Text;
 
 public class JoinLobby extends AppCompatActivity{
     private Button backButton;
+    public static Boolean fromJoin; //for keeping track in Lobby class whether the user came from the create lobby or join lobby file
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +30,7 @@ public class JoinLobby extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 /* when settings button is pressed, use intent to switch to settings Activity */
+                fromJoin = true;
                 Intent intent = new Intent(JoinLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
                 startActivity(intent);
             }
