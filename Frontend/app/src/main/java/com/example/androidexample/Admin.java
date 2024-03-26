@@ -27,6 +27,9 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The Admin class defines the Admin activity in which an admin actor can access database information.
+ */
 public class Admin extends AppCompatActivity {
     private Spinner spMethod;
     private String method;
@@ -155,9 +158,9 @@ public class Admin extends AppCompatActivity {
     }
 
 
-
-
-
+    /**
+     * This method makes a Volley PUT request.
+     */
     private void putRequest() {
 
         // Convert input to JSONObject
@@ -209,13 +212,9 @@ public class Admin extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 
-
-
-
-
-
-
-
+    /**
+     * This method makes a Volley POST request.
+     */
     private void postRequest() {
 
         // Convert input to JSONObject
@@ -267,12 +266,9 @@ public class Admin extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 
-
-
-
-
-
-
+    /**
+     * This method makes a Volley DELETE request.
+     */
     private void deleteRequest() {
 
         // Request a string response from the provided URL.

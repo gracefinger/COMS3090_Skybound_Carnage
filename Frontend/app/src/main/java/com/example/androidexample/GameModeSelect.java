@@ -23,6 +23,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
+/**
+ * This class defines the Game Mode Select screen in which the player chooses what Game Mode they will play in.
+ */
 public class GameModeSelect extends AppCompatActivity{
 
     private Button mPlayerBtn, sPlayerBtn, changeAvatarBtn, exitGameBtn;

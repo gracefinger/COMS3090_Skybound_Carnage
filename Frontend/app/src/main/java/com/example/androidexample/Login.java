@@ -24,6 +24,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The Login class represents the Login activity in which the player logs into the game using their unique account.
+ */
 public class Login extends AppCompatActivity {
 
     private static final String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";

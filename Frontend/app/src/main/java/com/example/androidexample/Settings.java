@@ -25,6 +25,10 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The Settings class represents the Settings activity in which the player can change game
+ * settings such as volume and sound effects.
+ */
 public class Settings extends AppCompatActivity {
 
     private TextView settings; //variable holding text in Settings header

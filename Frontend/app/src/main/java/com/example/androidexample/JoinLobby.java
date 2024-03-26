@@ -15,6 +15,9 @@ import android.widget.Toast;
 
 import org.w3c.dom.Text;
 
+/**
+ * JoinLobby class defines the JoinLobby activity in which the player joins an already created lobby.
+ */
 public class JoinLobby extends AppCompatActivity{
     private Button backButton;
     public static Boolean fromJoin; //for keeping track in Lobby class whether the user came from the create lobby or join lobby file

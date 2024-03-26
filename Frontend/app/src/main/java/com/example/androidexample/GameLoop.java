@@ -6,6 +6,9 @@ import android.view.SurfaceHolder;
 
 import java.util.zip.Adler32;
 
+/**
+ * GameLoop class is a Thread that updates the FPS and UPS.
+ */
 public class GameLoop extends Thread{
     public static final double MAX_UPS = 60.0;
     private static final double UPS_PERIOD = 1E+3/MAX_UPS;
@@ -15,24 +18,43 @@ public class GameLoop extends Thread{
     private double averageUPS;
     private double averageFPS;
 
+    /**
+     * GameLoop constructor creates a new GameLoop for a specific game and surfaceholder.
+     * @param game Game to create GameLoop for
+     * @param surfaceHolder surfaceHolder of GameLoop
+     */
     public GameLoop(Game game, SurfaceHolder surfaceHolder) {
         this.surfaceHolder = surfaceHolder;
         this.game = game;
     }
 
+    /**
+     * This method returns the average UPS
+     * @return average UPS
+     */
     public double getAverageUPS() {
         return averageUPS;
     }
 
+    /**
+     * This class returns the average FPS
+     * @return average FPS
+     */
     public double getAverageFPS() {
         return averageFPS;
     }
 
+    /**
+     * This method causes the GameLoop to begin.
+     */
     public void startLoop() {
         isRunning = true;
         start();
     }
 
+    /**
+     * This method makes the GameLoop run, allowing the Game to function.
+     */
     @Override
     public void run() {
         super.run();

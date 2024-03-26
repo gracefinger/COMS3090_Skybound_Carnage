@@ -18,6 +18,9 @@ import android.widget.Toast;
 
 import org.w3c.dom.Text;
 
+/**
+ * The Lobby class defines the Lobby activity in which a multiplayer player awaits the game to begin.
+ */
 public class Lobby extends AppCompatActivity{
     private Button backButton;
     private Button playButton;

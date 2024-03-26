@@ -16,6 +16,11 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
  */
+
+/**
+ * This class represents the pause screen, accessed within a single player game.
+ * During a pause, gameplay pauses (enemy attack, timer countdown, etc. all stops).
+ */
 public class Pause extends AppCompatActivity {
 
     @Override

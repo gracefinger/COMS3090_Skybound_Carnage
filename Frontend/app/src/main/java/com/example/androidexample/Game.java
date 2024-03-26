@@ -28,6 +28,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int joystickPointerId = 0;
     private int numberOfAttacksToCheck = 0;
 
+    /**
+     * Game constructor creates a new game with given Context.
+     * @param context Context of game
+     */
     public Game(Context context) {
         super(context);
 
@@ -120,6 +124,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     }
 
+    /**
+     * This method is used for debugging to display the updates per second on screen
+     * @param canvas Canvas to draw to
+     */
     public void drawUPS(Canvas canvas){
         String averageUPS = Double.toString(gameLoop.getAverageUPS());
         Paint paint = new Paint();
@@ -129,6 +137,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         canvas.drawText( "UPS" + averageUPS,100,100, paint);
     }
 
+    /**
+     * This method is used for debugging to display the frames per second on screen
+     * @param canvas Canvas to draw to
+     */
     public void drawFPS(Canvas canvas){
         String averageFPS = Double.toString(gameLoop.getAverageFPS());
         Paint paint = new Paint();
@@ -138,6 +150,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         canvas.drawText( "FPS" + averageFPS,100,200, paint);
     }
 
+    /**
+     * This method updates the game entities: joystick, player, enemies, and attacks.
+     */
     public void update() {
         joystick.update();
         player.update();

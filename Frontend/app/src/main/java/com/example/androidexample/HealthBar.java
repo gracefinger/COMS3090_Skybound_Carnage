@@ -6,12 +6,20 @@ import android.graphics.Paint;
 
 import androidx.core.content.ContextCompat;
 
+/**
+ * This class defines the health bar object that displays Player health.
+ */
 public class HealthBar {
 
     private Player player;
     private int width, height, margin;
     private Paint borderPaint, healthPaint;
 
+    /**
+     * Health bar constructor defines a health bar for a given player and context. Defaults to full health.
+     * @param player Player
+     * @param context Context of Player
+     */
     public HealthBar(Player player, Context context) {
         this.player = player;
         this.width = 100;
@@ -27,6 +35,10 @@ public class HealthBar {
         healthPaint.setColor(healthColor);
     }
 
+    /**
+     * Draws health bar to Canvas by determining player position and health.
+     * @param canvas Canvas to draw to
+     */
     public void draw(Canvas canvas){
         float x = (float) player.getPositionX();
         float y = (float) player.getPositionY();

@@ -15,6 +15,9 @@ import android.widget.Toast;
 
 import org.w3c.dom.Text;
 
+/**
+ * Create Lobby class defines the Create Lobby activity in which a game host creates a new multiplayer game.
+ */
 public class CreateLobby extends AppCompatActivity{
     private Button backButton;
     private Spinner spMethodPlayers;

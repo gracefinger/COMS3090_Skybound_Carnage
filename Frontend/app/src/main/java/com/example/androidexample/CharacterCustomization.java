@@ -9,6 +9,9 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+/**
+ * This class defines the Character Customization activity in which the player chooses how their character appears.
+ */
 public class CharacterCustomization extends AppCompatActivity{
 
     private TextView welcomeText;

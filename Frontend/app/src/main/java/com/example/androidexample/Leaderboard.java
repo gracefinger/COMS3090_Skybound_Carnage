@@ -21,6 +21,9 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * This class defines the Leaderboard activity in which the user can view top player stats.
+ */
 public class Leaderboard extends AppCompatActivity {
 
     private TextView Row0Col0; //variable holding text in row 0, column 0 of the grid
@@ -135,6 +138,9 @@ public class Leaderboard extends AppCompatActivity {
         });
     }
 
+    /**
+     * This method makes a Volley GET Request and parses the response to display on screen.
+     */
     private void getRequest () {
 
         // Request a string response from the provided URL.

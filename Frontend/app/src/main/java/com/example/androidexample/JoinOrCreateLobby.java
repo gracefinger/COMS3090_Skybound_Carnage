@@ -15,6 +15,10 @@ import android.widget.Toast;
 
 import org.w3c.dom.Text;
 
+/**
+ * This class defines the Join or Create Lobby activity in which the player chooses whether they would like to join a
+ * previously created lobby or create their own.
+ */
 public class JoinOrCreateLobby extends AppCompatActivity{
     private Button backButton;
     private Button createLobbyButton;

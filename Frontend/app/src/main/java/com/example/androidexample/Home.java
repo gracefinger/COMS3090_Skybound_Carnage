@@ -17,6 +17,9 @@ import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
  */
 
+/**
+ * This class defines the Home screen. This is the main screen that the player sees upon opening the app.
+ */
 public class Home extends AppCompatActivity {
 
     //private TextView messageText;   // define message textview variable

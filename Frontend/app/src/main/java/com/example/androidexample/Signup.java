@@ -23,6 +23,9 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The Signup class represents the Signup activity in which the player can create a new unique account.
+ */
 public class Signup extends AppCompatActivity {
 
     private static final String POST_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
@@ -104,7 +107,13 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-    //this method creates a JSON object using the username, email, and password info sent in from the user
+    /**
+     * This method creates a JSON object using the username, email, and password info sent in from the user
+     * @param username player entered username
+     * @param email player entered email
+     * @param password player entered password
+     * @return a JSON object containing the player username, email, and password
+     */
     JSONObject makeString(String username, String email, String password) {
         String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\"}", username, email, password);
         JSONObject obj;

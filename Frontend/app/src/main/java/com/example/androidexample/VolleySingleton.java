@@ -10,7 +10,9 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.ImageLoader;
 import com.android.volley.toolbox.Volley;
 
-
+/**
+ * This Singleton is used for all Volley Requests.
+ */
 public class VolleySingleton {
 
     private static VolleySingleton instance;
@@ -40,6 +42,11 @@ public class VolleySingleton {
                 });
     }
 
+    /**
+     * Creates a static Volley Singleton that cannot be recreated.
+     * @param context Context of Singleton
+     * @return Volley Singleton
+     */
     public static synchronized VolleySingleton getInstance(Context context) {
         if (instance == null) {
             instance = new VolleySingleton(context);
@@ -47,6 +54,10 @@ public class VolleySingleton {
         return instance;
     }
 
+    /**
+     * Returns the request queue
+     * @return request queue
+     */
     public RequestQueue getRequestQueue() {
         if (requestQueue == null) {
             // getApplicationContext() is key, it keeps you from leaking the
@@ -56,10 +67,19 @@ public class VolleySingleton {
         return requestQueue;
     }
 
+    /**
+     * Adds a request to the request queue
+     * @param req Request
+     * @param <T> Generic
+     */
     public <T> void addToRequestQueue(Request<T> req) {
         getRequestQueue().add(req);
     }
 
+    /**
+     * Returns Image Loader
+     * @return image loader
+     */
     public ImageLoader getImageLoader() {
         return imageLoader;
     }

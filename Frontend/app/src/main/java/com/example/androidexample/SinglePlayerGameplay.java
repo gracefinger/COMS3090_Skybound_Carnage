@@ -11,9 +11,10 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import org.w3c.dom.Text;
+
 /**
- * Main Activity is the entry point
- **/
+ * The Single Player Gameplay class represents the Single player Gameplay activity.
+ */
 public class SinglePlayerGameplay extends AppCompatActivity {
 
 

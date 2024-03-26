@@ -16,6 +16,10 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
  */
+
+/**
+ * This class represents the gameplay screen for a multiplayer game.
+ */
 public class MultiPlayerGameplay extends AppCompatActivity {
 
     @Override

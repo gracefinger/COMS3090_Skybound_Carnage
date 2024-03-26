@@ -18,6 +18,10 @@ import android.widget.Toast;
 import org.java_websocket.handshake.ServerHandshake;
 import org.w3c.dom.Text;
 
+/**
+ * The LobbyChat class defines the Lobby Chat activity in which a multiplayer player can chat with other
+ * player while awaiting the game to begin.
+ */
 public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     private Button backButton;
     private Button connectButton;
