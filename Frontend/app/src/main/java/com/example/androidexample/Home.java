@@ -25,7 +25,7 @@ public class Home extends AppCompatActivity {
     private Button signupButton;    // define signup button variable
     private Button settingsButton;  //define settings button variable
     private Button adminButton;//define leaderboard button variable
-    //private Button lobChatButton;
+    //private Button lobbyButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +37,7 @@ public class Home extends AppCompatActivity {
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
         settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
         adminButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
-        //lobChatButton = findViewById(R.id.lobChatButton);
+        //lobbyButton = findViewById(R.id.lobbyButton);
 
 
 
@@ -79,10 +79,10 @@ public class Home extends AppCompatActivity {
             }
         });
 
-        /* lobChatButton.setOnClickListener(new View.OnClickListener() {
+        /* lobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Home.this, LobbyChat.class);
+                Intent intent = new Intent(Home.this, Lobby.class);
                 startActivity(intent);
             }
         }); */

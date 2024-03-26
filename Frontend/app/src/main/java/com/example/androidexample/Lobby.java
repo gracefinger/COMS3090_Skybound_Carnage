@@ -49,8 +49,8 @@ public class Lobby extends AppCompatActivity{
         playButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                //Will go to gameplay eventually, nowhere for now
+                Intent intent = new Intent(Lobby.this, SinglePlayerGameplay.class);
+                startActivity(intent);
             }
         });
 
