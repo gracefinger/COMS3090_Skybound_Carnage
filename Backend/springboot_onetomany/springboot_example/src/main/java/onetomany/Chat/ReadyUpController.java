@@ -1,4 +1,4 @@
-package onetomany.websocket;
+package onetomany.Chat;
 
 import java.io.IOException;
 import java.util.Hashtable;
@@ -11,10 +11,10 @@ import org.springframework.stereotype.Controller;
 
 @Controller
 @ServerEndpoint("/chat/{username}")
-public class GameController {
+public class ReadyUpController {
 
     // Logger for this class
-    private static final Logger logger = LoggerFactory.getLogger(GameController.class);
+    private static final Logger logger = LoggerFactory.getLogger(ReadyUpController.class);
     // Map to store WebSocket sessions
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
