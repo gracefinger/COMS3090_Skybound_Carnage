@@ -26,7 +26,7 @@ import java.util.Map;
 
 public class Login extends AppCompatActivity {
 
-    private static final String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
+    private static final String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //add username/password
 
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable

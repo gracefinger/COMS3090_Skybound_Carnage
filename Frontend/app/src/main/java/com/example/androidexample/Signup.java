@@ -25,7 +25,8 @@ import java.util.Map;
 
 public class Signup extends AppCompatActivity {
 
-    private static final String POST_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
+    private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
+    private String GETurl = URL + "/"; //add {username}
     private TextView TopMessage;   //this is the message at the top
     private EditText usernameEditText;  // define username edittext variable
     private EditText emailEditText;     //define email edittext variable
@@ -39,6 +40,7 @@ public class Signup extends AppCompatActivity {
     private String email;   //email variable
     private String password; //password variable
     private String confirm; //confirm variable
+    private boolean uniqueUsername = false; //determines if username is unique or not
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,20 +78,26 @@ public class Signup extends AppCompatActivity {
         signupButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 /* grab strings from user inputs */
                 username = usernameEditText.getText().toString();
                 email = emailEditText.getText().toString();
                 password = passwordEditText.getText().toString();
                 confirm = confirmEditText.getText().toString();
 
-                JSONObject object = makeString(username, email, password);
+                JSONObject GETobject = makeGETString(username);
+                JSONObject POSTobject = makePOSTString(username, email, password);
 
                 if (password.equals(confirm)){
-                    Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
-                    makeJsonObjReq(object);
+                    GETurl += username;
+                    makeGETJsonObjReq(GETobject, GETurl);
+                    if(uniqueUsername) {
+                        Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
+                        makePOSTJsonObjReq(POSTobject);
+                    }else{
+                        Toast.makeText(getApplicationContext(), "Account with username already exists.", Toast.LENGTH_LONG).show();
+                    }
                 }else {
-                    Toast.makeText(getApplicationContext(), "Password does not match", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -104,8 +112,29 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-    //this method creates a JSON object using the username, email, and password info sent in from the user
-    JSONObject makeString(String username, String email, String password) {
+
+    JSONObject makeGETString(String username) {
+        String jsonString = String.format("{\"username\":\"%s\"}", username);
+        JSONObject obj;
+        {
+            try {
+                obj = new JSONObject(jsonString);
+                return obj;
+            } catch (JSONException err) {
+                Log.d("Failure to make JSON obj", err.toString());
+                return null;
+            }
+        }
+    }
+
+    /**
+     *
+     * @param username
+     * @param email
+     * @param password
+     * @return
+     */
+    JSONObject makePOSTString(String username, String email, String password) {
         String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\"}", username, email, password);
         JSONObject obj;
         {
@@ -119,10 +148,63 @@ public class Signup extends AppCompatActivity {
         }
     }
 
-    private void makeJsonObjReq(JSONObject obj) {
+    private void makeGETJsonObjReq(JSONObject obj, String url) {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                obj,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            // Parse JSON object data
+                            String jsonResponse = response.getString("message");
+                            //show dialog if post was successful or not
+                            Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
+                            if(jsonResponse.equals("success")){
+                                uniqueUsername = true;
+                            }else{
+                                uniqueUsername = false;
+                            }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                params.put("param1", "value1");
+                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+
+    private void makePOSTJsonObjReq(JSONObject obj) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
-                POST_ACCOUNT,
+                URL,
                 obj,
                 new Response.Listener<JSONObject>() {
                     @Override
