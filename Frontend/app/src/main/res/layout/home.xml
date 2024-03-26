@@ -33,10 +33,28 @@
         android:text="@string/signup"
         android:textColor="#ffffff"
         android:textSize="21sp"
-        app:layout_constraintBottom_toTopOf="@+id/main_admin_btn"
+        app:layout_constraintBottom_toTopOf="@+id/main_leaderboard_btn"
         app:layout_constraintEnd_toStartOf="@+id/main_login_btn"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/main_msg_txt" />
+
+<!--    <Button-->
+<!--        android:id="@+id/lobbyButton"-->
+<!--        android:layout_width="175dp"-->
+<!--        android:layout_height="75dp"-->
+<!--        android:layout_marginStart="44dp"-->
+<!--        android:layout_marginEnd="225dp"-->
+<!--        android:layout_marginBottom="25dp"-->
+<!--        android:backgroundTint="@color/black"-->
+<!--        android:text="Lobby"-->
+<!--        android:textColor="#ffffff"-->
+<!--        android:textSize="21sp"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/main_leaderboard_btn"-->
+<!--        app:layout_constraintEnd_toStartOf="@+id/main_login_btn"-->
+<!--        app:layout_constraintHorizontal_bias="0.0"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/main_msg_txt"-->
+<!--        app:layout_constraintVertical_bias="0.051" />-->
 
     <Button
         android:id="@+id/main_login_btn"
@@ -62,11 +80,27 @@
         android:text="@string/settings"
         android:textColor="#ffffff"
         android:textSize="21sp"
-        app:layout_constraintBottom_toBottomOf="@+id/main_admin_btn"
-        app:layout_constraintEnd_toStartOf="@+id/main_admin_btn"
+        app:layout_constraintBottom_toBottomOf="@+id/main_leaderboard_btn"
+        app:layout_constraintEnd_toStartOf="@+id/main_leaderboard_btn"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/main_admin_btn" />
+        app:layout_constraintTop_toTopOf="@+id/main_leaderboard_btn" />
 
+    <Button
+        android:id="@+id/main_leaderboard_btn"
+        android:layout_width="175dp"
+        android:layout_height="75dp"
+        android:layout_marginEnd="63dp"
+        android:layout_marginBottom="56dp"
+        android:backgroundTint="@color/black"
+        android:text="@string/leaderboard"
+        android:textColor="#ffffff"
+        android:textSize="21sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/main_settings_btn"
+        app:layout_constraintTop_toBottomOf="@+id/main_signup_btn" />
+
+    <!--
     <Button
         android:id="@+id/main_admin_btn"
         android:layout_width="175dp"
@@ -81,6 +115,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/main_settings_btn"
         app:layout_constraintTop_toBottomOf="@+id/main_signup_btn" />
+        -->
 
     <!--    <TextView-->
     <!--        android:id="@+id/main_username_txt"-->

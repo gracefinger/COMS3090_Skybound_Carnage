@@ -24,17 +24,58 @@
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
-            android:name=".LeaderboardActivity"
+            android:name=".Leaderboard"
             android:exported="false"
             android:screenOrientation="landscape"/>
         <activity
-            android:name=".SettingsActivity"
+            android:name=".Settings"
             android:exported="false"
             android:screenOrientation="landscape"/>
-        <activity android:name=".CharacterCustomization"
+        <activity
+            android:name=".CharacterCustomization"
             android:exported="false"
             android:screenOrientation="landscape">
         </activity>
+        <activity
+            android:name=".GameModeSelect"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".SinglePlayerGameplay"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".MultiPlayerGameplay"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".Pause"
+            android:exported="false"
+            android:screenOrientation="landscape">
+        </activity>
+        <activity
+            android:name=".JoinOrCreateLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".JoinLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".Lobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".LobbyChat"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
+        <activity
+            android:name=".CreateLobby"
+            android:exported="false"
+            android:screenOrientation="landscape"/>
         <activity
             android:name=".Admin"
             android:exported="false"
