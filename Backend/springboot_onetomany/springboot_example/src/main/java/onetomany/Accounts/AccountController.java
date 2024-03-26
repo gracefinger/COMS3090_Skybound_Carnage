@@ -48,6 +48,15 @@ public class AccountController {
         return failure;
     }
 
+    @GetMapping(path = "/Accounts/{username}")
+    String getUserCheck(@PathVariable String username){
+        Account user = AccountRepository.findByUsername(username);
+        if(user != null){
+            return failure;
+        }
+        return success;
+    }
+
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
