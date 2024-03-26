@@ -80,10 +80,10 @@ public class Home extends AppCompatActivity {
             }
         });
 
-        /* lobChatButton.setOnClickListener(new View.OnClickListener() {
+        /* lobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Home.this, LobbyChat.class);
+                Intent intent = new Intent(Home.this, Lobby.class);
                 startActivity(intent);
             }
         }); */
