@@ -93,7 +93,7 @@ public class Player {
     public void setXp(double xp) {
         this.xp = xp;
     }
-
+    @JsonIgnore
     public Account getAccount() {
         return Account;
     }

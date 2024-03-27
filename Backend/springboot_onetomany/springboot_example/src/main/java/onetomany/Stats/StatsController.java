@@ -66,9 +66,11 @@ public class StatsController {
     }
 
     @GetMapping(path = "/Stats/global")
-    Stats[] leaderboard(){
+    String[] leaderboard(){
         List<Stats> statsList = StatsRepository.findAll();
         Stats[] leaderboard = new Stats[statsList.size()];
+        String[] leaderboardN = new String[statsList.size()];
+        int elements = 0;
         for (Stats stats : statsList){
             for (int i = 0; i < leaderboard.length - 1; i++){
                 //Case one, empty spot in leaderboard so fill it
@@ -96,13 +98,36 @@ public class StatsController {
                 }
             }
         }
-        return leaderboard;
+        for(int i = 0; i < leaderboard.length - 1; i++){
+            if(leaderboard[i] == null){
+                break;
+            }
+            String entry = "";
+            entry += leaderboard[i].getPlayer().getAccount().getUsername() +";";
+            entry += leaderboard[i].getFloor() + ";";
+            entry += leaderboard[i].getTimeLeft() + ";";
+            entry += leaderboard[i].getKills() + ";";
+            entry += leaderboard[i].getLevel() + ";";
+            leaderboardN[i] = entry;
+        }
+        for(int i = 0; i < leaderboardN.length - 1; i++){
+            if(leaderboardN[i] != null){
+                elements++;
+            }
+        }
+        String[] leaderboardF = new String[elements];
+        for(int i = 0; i < elements; i++){
+            leaderboardF[i] = leaderboardN[i];
+        }
+        return leaderboardF;
     }
 
     @GetMapping(path = "/Stats/local/{id}")
-    Stats[] localLeaderboard(@PathVariable int id){
+    String[] localLeaderboard(@PathVariable int id){
         List<Stats> statsList = StatsRepository.findAll();
         Stats[] leaderboard = new Stats[statsList.size()];
+        String[] leaderboardN = new String[statsList.size()];
+        int elements = 0;
         for (Stats stats : statsList) {
             if (stats.getPlayer().getAccount().getId() == id) {
                 for (int i = 0; i < leaderboard.length - 1; i++) {
@@ -132,7 +157,28 @@ public class StatsController {
                 }
             }
         }
-            return leaderboard;
+        for(int i = 0; i < leaderboard.length - 1; i++){
+            if(leaderboard[i] == null){
+                break;
+            }
+            String entry = "";
+            entry += leaderboard[i].getPlayer().getAccount().getUsername() +";";
+            entry += leaderboard[i].getFloor() + ";";
+            entry += leaderboard[i].getTimeLeft() + ";";
+            entry += leaderboard[i].getKills() + ";";
+            entry += leaderboard[i].getLevel() + ";";
+            leaderboardN[i] = entry;
+        }
+        for(int i = 0; i < leaderboardN.length - 1; i++){
+            if(leaderboardN[i] != null){
+                elements++;
+            }
+        }
+        String[] leaderboardF = new String[elements];
+        for(int i = 0; i < elements; i++){
+            leaderboardF[i] = leaderboardN[i];
+        }
+            return leaderboardF;
         }
 
     @GetMapping(path = "/Stats/lifetime/{id}")
