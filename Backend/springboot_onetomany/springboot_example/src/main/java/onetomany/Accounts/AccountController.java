@@ -67,6 +67,9 @@ public class AccountController {
         if (AccountRepository.findByPassword(Account.getPassword()) != null){
             return failure;
         }
+        if (AccountRepository.findByEmailId(Account.getEmailId()) != null){
+            return failure;
+        }
         Settings setting = new Settings();
         settingsRepository.save(setting);
         Account.setSettings(setting);
