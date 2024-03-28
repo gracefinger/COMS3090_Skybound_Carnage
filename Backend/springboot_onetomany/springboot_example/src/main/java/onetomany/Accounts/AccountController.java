@@ -48,6 +48,15 @@ public class AccountController {
         return failure;
     }
 
+    @GetMapping(path = "/Accounts/{username}")
+    String getUserCheck(@PathVariable String username){
+        Account user = AccountRepository.findByUsername(username);
+        if(user != null){
+            return failure;
+        }
+        return success;
+    }
+
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
@@ -56,6 +65,9 @@ public class AccountController {
             return failure;
         }
         if (AccountRepository.findByPassword(Account.getPassword()) != null){
+            return failure;
+        }
+        if (AccountRepository.findByEmailId(Account.getEmailId()) != null){
             return failure;
         }
         Settings setting = new Settings();

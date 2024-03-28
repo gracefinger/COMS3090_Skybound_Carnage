@@ -56,6 +56,7 @@ public class Leaderboard extends AppCompatActivity {
     private TextView leaderboard; //variable holding leaderboard textview in xml
 
     private Button backBtn; //Takes user back to main screen
+    private TextView textBox;
 
     private String url = "http://coms-309-020.class.las.iastate.edu:8080/Leaderboards"; //might be without the s at the end
 
@@ -65,6 +66,7 @@ public class Leaderboard extends AppCompatActivity {
         setContentView(R.layout.leaderboard);
 
 
+        /*
         //Initializing each text block on the grid
         //Column 0 is Rank
         Row0Col0 = findViewById(R.id.Row0Col0);
@@ -84,7 +86,7 @@ public class Leaderboard extends AppCompatActivity {
         //Column 3 is Time
         Row0Col3 = findViewById(R.id.Row0Col3);
         Row1Col3 = findViewById(R.id.Row1Col3);
-        Row2Col3 = findViewById(R.id.Row2Col3);
+        Row2Col3 = findViewById(R.id.Row2Col3); */
 
         //Initializing the other textview objects
         rank = findViewById(R.id.rank);
@@ -92,9 +94,30 @@ public class Leaderboard extends AppCompatActivity {
         floor = findViewById(R.id.floor);
         time = findViewById(R.id.time);
         leaderboard = findViewById(R.id.leaderboard);
+        textBox = findViewById(R.id.chatTextBox);
 
         //Button that takes user back to main screen
         backBtn = findViewById(R.id.backBtn);
+
+
+        textBox.setText("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
+        textBox.append("Hello\n");
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();

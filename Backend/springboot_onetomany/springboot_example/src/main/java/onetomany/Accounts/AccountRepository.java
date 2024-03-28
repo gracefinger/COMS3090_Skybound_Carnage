@@ -14,6 +14,7 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     Account findById(int id);
     Account findByUsername(String username);
     Account findByPassword(String password);
+    Account findByEmailId(String emailId);
     @Transactional
     void deleteById(int id);
 }
