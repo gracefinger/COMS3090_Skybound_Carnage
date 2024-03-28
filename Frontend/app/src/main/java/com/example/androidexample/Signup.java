@@ -25,8 +25,10 @@ import java.util.Map;
 
 public class Signup extends AppCompatActivity {
 
-    private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
-    private String GETurl = URL + "/"; //add {username}
+    private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080"; //base server url
+    private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
+    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //GET request endpoint requires username to be added
+
     private TextView TopMessage;   //this is the message at the top
     private EditText usernameEditText;  // define username edittext variable
     private EditText emailEditText;     //define email edittext variable
@@ -35,12 +37,15 @@ public class Signup extends AppCompatActivity {
     private Button loginButton;         // define login button variable
     private Button signupButton;        // define signup button variable
     private Button backButton;          //define back button variable - takes back to Home
+
     private boolean hasSignedUp = false; //define a boolean to determine if user has signed up yet
+    private boolean uniqueUsername = false; //determines if username is unique or not
+    private int USER_ID; //unique user id created upon signup
+
     private String username; //username variable
     private String email;   //email variable
     private String password; //password variable
     private String confirm; //confirm variable
-    private boolean uniqueUsername = false; //determines if username is unique or not
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +63,7 @@ public class Signup extends AppCompatActivity {
         TopMessage = findViewById(R.id.signup_top_message); //link to top message in the XML
 
         /* click listener on login button pressed */
+        //FIXME: make so that button is invisible until user has signed up
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -84,12 +90,12 @@ public class Signup extends AppCompatActivity {
                 password = passwordEditText.getText().toString();
                 confirm = confirmEditText.getText().toString();
 
-                JSONObject GETobject = makeGETString(username);
+                //JSONObject GETobject = makeGETString(username);
                 JSONObject POSTobject = makePOSTString(username, email, password);
 
                 if (password.equals(confirm)){
-                    GETurl += username;
-                    makeGETJsonObjReq(GETobject, GETurl);
+                    GET_URL += username;
+                    makeGETJsonObjReq(null, GET_URL); //FIXME: GET requests don't need a request body
                     if(uniqueUsername) {
                         Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
                         makePOSTJsonObjReq(POSTobject);
@@ -162,7 +168,7 @@ public class Signup extends AppCompatActivity {
                             String jsonResponse = response.getString("message");
                             //show dialog if post was successful or not
                             Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
-                            if(jsonResponse.equals("success")){
+                            if(jsonResponse.equals("failure")){
                                 uniqueUsername = true;
                             }else{
                                 uniqueUsername = false;
@@ -204,7 +210,7 @@ public class Signup extends AppCompatActivity {
     private void makePOSTJsonObjReq(JSONObject obj) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
-                URL,
+                POST_URL,
                 obj,
                 new Response.Listener<JSONObject>() {
                     @Override
@@ -215,10 +221,11 @@ public class Signup extends AppCompatActivity {
                             String jsonResponse = response.getString("message");
                             //show dialog if post was successful or not
                             Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
-                            if(jsonResponse.equals("success")){
-                                hasSignedUp = true;
-                            }else{
+                            if(jsonResponse.equals("failure")){ //account already exists with username or email
                                 hasSignedUp = false;
+                            }else{ //acount successfully created, store id to reference later
+                                hasSignedUp = true;
+                                USER_ID = Integer.parseInt(jsonResponse);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
