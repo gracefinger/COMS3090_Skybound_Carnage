@@ -38,6 +38,7 @@ public class Login extends AppCompatActivity {
     private String password_data;   //variable to hold the password entered in signup
     private TextView TopMessage; //variable for the message at the top
     private boolean loggedIn = false;
+    private User user;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,8 +57,7 @@ public class Login extends AppCompatActivity {
         /* extract data passed into this activity from another activity */
         Bundle extras = getIntent().getExtras();
         if(extras != null) {
-            username_data = extras.getString("USERNAME"); //username comes from SignupActivity
-            password_data = extras.getString("PASSWORD"); //password comes from SignupActivity
+            user = new User(extras.getInt("USER_ID")); //creates new user with id passed in from signup
         }else{
             Toast.makeText(getApplicationContext(), "Be sure to signup first", Toast.LENGTH_LONG).show();
         }

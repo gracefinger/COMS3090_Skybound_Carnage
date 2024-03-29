@@ -47,6 +47,8 @@ public class Signup extends AppCompatActivity {
     private String password; //password variable
     private String confirm; //confirm variable
 
+    private User user;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,8 +64,7 @@ public class Signup extends AppCompatActivity {
         backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
         TopMessage = findViewById(R.id.signup_top_message); //link to top message in the XML
 
-        /* click listener on login button pressed */
-        //FIXME: make so that button is invisible until user has signed up
+        /* click listener on login button pressed - button only visible if the user has signed up already*/
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -71,8 +72,7 @@ public class Signup extends AppCompatActivity {
                 if(hasSignedUp) {
                     /* when login button is pressed, use intent to switch to Login Activity */
                     Intent intent = new Intent(Signup.this, Login.class);
-                    intent.putExtra("USERNAME", username);  // key-value to pass to the LoginActivity
-                    intent.putExtra("PASSWORD", password);  // key-value to pass to the LoginActivity
+                    intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
                     startActivity(intent);  // go to LoginActivity
                 }else{
                     TopMessage.setText("You must sign up first.");
@@ -90,15 +90,20 @@ public class Signup extends AppCompatActivity {
                 password = passwordEditText.getText().toString();
                 confirm = confirmEditText.getText().toString();
 
-                //JSONObject GETobject = makeGETString(username);
                 JSONObject POSTobject = makePOSTString(username, email, password);
 
                 if (password.equals(confirm)){
                     GET_URL += username;
-                    makeGETJsonObjReq(null, GET_URL); //FIXME: GET requests don't need a request body
+                    makeGETJsonObjReq(GET_URL);
                     if(uniqueUsername) {
                         Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
                         makePOSTJsonObjReq(POSTobject);
+                        if(hasSignedUp){ //the account has successfully been created
+                            Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
+                            loginButton.setVisibility(View.VISIBLE);
+                        }else{
+                            Toast.makeText(getApplicationContext(), "Failure.", Toast.LENGTH_LONG).show();
+                        }
                     }else{
                         Toast.makeText(getApplicationContext(), "Account with username already exists.", Toast.LENGTH_LONG).show();
                     }
@@ -118,28 +123,6 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-
-    JSONObject makeGETString(String username) {
-        String jsonString = String.format("{\"username\":\"%s\"}", username);
-        JSONObject obj;
-        {
-            try {
-                obj = new JSONObject(jsonString);
-                return obj;
-            } catch (JSONException err) {
-                Log.d("Failure to make JSON obj", err.toString());
-                return null;
-            }
-        }
-    }
-
-    /**
-     *
-     * @param username
-     * @param email
-     * @param password
-     * @return
-     */
     JSONObject makePOSTString(String username, String email, String password) {
         String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\"}", username, email, password);
         JSONObject obj;
@@ -154,11 +137,11 @@ public class Signup extends AppCompatActivity {
         }
     }
 
-    private void makeGETJsonObjReq(JSONObject obj, String url) {
+    private void makeGETJsonObjReq(String url) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 url,
-                obj,
+                null,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
@@ -167,7 +150,7 @@ public class Signup extends AppCompatActivity {
                             // Parse JSON object data
                             String jsonResponse = response.getString("message");
                             //show dialog if post was successful or not
-                            Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
+                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
                             if(jsonResponse.equals("failure")){
                                 uniqueUsername = true;
                             }else{
@@ -219,13 +202,13 @@ public class Signup extends AppCompatActivity {
                         try {
                             // Parse JSON object data
                             String jsonResponse = response.getString("message");
-                            //show dialog if post was successful or not
-                            Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
+                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();  //show dialog if post was successful or not
                             if(jsonResponse.equals("failure")){ //account already exists with username or email
                                 hasSignedUp = false;
                             }else{ //acount successfully created, store id to reference later
                                 hasSignedUp = true;
                                 USER_ID = Integer.parseInt(jsonResponse);
+                                user = new User(USER_ID);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
