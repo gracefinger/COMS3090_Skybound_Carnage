@@ -56,7 +56,7 @@ public class RoomController {
             }
         }
 
-        // Combine rooms and hallways into a single array
+        // Combine rooms and hallways `into a single array
         Object[] floor = new Object[rooms.length + hallways.size()];
         System.arraycopy(rooms, 0, floor, 0, rooms.length);
         System.arraycopy(hallways.toArray(), 0, floor, rooms.length, hallways.size());
