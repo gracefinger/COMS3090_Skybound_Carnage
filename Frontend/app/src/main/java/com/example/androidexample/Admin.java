@@ -45,8 +45,8 @@ public class Admin extends AppCompatActivity {
 
     private Button backBtn; //Takes user back to main screen
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080"; //might be without the s at the end
-
+    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/global"; //might be without the s at the end
+    private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global"; //might be without the s at the end
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

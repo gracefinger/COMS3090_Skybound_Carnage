@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -13,8 +14,11 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -57,8 +61,17 @@ public class Leaderboard extends AppCompatActivity {
 
     private Button backBtn; //Takes user back to main screen
     private TextView textBox;
+    private String playerStats;
+    private int rankCounter = 0;
+    private String JsonString;
+    private int semiColonCounter = 0;
+    private boolean setTextUsed = false;
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Leaderboards"; //might be without the s at the end
+    private String textBoxString = "";
+    private int nameLength = 0;
+
+    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/global"; //might be without the s at the end
+    private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global"; //might be without the s at the end
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,28 +112,14 @@ public class Leaderboard extends AppCompatActivity {
         //Button that takes user back to main screen
         backBtn = findViewById(R.id.backBtn);
 
+        textBox.setMovementMethod(new ScrollingMovementMethod());
 
-        textBox.setText("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
-        textBox.append("Hello\n");
+        //textBox.setText("hello");
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();
+
+        //textBox.setText("hello");
 
 
         /* click listener on signup button pressed */
@@ -135,56 +134,75 @@ public class Leaderboard extends AppCompatActivity {
         });
     }
 
+    public static String padWithSpaces(String input, int width) {
+        return String.format("%-" + width + "s", input);
+    }
+
+
     private void getRequest () {
 
         // Request a string response from the provided URL.
-        JsonObjectRequest response = new JsonObjectRequest(Request.Method.GET, url, null,
+        StringRequest response = new StringRequest(Request.Method.GET, url,
 
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
+                    public void onResponse(String response) {
                         try {
-                            rank1 = response.getString("rank1");
-                            rank2 = response.getString("rank2");
-                            rank3 = response.getString("rank3");
-                            Row0Col0.setText(rank1);
-                            Row1Col0.setText(rank2);
-                            Row2Col0.setText(rank3);
+                            for(int i = 0; i < response.length(); i++) {
+                                textBoxString += response.charAt(i);
+                                if (response.charAt(i) == ';') {
+                                    //textBoxString += "        ";
+                                    if (semiColonCounter == 0) {
+                                        textBoxString += "                  ";
+                                    } else if (semiColonCounter == 1) {
+                                        for (int j = 0; j < 20-nameLength; j++) {
+                                            textBoxString += " ";
+                                        }
+                                        nameLength = 0;
+                                    } else if (semiColonCounter == 2) {
+                                        textBoxString += "                  ";
+                                    }
+                                    semiColonCounter++;
+                                }
 
-                            name1 = response.getString("name1");
-                            name2 = response.getString("name2");
-                            name3 = response.getString("name3");
-                            Row0Col1.setText(name1);
-                            Row1Col1.setText(name2);
-                            Row2Col1.setText(name3);
+                                if (semiColonCounter == 1){
+                                    nameLength++;
+                                }
 
-                            floor1 = response.getString("floor1");
-                            floor2 = response.getString("floor2");
-                            floor3 = response.getString("floor3");
-                            Row0Col2.setText(floor1);
-                            Row1Col2.setText(floor2);
-                            Row2Col2.setText(floor3);
+                                if (semiColonCounter == 4) {
+                                    textBoxString = textBoxString.replace(";", " ");
+                                    textBoxString = textBoxString.replace("\"", "");
+                                    textBoxString = textBoxString.replace(",", "");
+                                    textBoxString = textBoxString.replace("[", "");
+                                    if (setTextUsed) {
+                                        //textBoxString += ' ';
+                                        textBox.append(textBoxString + '\n');
+                                    } else {
+                                        textBox.setText(textBoxString + '\n');
+                                        setTextUsed = true;
+                                   }
+                                    semiColonCounter = 0;
+                                    textBoxString = "";
+                                }
+                            }
 
-                            time1 = response.getString("time1");
-                            time2 = response.getString("time2");
-                            time3 = response.getString("time3");
-                            Row0Col3.setText(time1);
-                            Row1Col3.setText(time1);
-                            Row2Col3.setText(time1);
-
-
-                        } catch (JSONException e) {
+//                            if (response.charAt(i) == ';') {
+//                                textBoxString.replace(";", " ");
+//                                semiColonCounter++;
+//                            }
+                        } catch (ClassCastException e) {
                             e.printStackTrace();
                         }
+
+
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
+                        textBox.setText(error.toString());
                     }
-                }) {
-
+                }){
 
 
             @Override
@@ -207,4 +225,57 @@ public class Leaderboard extends AppCompatActivity {
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(response);
     }
+
+    /*
+    private void makeJsonObjReq() {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null, // Pass null as the request body since it's a GET request
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            // Parse JSON object data
+                            String name = response.getString("name");
+                            String email = response.getString("email");
+                            String phone = response.getString("phone");
+                            textBox.setText("hello");
+
+
+
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        textBox.setText(error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+//                params.put("param1", "value1");
+//                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    } */
 }
