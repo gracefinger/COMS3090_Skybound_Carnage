@@ -72,7 +72,7 @@ public class Signup extends AppCompatActivity {
                 if(hasSignedUp) {
                     /* when login button is pressed, use intent to switch to Login Activity */
                     Intent intent = new Intent(Signup.this, Login.class);
-                    intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
+                    //intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
                     startActivity(intent);  // go to LoginActivity
                 }else{
                     TopMessage.setText("You must sign up first.");
@@ -207,8 +207,8 @@ public class Signup extends AppCompatActivity {
                                 hasSignedUp = false;
                             }else{ //acount successfully created, store id to reference later
                                 hasSignedUp = true;
-                                USER_ID = Integer.parseInt(jsonResponse);
-                                user = new User(USER_ID);
+                                //USER_ID = Integer.parseInt(jsonResponse);
+                                //user = new User(USER_ID);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
