@@ -40,9 +40,10 @@ public class Signup extends AppCompatActivity {
     private Button loginButton;         // define login button variable
     private Button signupButton;        // define signup button variable
     private Button backButton;          //define back button variable - takes back to Home
+    private Button verifyButton;
 
     private boolean hasSignedUp = false; //define a boolean to determine if user has signed up yet
-    private boolean uniqueUsername = false; //determines if username is unique or not
+    private boolean uniqueUsername; //determines if username is unique or not
     private int USER_ID; //unique user id created upon signup
 
     private String username; //username variable
@@ -65,21 +66,29 @@ public class Signup extends AppCompatActivity {
         loginButton = findViewById(R.id.signup_login_btn);    // link to login button in the Signup activity XML
         signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
         backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
+        verifyButton = findViewById(R.id.verifyBtn);
         TopMessage = findViewById(R.id.signup_top_message); //link to top message in the XML
 
         /* click listener on login button pressed - button only visible if the user has signed up already*/
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                /* when login button is pressed, use intent to switch to Login Activity */
+                Intent intent = new Intent(Signup.this, Login.class);
+                //intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
+                startActivity(intent);  // go to LoginActivity
+            }
+        });
 
-                if(hasSignedUp) {
-                    /* when login button is pressed, use intent to switch to Login Activity */
-                    Intent intent = new Intent(Signup.this, Login.class);
-                    //intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
-                    startActivity(intent);  // go to LoginActivity
-                }else{
-                    TopMessage.setText("You must sign up first.");
-                }
+        /* click listener on verify button pressed*/
+        verifyButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                username = usernameEditText.getText().toString();
+                //GET_URL += username;
+                String get = postmanURL + "/" + username;
+                //makeGETJsonObjReq(GET_URL);
+                makeGETJsonObjReq(get);
             }
         });
 
@@ -87,23 +96,22 @@ public class Signup extends AppCompatActivity {
         signupButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* grab strings from user inputs */
-                username = usernameEditText.getText().toString();
-                email = emailEditText.getText().toString();
-                password = passwordEditText.getText().toString();
-                confirm = confirmEditText.getText().toString();
+                if(uniqueUsername) {
+                    /* grab strings from user inputs */
+                    username = usernameEditText.getText().toString();
+                    email = emailEditText.getText().toString();
+                    password = passwordEditText.getText().toString();
+                    confirm = confirmEditText.getText().toString();
 
-                JSONObject POSTobject = makePOSTString(username, email, password);
+                    JSONObject POSTobject = makePOSTString(username, email, password);
 
-                if (password.equals(confirm)){
-                    //GET_URL += username;
-                    String get = postmanURL + "/" + username;
-                    //makeGETJsonObjReq(GET_URL);
-                    makeGETJsonObjReq(get);
-                    //Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
-                    makePOSTJsonObjReq(POSTobject);
-                }else {
-                    Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
+                    if (password.equals(confirm)) {
+                        makePOSTJsonObjReq(POSTobject);
+                    } else {
+                        Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
+                    }
+                }else{
+                    Toast.makeText(getApplicationContext(), "Please verify your username.", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -147,10 +155,10 @@ public class Signup extends AppCompatActivity {
                             //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show(); //debugging
                             if(jsonResponse.equals("success")){
                                 uniqueUsername = true;
-                                //Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
+                                Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
                             }else{
                                 uniqueUsername = false;
-                                Toast.makeText(getApplicationContext(), "Account with username already exists.", Toast.LENGTH_LONG).show();
+                                Toast.makeText(getApplicationContext(), "Username is unavailable. Please choose another.", Toast.LENGTH_LONG).show();
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -161,7 +169,7 @@ public class Signup extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "GET Volley Error", Toast.LENGTH_LONG).show();
                     }
                 }
         ) {
@@ -198,12 +206,9 @@ public class Signup extends AppCompatActivity {
                         try {
                             // Parse JSON object data
                             String jsonResponse = response.getString("message");
-                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();  //show dialog if post was successful or not
                             if(jsonResponse.equals("failure")){ //account already exists with username or email
-                                hasSignedUp = false;
-                                Toast.makeText(getApplicationContext(), "Failure.", Toast.LENGTH_LONG).show();
+                                Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
                             }else{ //acount successfully created, store id to reference later
-                                hasSignedUp = true;
                                 Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
                                 loginButton.setVisibility(View.VISIBLE);
                                 //USER_ID = Integer.parseInt(jsonResponse);
@@ -218,7 +223,7 @@ public class Signup extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "POST Volley Error", Toast.LENGTH_LONG).show();
                         hasSignedUp = false;
                     }
                 }
