@@ -29,6 +29,9 @@ public class Signup extends AppCompatActivity {
     private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //GET request endpoint requires username to be added
 
+    //for debugging: Postman
+    private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
+
     private TextView TopMessage;   //this is the message at the top
     private EditText usernameEditText;  // define username edittext variable
     private EditText emailEditText;     //define email edittext variable
@@ -93,20 +96,12 @@ public class Signup extends AppCompatActivity {
                 JSONObject POSTobject = makePOSTString(username, email, password);
 
                 if (password.equals(confirm)){
-                    GET_URL += username;
-                    makeGETJsonObjReq(GET_URL);
-                    if(uniqueUsername) {
-                        Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
-                        makePOSTJsonObjReq(POSTobject);
-                        if(hasSignedUp){ //the account has successfully been created
-                            Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
-                            loginButton.setVisibility(View.VISIBLE);
-                        }else{
-                            Toast.makeText(getApplicationContext(), "Failure.", Toast.LENGTH_LONG).show();
-                        }
-                    }else{
-                        Toast.makeText(getApplicationContext(), "Account with username already exists.", Toast.LENGTH_LONG).show();
-                    }
+                    //GET_URL += username;
+                    String get = postmanURL + "/" + username;
+                    //makeGETJsonObjReq(GET_URL);
+                    makeGETJsonObjReq(get);
+                    //Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
+                    makePOSTJsonObjReq(POSTobject);
                 }else {
                     Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                 }
@@ -149,12 +144,13 @@ public class Signup extends AppCompatActivity {
                         try {
                             // Parse JSON object data
                             String jsonResponse = response.getString("message");
-                            //show dialog if post was successful or not
-                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();
-                            if(jsonResponse.equals("failure")){
+                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show(); //debugging
+                            if(jsonResponse.equals("success")){
                                 uniqueUsername = true;
+                                //Toast.makeText(getApplicationContext(), "Signing up...", Toast.LENGTH_LONG).show();
                             }else{
                                 uniqueUsername = false;
+                                Toast.makeText(getApplicationContext(), "Account with username already exists.", Toast.LENGTH_LONG).show();
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -193,7 +189,7 @@ public class Signup extends AppCompatActivity {
     private void makePOSTJsonObjReq(JSONObject obj) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
-                POST_URL,
+                /*POST_URL*/ postmanURL,
                 obj,
                 new Response.Listener<JSONObject>() {
                     @Override
@@ -205,8 +201,11 @@ public class Signup extends AppCompatActivity {
                             //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show();  //show dialog if post was successful or not
                             if(jsonResponse.equals("failure")){ //account already exists with username or email
                                 hasSignedUp = false;
+                                Toast.makeText(getApplicationContext(), "Failure.", Toast.LENGTH_LONG).show();
                             }else{ //acount successfully created, store id to reference later
                                 hasSignedUp = true;
+                                Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
+                                loginButton.setVisibility(View.VISIBLE);
                                 //USER_ID = Integer.parseInt(jsonResponse);
                                 //user = new User(USER_ID);
                             }
