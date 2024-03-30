@@ -13,7 +13,6 @@ import android.widget.TextView;
 
 public class CharacterCustomization extends AppCompatActivity{
 
-    private TextView welcomeText;
     private String method;
     private User user;
     private TextView nameText;
@@ -24,7 +23,6 @@ public class CharacterCustomization extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.character_customization);
 
-        welcomeText = findViewById(R.id.character_welcome_text);
         nameText = findViewById(R.id.character_name_text);
         doneBtn = findViewById(R.id.doneButton);
 

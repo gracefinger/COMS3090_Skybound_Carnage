@@ -26,66 +26,41 @@ import java.util.Map;
 
 public class Login extends AppCompatActivity {
 
-    private String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //add username/password
+    private String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/";
+    private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
 
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
     private Button loginButton;         // define login button variable
     private Button backButton;          //define back button variable
-    private TextView TopMessage; //variable for the message at the top
-    private boolean loggedIn = false;
     private int USER_ID;
     private User user;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.login);            // link to Login activity XML
-
-        /* initialize UI elements */
+        setContentView(R.layout.login);
         usernameEditText = findViewById(R.id.login_username_edt);
         passwordEditText = findViewById(R.id.login_password_edt);
-        loginButton = findViewById(R.id.login_login_btn);    // link to login button in the Login activity XML
+        loginButton = findViewById(R.id.login_login_btn);
         backButton = findViewById(R.id.login_back_btn);
-        TopMessage = findViewById(R.id.login_top_message); //link to top message in XML
 
-//        /* extract data passed into this activity from another activity */
-//        Bundle extras = getIntent().getExtras();
-//        if(extras != null) {
-//            //user = new User(extras.getInt("USER_ID")); //creates new user with id passed in from signup
-//        }else{
-//            Toast.makeText(getApplicationContext(), "Be sure to signup first", Toast.LENGTH_LONG).show();
-//        }
-
-        /* click listener on login button pressed */
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //grab strings from user inputs
                 String usernameEntered = usernameEditText.getText().toString();
                 String passwordEntered = passwordEditText.getText().toString();
-                String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
-                //make GET Request of {url}/Accounts/{username}/{password}
+                //String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
+                String url = postmanURL + usernameEntered + "/" + passwordEntered;
                 makeGETJsonObjReq(url);
-                if(loggedIn){
-                    //make user with data
-                    user = new User(USER_ID, usernameEntered, passwordEntered);
-                    Intent intent = new Intent(Login.this, CharacterCustomization.class);
-                    intent.putExtra("USER", user);
-                    startActivity(intent);
-                }else{
-                    Toast.makeText(getApplicationContext(), "Login unsuccessful.", Toast.LENGTH_LONG).show();
-                }
             }
         });
 
-        /* click listener on back button pressed */
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when back button is pressed, use intent to switch back to Home*/
                 Intent intent = new Intent(Login.this, Home.class);
-                startActivity(intent);  // go to Home
+                startActivity(intent);
             }
         });
     }
@@ -100,13 +75,15 @@ public class Login extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
-                            String message = response.getString("message");
-                            if(message.equals("failure")){
+                            String jsonResponse = response.getString("message");
+                            if(jsonResponse.equals("failure")){
                                 Toast.makeText(getApplicationContext(), "Account does not exist.", Toast.LENGTH_LONG).show();
                             }else{
-                                USER_ID = Integer.parseInt(message);
-                                loggedIn = true;
-                                Toast.makeText(getApplicationContext(), "Login successful.", Toast.LENGTH_LONG).show();
+                                USER_ID = Integer.parseInt(jsonResponse);
+                                user = new User(USER_ID, usernameEditText.getText().toString(), passwordEditText.getText().toString());
+                                Intent intent = new Intent(Login.this, CharacterCustomization.class);
+                                intent.putExtra("USER", user);
+                                startActivity(intent);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -138,8 +115,6 @@ public class Login extends AppCompatActivity {
                 return params;
             }
         };
-
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }

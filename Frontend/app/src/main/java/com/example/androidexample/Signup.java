@@ -32,26 +32,20 @@ public class Signup extends AppCompatActivity {
     //for debugging: Postman
     private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
 
-    private TextView TopMessage;   //this is the message at the top
-    private EditText usernameEditText;  // define username edittext variable
-    private EditText emailEditText;     //define email edittext variable
-    private EditText passwordEditText;  // define password edittext variable
-    private EditText confirmEditText;   // define confirm edittext variable
-    private Button loginButton;         // define login button variable
-    private Button signupButton;        // define signup button variable
-    private Button backButton;          //define back button variable - takes back to Home
+    private EditText usernameEditText;
+    private EditText emailEditText;
+    private EditText passwordEditText;
+    private EditText confirmEditText;
+    private Button loginButton;
+    private Button signupButton;
+    private Button backButton;
     private Button verifyButton;
 
-    private boolean hasSignedUp = false; //define a boolean to determine if user has signed up yet
-    private boolean uniqueUsername; //determines if username is unique or not
-    private int USER_ID; //unique user id created upon signup
-
-    private String username; //username variable
-    private String email;   //email variable
-    private String password; //password variable
-    private String confirm; //confirm variable
-
-    private User user;
+    private boolean uniqueUsername;
+    private String username;
+    private String email;
+    private String password;
+    private String confirm;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,46 +61,37 @@ public class Signup extends AppCompatActivity {
         signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
         backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
         verifyButton = findViewById(R.id.verifyBtn);
-        TopMessage = findViewById(R.id.signup_top_message); //link to top message in the XML
 
-        /* click listener on login button pressed - button only visible if the user has signed up already*/
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(Signup.this, Login.class);
-                //intent.putExtra("USER_ID", user.id);  // key-value to pass to the LoginActivity
-                startActivity(intent);  // go to LoginActivity
+                startActivity(intent);
             }
         });
 
-        /* click listener on verify button pressed*/
         verifyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
-                //GET_URL += username;
+                //String get = GET_URL + username;
                 String get = postmanURL + "/" + username;
-                //makeGETJsonObjReq(GET_URL);
                 makeGETJsonObjReq(get);
             }
         });
 
-        /* click listener on signup button pressed */
         signupButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(uniqueUsername) {
-                    /* grab strings from user inputs */
                     username = usernameEditText.getText().toString();
                     email = emailEditText.getText().toString();
                     password = passwordEditText.getText().toString();
                     confirm = confirmEditText.getText().toString();
-
                     JSONObject POSTobject = makePOSTString(username, email, password);
-
                     if (password.equals(confirm)) {
-                        makePOSTJsonObjReq(POSTobject);
+                        //makePOSTJsonObjReq(POST_URL, POSTobject);
+                        makePOSTJsonObjReq(postmanURL, POSTobject);
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }
@@ -119,9 +104,8 @@ public class Signup extends AppCompatActivity {
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when back button is pressed, use intent to switch back to Home*/
                 Intent intent = new Intent(Signup.this, Home.class);
-                startActivity(intent);  // go to LoginActivity
+                startActivity(intent);
             }
         });
     }
@@ -150,9 +134,7 @@ public class Signup extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
-                            // Parse JSON object data
                             String jsonResponse = response.getString("message");
-                            //Toast.makeText(getApplicationContext(), jsonResponse, Toast.LENGTH_LONG).show(); //debugging
                             if(jsonResponse.equals("success")){
                                 uniqueUsername = true;
                                 Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
@@ -189,30 +171,25 @@ public class Signup extends AppCompatActivity {
                 return params;
             }
         };
-
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 
-    private void makePOSTJsonObjReq(JSONObject obj) {
+    private void makePOSTJsonObjReq(String url, JSONObject requestBody) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
-                /*POST_URL*/ postmanURL,
-                obj,
+                url,
+                requestBody,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
-                            // Parse JSON object data
                             String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("failure")){ //account already exists with username or email
+                            if(jsonResponse.equals("failure")){
                                 Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
-                            }else{ //acount successfully created, store id to reference later
+                            }else{
                                 Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
                                 loginButton.setVisibility(View.VISIBLE);
-                                //USER_ID = Integer.parseInt(jsonResponse);
-                                //user = new User(USER_ID);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
@@ -224,7 +201,6 @@ public class Signup extends AppCompatActivity {
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
                         Toast.makeText(getApplicationContext(), "POST Volley Error", Toast.LENGTH_LONG).show();
-                        hasSignedUp = false;
                     }
                 }
         ) {

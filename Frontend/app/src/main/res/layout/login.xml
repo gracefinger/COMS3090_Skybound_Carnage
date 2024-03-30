@@ -9,7 +9,6 @@
     android:orientation="vertical">
 
     <TextView
-        android:id="@+id/login_top_message"
         android:text="@string/login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
