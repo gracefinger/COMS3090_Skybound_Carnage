@@ -28,6 +28,15 @@ import java.util.Map;
 
 public class Leaderboard extends AppCompatActivity {
 
+    /*
+    ONLY PROBLEM
+    IS THAT I CANT GET
+    FROM LIFETIME TO LOCAL OR
+    LIFETIME TO GLOBAL WITHOUT
+    HAVING TO PRESS GLOBAL OR LOCAL AGAIN
+    TO GET CORRECT FORMAT
+     */
+
 
     private TextView rank; //variable holding player's rank
     private TextView name; //variable holding player's name
@@ -54,8 +63,9 @@ public class Leaderboard extends AppCompatActivity {
     private boolean notFirstRankFloor = false;
     private boolean notFirstRankTime = false;
     private boolean notFirstRankKills = false;
-    //private boolean isFirstClickLifetime = true;
+    private boolean isFirstClickLifetime = true;
     //private boolean isFirstClickGlobalLocal = true;
+    private boolean lifetimeToGlobalLocal = false;
 
     private Button localBtn;
     private Button globalBtn;
@@ -174,7 +184,7 @@ public class Leaderboard extends AppCompatActivity {
                             rankCounter = 1;
                             semiColonCounter = 0;
                             textBoxString = "     " + rankCounter + "     ";
-                            floorLength = -2;
+                            //floorLength = -2;
                             //killLength = -2;
                             //levelLength = -2;
                             for(int i = 1; i < response.length(); i++) {
@@ -208,10 +218,18 @@ public class Leaderboard extends AppCompatActivity {
                                         }
                                         timeLength = -2;
                                     } else if (semiColonCounter == 3) {
-                                        if (notFirstRankKills == false) {
+                                        if (notFirstRankKills == false ) {
                                             textBoxString += "  ";
                                             notFirstRankKills = true;
                                         }
+                                        /*if (lifetimeToGlobalLocal == true) {
+                                            killLength -= 2;
+                                            lifetimeToGlobalLocal = false;
+                                        }*/
+                                        /*if (lifetimeToGlobalLocal) {
+                                            textBoxString += "  ";
+                                            lifetimeToGlobalLocal = false;
+                                        }*/
                                         for (int j = 0; j < 6-killLength; j++) {
                                             textBoxString = textBoxString + " ";
                                         }
@@ -316,17 +334,14 @@ public class Leaderboard extends AppCompatActivity {
                                 //textBoxString += nameLength;
                                 if (response.charAt(i) == ';') {
                                     if (semiColonCounter == 0) {
-                                        //nameLength--;
-                                        //textBoxString = textBoxString.substring(0, i - 1);
-                                        //textBoxString += nameLength;
-                                        /*if (isFirstClickLifetime) {
-                                            textBoxString = "  ";
+                                        if (isFirstClickLifetime) {
+                                            killLength -= 2;
                                             isFirstClickLifetime = false;
-                                        }*/
+                                        }
                                         for (int j = 0; j < 7-killLength; j++) {
                                             textBoxString = textBoxString + " ";
                                         }
-                                        killLength = -2;
+                                        killLength = 0;
                                     } else if (semiColonCounter == 1) {
                                         if (notFirstRankFloor == false) {
                                             textBoxString += "  ";
@@ -370,7 +385,11 @@ public class Leaderboard extends AppCompatActivity {
                                         setTextUsed = true;
                                     }
                                     semiColonCounter = 0;
+                                    floorLength = -2;
+                                    levelLength = -2;
+                                    //killLength = -2;
                                     //textBoxString = "     ";
+                                    lifetimeToGlobalLocal = true;
                                 }
                             }
                         } catch (ClassCastException e) {
