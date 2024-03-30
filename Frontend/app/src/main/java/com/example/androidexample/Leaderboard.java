@@ -23,34 +23,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class Leaderboard extends AppCompatActivity {
-
-    private TextView Row0Col0; //variable holding text in row 0, column 0 of the grid
-    private TextView Row1Col0; //variable holding text in row 1, column 0 of the grid
-    private TextView Row2Col0; //variable holding text in row 2, column 0 of the grid
-    private TextView Row0Col1; //variable holding text in row 0, column 1 of the grid
-    private TextView Row1Col1; //variable holding text in row 1, column 1 of the grid
-    private TextView Row2Col1; //variable holding text in row 2, column 1 of the grid
-    private TextView Row0Col2; //variable holding text in row 0, column 2 of the grid
-    private TextView Row1Col2; //variable holding text in row 1, column 2 of the grid
-    private TextView Row2Col2; //variable holding text in row 2, column 2 of the grid
-    private TextView Row0Col3; //variable holding text in row 0, column 3 of the grid
-    private TextView Row1Col3; //variable holding text in row 1, column 3 of the grid
-    private TextView Row2Col3; //variable holding text in row 2, column 3 of the grid
-    private String rank1;
-    private String rank2;
-    private String rank3;
-    private String name1;
-    private String name2;
-    private String name3;
-    private String floor1;
-    private String floor2;
-    private String floor3;
-    private String time1;
-    private String time2;
-    private String time3;
 
 
     private TextView rank; //variable holding player's rank
@@ -58,20 +34,36 @@ public class Leaderboard extends AppCompatActivity {
     private TextView floor; //variable holding player's floor
     private TextView time; //variable holding player's completion time
     private TextView leaderboard; //variable holding leaderboard textview in xml
+    private TextView kills;
+    private TextView levels;
 
     private Button backBtn; //Takes user back to main screen
     private TextView textBox;
     private String playerStats;
-    private int rankCounter = 0;
+    private int rankCounter;
     private String JsonString;
     private int semiColonCounter = 0;
     private boolean setTextUsed = false;
 
     private String textBoxString = "";
     private int nameLength = 0;
+    private int floorLength = 0;
+    private int timeLength = 0;
+    private int killLength = 0;
+    private int levelLength = 0;
+    private boolean notFirstRankFloor = false;
+    private boolean notFirstRankTime = false;
+    private boolean notFirstRankKills = false;
+    //private boolean isFirstClickLifetime = true;
+    //private boolean isFirstClickGlobalLocal = true;
 
-    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/global"; //might be without the s at the end
-    private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global"; //might be without the s at the end
+    private Button localBtn;
+    private Button globalBtn;
+    private Button lifetimeBtn;
+
+
+    private String url;
+    //private String globalurl = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global"; //might be without the s at the end
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,27 +71,6 @@ public class Leaderboard extends AppCompatActivity {
         setContentView(R.layout.leaderboard);
 
 
-        /*
-        //Initializing each text block on the grid
-        //Column 0 is Rank
-        Row0Col0 = findViewById(R.id.Row0Col0);
-        Row1Col0 = findViewById(R.id.Row1Col0);
-        Row2Col0 = findViewById(R.id.Row2Col0);
-
-        //Column 1 is Name
-        Row0Col1 = findViewById(R.id.Row0Col1);
-        Row1Col1 = findViewById(R.id.Row1Col1);
-        Row2Col1 = findViewById(R.id.Row2Col1);
-
-        //Column 2 is Floor
-        Row0Col2 = findViewById(R.id.Row0Col2);
-        Row1Col2 = findViewById(R.id.Row1Col2);
-        Row2Col2 = findViewById(R.id.Row2Col2);
-
-        //Column 3 is Time
-        Row0Col3 = findViewById(R.id.Row0Col3);
-        Row1Col3 = findViewById(R.id.Row1Col3);
-        Row2Col3 = findViewById(R.id.Row2Col3); */
 
         //Initializing the other textview objects
         rank = findViewById(R.id.rank);
@@ -108,16 +79,21 @@ public class Leaderboard extends AppCompatActivity {
         time = findViewById(R.id.time);
         leaderboard = findViewById(R.id.leaderboard);
         textBox = findViewById(R.id.chatTextBox);
+        kills = findViewById(R.id.kills);
+        levels = findViewById(R.id.level);
 
         //Button that takes user back to main screen
         backBtn = findViewById(R.id.backBtn);
+        localBtn = findViewById(R.id.localBtn);
+        globalBtn = findViewById(R.id.globalBtn);
+        lifetimeBtn = findViewById(R.id.lifetimeBtn);
 
         textBox.setMovementMethod(new ScrollingMovementMethod());
 
         //textBox.setText("hello");
 
-        //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
-        getRequest();
+
+        //globalLocalGetRequest();
 
         //textBox.setText("hello");
 
@@ -132,14 +108,61 @@ public class Leaderboard extends AppCompatActivity {
                 startActivity(intent);  // go to SignupActivity
             }
         });
+
+        globalBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                rank.setText("Rank");
+                name.setText("Name");
+                floor.setText("Floor");
+                time.setText("Time");
+                kills.setText("Kills");
+                levels.setText("Level");
+
+                textBox.setText("");
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/global";
+                globalLocalGetRequest();
+            }
+        });
+
+        localBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                rank.setText("Rank");
+                name.setText("Name");
+                floor.setText("Floor");
+                time.setText("Time");
+                kills.setText("Kills");
+                levels.setText("Level");
+
+                textBox.setText("");
+                //url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global";
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/local/3";
+                globalLocalGetRequest();
+            }
+        });
+
+        lifetimeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                rank.setText("Kills");
+                name.setText("Levels");
+                floor.setText("Floors");
+                time.setText("");
+                kills.setText("");
+                levels.setText("");
+                //floors.setText()
+
+
+                textBox.setText("");
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/5";
+                lifetimeGetRequest();
+            }
+        });
     }
 
-    public static String padWithSpaces(String input, int width) {
-        return String.format("%-" + width + "s", input);
-    }
 
-
-    private void getRequest () {
+    private void globalLocalGetRequest () {
 
         // Request a string response from the provided URL.
         StringRequest response = new StringRequest(Request.Method.GET, url,
@@ -148,28 +171,73 @@ public class Leaderboard extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         try {
-                            for(int i = 0; i < response.length(); i++) {
+                            rankCounter = 1;
+                            semiColonCounter = 0;
+                            textBoxString = "     " + rankCounter + "     ";
+                            floorLength = -2;
+                            //killLength = -2;
+                            //levelLength = -2;
+                            for(int i = 1; i < response.length(); i++) {
                                 textBoxString += response.charAt(i);
+                                //textBoxString += nameLength;
                                 if (response.charAt(i) == ';') {
-                                    //textBoxString += "        ";
                                     if (semiColonCounter == 0) {
-                                        textBoxString += "                  ";
-                                    } else if (semiColonCounter == 1) {
-                                        for (int j = 0; j < 20-nameLength; j++) {
-                                            textBoxString += " ";
+                                        nameLength--;
+                                        //textBoxString = textBoxString.substring(0, i - 1);
+                                        //textBoxString += nameLength;
+                                        for (int j = 0; j < 9-nameLength; j++) {
+                                            textBoxString = textBoxString + " ";
                                         }
-                                        nameLength = 0;
+                                        nameLength = -2;
+                                    } else if (semiColonCounter == 1) {
+                                        if (notFirstRankFloor == false) {
+                                            textBoxString += "  ";
+                                            notFirstRankFloor = true;
+                                        }
+                                        for (int j = 0; j < 6-floorLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        floorLength = -2;
                                     } else if (semiColonCounter == 2) {
-                                        textBoxString += "                  ";
+                                        if (notFirstRankTime == false) {
+                                            textBoxString += "  ";
+                                            notFirstRankTime = true;
+                                        }
+                                        for (int j = 0; j < 7-timeLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        timeLength = -2;
+                                    } else if (semiColonCounter == 3) {
+                                        if (notFirstRankKills == false) {
+                                            textBoxString += "  ";
+                                            notFirstRankKills = true;
+                                        }
+                                        for (int j = 0; j < 6-killLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        killLength = -2;
+                                    } else if (semiColonCounter == 4) {
+                                        for (int j = 0; j < 5-levelLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        levelLength = -2;
                                     }
                                     semiColonCounter++;
                                 }
 
-                                if (semiColonCounter == 1){
+                                if (semiColonCounter == 0){
                                     nameLength++;
+                                } else if (semiColonCounter == 1) {
+                                    floorLength++;
+                                } else if (semiColonCounter == 2) {
+                                    timeLength++;
+                                } else if (semiColonCounter == 3) {
+                                    killLength++;
+                                } else if (semiColonCounter == 4) {
+                                    levelLength++;
                                 }
 
-                                if (semiColonCounter == 4) {
+                                if (semiColonCounter == 5) {
                                     textBoxString = textBoxString.replace(";", " ");
                                     textBoxString = textBoxString.replace("\"", "");
                                     textBoxString = textBoxString.replace(",", "");
@@ -182,14 +250,13 @@ public class Leaderboard extends AppCompatActivity {
                                         setTextUsed = true;
                                    }
                                     semiColonCounter = 0;
-                                    textBoxString = "";
+                                    rankCounter++;
+                                    textBoxString = "     " + rankCounter + "     ";
                                 }
                             }
-
-//                            if (response.charAt(i) == ';') {
-//                                textBoxString.replace(";", " ");
-//                                semiColonCounter++;
-//                            }
+                            /*notFirstRankTime = false;
+                            notFirstRankFloor = false;
+                            notFirstRankKills = false;*/
                         } catch (ClassCastException e) {
                             e.printStackTrace();
                         }
@@ -226,29 +293,91 @@ public class Leaderboard extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(response);
     }
 
-    /*
-    private void makeJsonObjReq() {
-        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-                Request.Method.GET,
-                url,
-                null, // Pass null as the request body since it's a GET request
-                new Response.Listener<JSONObject>() {
+
+
+
+
+
+
+    private void lifetimeGetRequest () {
+
+        // Request a string response from the provided URL.
+        StringRequest response = new StringRequest(Request.Method.GET, url,
+
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
+                    public void onResponse(String response) {
                         try {
-                            // Parse JSON object data
-                            String name = response.getString("name");
-                            String email = response.getString("email");
-                            String phone = response.getString("phone");
-                            textBox.setText("hello");
+                            semiColonCounter = 0;
+                            rankCounter = 1;
+                            textBoxString = "    ";
+                            for(int i = 0; i < response.length(); i++) {
+                                textBoxString += response.charAt(i);
+                                //textBoxString += nameLength;
+                                if (response.charAt(i) == ';') {
+                                    if (semiColonCounter == 0) {
+                                        //nameLength--;
+                                        //textBoxString = textBoxString.substring(0, i - 1);
+                                        //textBoxString += nameLength;
+                                        /*if (isFirstClickLifetime) {
+                                            textBoxString = "  ";
+                                            isFirstClickLifetime = false;
+                                        }*/
+                                        for (int j = 0; j < 7-killLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        killLength = -2;
+                                    } else if (semiColonCounter == 1) {
+                                        if (notFirstRankFloor == false) {
+                                            textBoxString += "  ";
+                                            notFirstRankFloor = true;
+                                        }
+                                        for (int j = 0; j < 6-levelLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        levelLength = -2;
+                                    } /*else if (semiColonCounter == 2) {
+                                        if (notFirstRankTime == false) {
+                                            textBoxString += "  ";
+                                            notFirstRankTime = true;
+                                        }
+                                        for (int j = 0; j < 7-floorLength; j++) {
+                                            textBoxString = textBoxString + " ";
+                                        }
+                                        floorLength = -2;
+                                    } */
+                                    semiColonCounter++;
+                                }
 
+                                if (semiColonCounter == 0){
+                                    killLength++;
+                                } else if (semiColonCounter == 1) {
+                                    levelLength++;
+                                } else if (semiColonCounter == 2) {
+                                    floorLength++;
+                                }
 
-
-
-                        } catch (JSONException e) {
+                                if (semiColonCounter == 3) {
+                                    textBoxString = textBoxString.replace(";", " ");
+                                    textBoxString = textBoxString.replace("\"", "");
+                                    textBoxString = textBoxString.replace(",", "");
+                                    textBoxString = textBoxString.replace("[", "");
+                                    if (setTextUsed) {
+                                        //textBoxString += ' ';
+                                        textBox.append(textBoxString + '\n');
+                                    } else {
+                                        textBox.setText(textBoxString + '\n');
+                                        setTextUsed = true;
+                                    }
+                                    semiColonCounter = 0;
+                                    //textBoxString = "     ";
+                                }
+                            }
+                        } catch (ClassCastException e) {
                             e.printStackTrace();
                         }
+
+
                     }
                 },
                 new Response.ErrorListener() {
@@ -256,26 +385,27 @@ public class Leaderboard extends AppCompatActivity {
                     public void onErrorResponse(VolleyError error) {
                         textBox.setText(error.toString());
                     }
-                }
-        ) {
+                }){
+
+
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
                 HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
                 return headers;
             }
 
             @Override
             protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
                 return params;
             }
         };
 
         // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-    } */
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(response);
+    }
 }
