@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -102,6 +103,8 @@ public class PlayerSelection extends AppCompatActivity{
                 startActivity(intent);
             }
         });
+
+        firstKillsText.setMovementMethod(new ScrollingMovementMethod());
 
         getRequest();
 

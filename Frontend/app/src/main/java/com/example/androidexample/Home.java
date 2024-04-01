@@ -75,7 +75,7 @@ public class Home extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
-                Intent intent = new Intent(Home.this, PlayerSelection.class);
+                Intent intent = new Intent(Home.this, Leaderboard.class);
                 startActivity(intent);
             }
         });
