@@ -44,6 +44,15 @@
             tools:ignore="TouchTargetSizeCheck">
         </EditText>
 
+        <Button
+            android:id="@+id/verifyBtn"
+            android:layout_marginLeft="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Verify"
+            android:backgroundTint="@color/black">
+        </Button>
+
     </LinearLayout>
 
     <LinearLayout
@@ -106,7 +115,7 @@
 
         <TextView
             android:layout_width="wrap_content"
-            android:layout_height="70sp"
+            android:layout_height="50sp"
             android:text="confirm\npassword: "
             android:textColor="#ffffff"
             android:textSize="15dp"
@@ -129,19 +138,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="10dp"
         android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/signup_login_btn"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="10dp"
-            android:text="Login"
-            android:backgroundTint="@color/black"
-            android:textSize="20sp"
-            android:textColor="#ffffff">
-        </Button>
 
         <Button
             android:id="@+id/signup_signup_btn"
@@ -160,6 +157,7 @@
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
             android:text="Back"
             android:backgroundTint="@color/black"
             android:textSize="20sp"
@@ -167,6 +165,18 @@
         </Button>
 
     </LinearLayout>
+
+    <Button
+        android:id="@+id/signup_login_btn"
+        android:layout_gravity="center"
+        android:visibility="invisible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Login"
+        android:backgroundTint="@color/black"
+        android:textSize="20sp"
+        android:textColor="#ffffff">
+    </Button>
 
 
 </androidx.appcompat.widget.LinearLayoutCompat>
