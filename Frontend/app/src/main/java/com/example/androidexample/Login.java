@@ -2,6 +2,8 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.androidexample.User;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -29,10 +31,14 @@ public class Login extends AppCompatActivity {
     private String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/";
     private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
 
+//    private String GET_EMAIL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/Email/";
+//    private String postmanURL_EMAIL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/Email";
+
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
     private Button loginButton;         // define login button variable
     private Button backButton;          //define back button variable
+    private Button forgotPasswordButton;
     private int USER_ID;
     private User user;
 
@@ -44,6 +50,7 @@ public class Login extends AppCompatActivity {
         passwordEditText = findViewById(R.id.login_password_edt);
         loginButton = findViewById(R.id.login_login_btn);
         backButton = findViewById(R.id.login_back_btn);
+        forgotPasswordButton = findViewById(R.id.forgot_password_btn);
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -60,6 +67,14 @@ public class Login extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(Login.this, Home.class);
+                startActivity(intent);
+            }
+        });
+
+        forgotPasswordButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Login.this, ForgotPassword.class);
                 startActivity(intent);
             }
         });
