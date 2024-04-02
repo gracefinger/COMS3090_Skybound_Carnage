@@ -50,8 +50,8 @@ public class Login extends AppCompatActivity {
             public void onClick(View v) {
                 String usernameEntered = usernameEditText.getText().toString();
                 String passwordEntered = passwordEditText.getText().toString();
-                //String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
-                String url = postmanURL + usernameEntered + "/" + passwordEntered;
+                String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
+                //String url = postmanURL + usernameEntered + "/" + passwordEntered;
                 makeGETJsonObjReq(url);
             }
         });

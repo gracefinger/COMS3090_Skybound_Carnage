@@ -74,8 +74,8 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
-                //String get = GET_URL + username;
-                String get = postmanURL + "/" + username;
+                String get = GET_URL + username;
+                //String get = postmanURL + "/" + username;
                 makeGETJsonObjReq(get);
             }
         });
@@ -90,8 +90,8 @@ public class Signup extends AppCompatActivity {
                     confirm = confirmEditText.getText().toString();
                     JSONObject POSTobject = makePOSTString(username, email, password);
                     if (password.equals(confirm)) {
-                        //makePOSTJsonObjReq(POST_URL, POSTobject);
-                        makePOSTJsonObjReq(postmanURL, POSTobject);
+                        makePOSTJsonObjReq(POST_URL, POSTobject);
+                        //makePOSTJsonObjReq(postmanURL, POSTobject);
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }
@@ -135,7 +135,7 @@ public class Signup extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
                         try {
                             String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("success")){
+                            if(jsonResponse.equals("failure")){
                                 uniqueUsername = true;
                                 Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
                             }else{
