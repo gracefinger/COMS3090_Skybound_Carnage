@@ -27,7 +27,7 @@ public class Signup extends AppCompatActivity {
 
     private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080"; //base server url
     private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
-    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //GET request endpoint requires username to be added
+    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
     //for debugging: Postman
     private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
@@ -135,7 +135,7 @@ public class Signup extends AppCompatActivity {
                         Log.d("Volley Response", response.toString());
                         try {
                             String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("failure")){
+                            if(jsonResponse.equals("success")){
                                 uniqueUsername = true;
                                 Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
                             }else{
