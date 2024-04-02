@@ -25,7 +25,7 @@ public class RoomController {
         //Room 0 should always be in the same to hold the exit
         floor[0] = new Room(-2, -2, 4, 4, true);
 
-        for(int i = 1; i <= floor.length - 1git ; i++){
+        for(int i = 1; i <= floor.length - 1 ; i++){
             floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, rand.nextInt(20), rand.nextInt(20), true);
             for(int j = i - 1; j >= 0; j--){
                 //coordinate stats of new room
