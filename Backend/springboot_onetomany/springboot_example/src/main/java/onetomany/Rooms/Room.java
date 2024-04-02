@@ -1,6 +1,7 @@
 package onetomany.Rooms;
 
 import javax.persistence.*;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -73,5 +74,11 @@ public class Room {
 
     public void setX(int x) {
         this.x = x;
+    }
+
+    public Point getCenter() {
+        int centerX = this.x + this.xLen / 2;
+        int centerY = this.y + this.yLen / 2;
+        return new Point(centerX, centerY);
     }
 }
