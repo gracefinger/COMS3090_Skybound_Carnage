@@ -17,13 +17,16 @@ public class Room {
     private int yLen;
     private boolean isRoom;
 
+    private int hallCount;
 
-    public Room(int x, int y, int xLen, int yLen, boolean isRoom){
+
+    public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount){
         this.x = x;
         this.y = y;
         this.xLen = xLen;
         this.yLen = yLen;
         this.isRoom = isRoom;
+        this.hallCount = hallCount;
     }
 
 
@@ -73,5 +76,13 @@ public class Room {
 
     public void setX(int x) {
         this.x = x;
+    }
+
+    public int getHallCount() {
+        return hallCount;
+    }
+
+    public void setHallCount(int hallCount) {
+        this.hallCount = hallCount;
     }
 }
