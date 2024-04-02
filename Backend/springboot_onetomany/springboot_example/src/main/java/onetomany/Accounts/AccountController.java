@@ -42,10 +42,18 @@ public class AccountController {
         Account user = AccountRepository.findByUsername(username);
         Account pass = AccountRepository.findByPassword(password);
         if(user.equals(pass) && (user.getUsername() != null)){
-          return "" + user.getId();
+          return "{\"message\":\"" + user.getId() +"\"}";
         }
         
         return failure;
+    }
+
+    @GetMapping(path="/Accounts/Email/{emailId}")
+    String getEmailCheck(@PathVariable String emailId){
+        if(AccountRepository.findByEmailId(emailId) == null){
+            return failure;
+        }
+        return "{\"message\":\"" + AccountRepository.findByEmailId(emailId).getId() +"\"}";
     }
 
     @GetMapping(path = "/Accounts/User/{username}")

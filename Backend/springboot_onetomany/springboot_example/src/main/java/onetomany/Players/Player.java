@@ -22,6 +22,7 @@ public class Player {
     private double xp;
     private int difficulty;
     private int level;
+    private Boolean isActive;
     private Boolean isSingleplayer;
     private int saveId;
 
@@ -47,13 +48,14 @@ public class Player {
 
     }
     
-    public Player( int shape, double health, double xp, int color, int difficulty, int level, Boolean isSingleplayer, int saveId) {
+    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer, int saveId) {
         this.shape = shape;
         this.health = health;
         this.xp = xp;
         this.color = color;
         this.difficulty = difficulty;
         this.level = level;
+        this.isActive = isActive;
         this.isSingleplayer = isSingleplayer;
         this.saveId = saveId;
     }
@@ -93,6 +95,7 @@ public class Player {
     public void setXp(double xp) {
         this.xp = xp;
     }
+
     @JsonIgnore
     public Account getAccount() {
         return Account;
@@ -147,4 +150,11 @@ public class Player {
         this.saveId = saveId;
     }
 
+    public Boolean getActive() {
+        return isActive;
+    }
+
+    public void setActive(Boolean active) {
+        isActive = active;
+    }
 }

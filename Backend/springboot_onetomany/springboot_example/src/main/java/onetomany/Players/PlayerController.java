@@ -7,6 +7,7 @@ import onetomany.Accounts.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -29,6 +30,24 @@ public class PlayerController {
     @GetMapping(path = "/Players/{id}")
     Player getPlayerById(@PathVariable int id){
         return PlayerRepository.findById(id);
+    }
+
+    @GetMapping(path = "/Players/Play/{id}")
+    ArrayList<String> getActivePlayers(@PathVariable int id){
+        List<Player> PList = PlayerRepository.findAll();
+        ArrayList<String> PlayersList = new ArrayList<>();
+        for(Player player : PList){
+            if(player.getAccount().getId() == id){
+                if(player.getActive()){
+                    String PInfo = player.getStats().getLevel() + ";" + player.getStats().getKills() + ";" + player.getStats().getFloor() + ";" + player.getId() + ";";
+                    PlayersList.add(PInfo);
+                }
+            }
+
+        }
+
+        return PlayersList;
+
     }
 
     @PostMapping(path = "/Players")
