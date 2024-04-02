@@ -42,6 +42,25 @@ public class PlayerSelection extends AppCompatActivity{
     private TextView firstFloorsText;
     private TextView secondFloorsText;
     private TextView thirdFloorsText;
+    private String textBoxString;
+    private int stringIterator = 0;
+    private int playerIterator = 0;
+    private boolean didPlayerIterate = false;
+
+    private boolean firstPlayerExists = false;
+    private boolean secondPlayerExists = false;
+    private boolean thirdPlayerExists = false;
+
+    private String literalLevelText = "Level: ";
+    private String literalKillsText = "Kills: ";
+    private String literalFloorsText = "Floors: ";
+    private String printString = "";
+    private String buttonText;
+
+    private Boolean firstButtonSelected = false;
+    private Boolean secondButtonSelected = false;
+    private Boolean thirdButtonSelected = false;
+
 
     //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Leaderboards";
     private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
@@ -80,27 +99,27 @@ public class PlayerSelection extends AppCompatActivity{
         firstSelectButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
-                startActivity(intent);
+                firstButtonSelected = true;
+                buttonText = firstSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
             }
         });
 
         secondSelectButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
-                startActivity(intent);
+                secondButtonSelected = true;
+                buttonText = secondSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
             }
         });
 
         thirdSelectButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
-                startActivity(intent);
+                thirdButtonSelected = true;
+                buttonText = thirdSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
             }
         });
 
@@ -108,43 +127,131 @@ public class PlayerSelection extends AppCompatActivity{
 
         getRequest();
 
+
     }
 
 
     private void getRequest() {
 
         // Request a string response from the provided URL.
-        JsonObjectRequest stringRequest = new JsonObjectRequest(Request.Method.GET, url, null,
-                new Response.Listener<JSONObject>() {
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        try {
-                            for (int i = 0; i < response.length(); i++) {
-                                int id = response.getInt("id");
-                                if (id == 1) {
-                                    firstKillsText.setText(response.getInt("kills"));
-                                    firstLevelText.setText(response.getInt("level"));
-                                    firstFloorsText.setText(response.getInt("floor"));
-                                } else if (id == 2) {
-                                    secondKillsText.setText(response.getInt("kills"));
-                                    secondLevelText.setText(response.getInt("level"));
-                                    secondFloorsText.setText(response.getInt("floor"));
-                                } else if (id == 3) {
-                                    thirdKillsText.setText(response.getInt("kills"));
-                                    thirdLevelText.setText(response.getInt("level"));
-                                    thirdFloorsText.setText(response.getInt("floor"));
+                    public void onResponse(String response) {
+                        textBoxString = "";
+                        for (int i = 0; i < response.length(); i++) {
+                            textBoxString += response.charAt(i);
+                            if (response.charAt(i) == ';') {
+                                if (playerIterator == 0) {
+                                    firstPlayerExists = true;
+                                    if (stringIterator == 0) {
+                                        printString = literalLevelText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        printString = printString.replace("[", "");
+                                        printString = printString.replace("\"", "");
+                                        firstLevelText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 1) {
+                                        printString = literalKillsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        firstKillsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 2) {
+                                        printString = literalFloorsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        firstFloorsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                        playerIterator++;
+                                        didPlayerIterate = true;
+                                    }
+                                } else if (playerIterator == 1) {
+                                    secondPlayerExists = true;
+                                    if (stringIterator == 0) {
+                                        didPlayerIterate = false;
+                                        printString = literalLevelText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        printString = printString.replace("[", "");
+                                        printString = printString.replace("\"", "");
+                                        printString = printString.replace(",", "");
+                                        secondLevelText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 1) {
+                                        printString = literalKillsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        secondKillsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 2) {
+                                        printString = literalFloorsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        secondFloorsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                        playerIterator++;
+                                        didPlayerIterate = true;
+                                    }
+                                } else if (playerIterator == 2) {
+                                    thirdPlayerExists = true;
+                                    if (stringIterator == 0) {
+                                        didPlayerIterate = false;
+                                        printString = literalLevelText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        printString = printString.replace("[", "");
+                                        printString = printString.replace("\"", "");
+                                        printString = printString.replace(",", "");
+                                        thirdLevelText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 1) {
+                                        printString = literalKillsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        thirdKillsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    } else if (stringIterator == 2) {
+                                        printString = literalFloorsText + textBoxString;
+                                        printString = printString.replace(";", "");
+                                        thirdFloorsText.setText(printString);
+                                        textBoxString = "";
+                                        printString = "";
+                                    }
+                                }
+                                if (didPlayerIterate == false) {
+                                    stringIterator++;
+                                } else {
+                                    stringIterator = 0;
                                 }
                             }
-                        } catch (JSONException e) {
-
                         }
-                        //String kills = response.
+
+                        if (!firstPlayerExists) {
+                            firstLevelText.setVisibility(View.INVISIBLE);
+                            firstKillsText.setVisibility(View.INVISIBLE);
+                            firstFloorsText.setVisibility(View.INVISIBLE);
+                            firstSelectButton.setText("Create");
+                        }
+                        if (!secondPlayerExists) {
+                            secondLevelText.setVisibility(View.INVISIBLE);
+                            secondKillsText.setVisibility(View.INVISIBLE);
+                            secondFloorsText.setVisibility(View.INVISIBLE);
+                            secondSelectButton.setText("Create");
+                        }
+                        if (!thirdPlayerExists) {
+                            thirdLevelText.setVisibility(View.INVISIBLE);
+                            thirdKillsText.setVisibility(View.INVISIBLE);
+                            thirdFloorsText.setVisibility(View.INVISIBLE);
+                            thirdSelectButton.setText("Create");
+                        }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        firstKillsText.setText(error.toString());
+                        thirdFloorsText.setText(error.toString());
                     }
                 }){
 
@@ -167,5 +274,71 @@ public class PlayerSelection extends AppCompatActivity{
 
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
+    }
+
+
+
+/*
+    private void putRequest() {
+        String body = null;
+        if (firstButtonSelected) {
+            body = "1";
+        } else if (secondButtonSelected) {
+            body = "2";
+        } else if (thirdButtonSelected) {
+            body = "3";
+        }
+        StringRequest request = new StringRequest(
+                Request.Method.PUT,
+                url,
+                body,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+    }
+
+
+*/
+
+
+    private void buttonTextHelper(String ButtonText) {
+        if (buttonText.equals("Select")) {
+            //TAKE TO SOMEWHERE SUCH AS LOBBY SCREEN
+            Intent intent = new Intent(PlayerSelection.this, SinglePlayerGameplay.class);
+            startActivity(intent);
+        } else if (buttonText.equals("Create")) {
+            //TAKE TO SOMEWHERE SUCH AS CHARACTER CUSTOMIZATION
+            Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class);
+            startActivity(intent);
+        }
     }
 }
