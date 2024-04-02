@@ -66,6 +66,11 @@ public class PlayerController {
         PlayerRepository.findById(id).setShape(request.getShape());
         PlayerRepository.save(PlayerRepository.findById(id));
         return PlayerRepository.findById(id);
-    } 
-      
+    }
+
+    @DeleteMapping(path = "/Players/{id}")
+    String deleteSettings(@PathVariable int id){
+        PlayerRepository.deleteById(id);
+        return success;
+    }
 }

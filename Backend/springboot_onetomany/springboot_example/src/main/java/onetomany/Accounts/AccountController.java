@@ -48,7 +48,7 @@ public class AccountController {
         return failure;
     }
 
-    @GetMapping(path = "/Accounts/{username}")
+    @GetMapping(path = "/Accounts/User/{username}")
     String getUserCheck(@PathVariable String username){
         Account user = AccountRepository.findByUsername(username);
         if(user != null){
@@ -62,9 +62,6 @@ public class AccountController {
         if (Account == null)
             return failure;
         if (AccountRepository.findByUsername(Account.getUsername()) != null){
-            return failure;
-        }
-        if (AccountRepository.findByPassword(Account.getPassword()) != null){
             return failure;
         }
         if (AccountRepository.findByEmailId(Account.getEmailId()) != null){

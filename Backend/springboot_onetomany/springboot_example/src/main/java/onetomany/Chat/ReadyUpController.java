@@ -41,6 +41,9 @@ public class ReadyUpController {
     public void onClose(Session session, @PathParam("username") String username) {
         // Remove session from the map
         sessionUsernameMap.remove(username);
+        if(sessionUsernameMap.isEmpty()){
+
+        }
         logger.info("Session closed, ID: " + session.getId());
     }
 
