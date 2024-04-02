@@ -27,7 +27,8 @@ public class Signup extends AppCompatActivity {
 
     private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080"; //base server url
     private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
-    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //GET request endpoint requires username to be added
+    //edited the GET_URL to coordinate with backend
+    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
     //for debugging: Postman
     private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
@@ -74,8 +75,8 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
-                //String get = GET_URL + username;
-                String get = postmanURL + "/" + username;
+                String get = GET_URL + username;
+                //String get = postmanURL + "/" + username;
                 makeGETJsonObjReq(get);
             }
         });
@@ -90,8 +91,8 @@ public class Signup extends AppCompatActivity {
                     confirm = confirmEditText.getText().toString();
                     JSONObject POSTobject = makePOSTString(username, email, password);
                     if (password.equals(confirm)) {
-                        //makePOSTJsonObjReq(POST_URL, POSTobject);
-                        makePOSTJsonObjReq(postmanURL, POSTobject);
+                        makePOSTJsonObjReq(POST_URL, POSTobject);
+                        //makePOSTJsonObjReq(postmanURL, POSTobject);
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }
