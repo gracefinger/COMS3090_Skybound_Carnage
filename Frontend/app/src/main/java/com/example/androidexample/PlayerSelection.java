@@ -74,7 +74,7 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Leaderboards";
+    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play";
     private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
     private String deleteUrl = "";
 
@@ -87,6 +87,10 @@ public class PlayerSelection extends AppCompatActivity{
         firstSelectButton = findViewById(R.id.selectBtn1);
         secondSelectButton = findViewById(R.id.selectBtn2);
         thirdSelectButton = findViewById(R.id.selectBtn3);
+
+        firstDeleteButton = findViewById(R.id.deleteBtn1);
+        secondDeleteButton = findViewById(R.id.deleteBtn2);
+        thirdDeleteButton = findViewById(R.id.deleteBtn3);
 
         firstKillsText = findViewById(R.id.player1Kills);
         firstLevelText = findViewById(R.id.player1Level);
@@ -140,7 +144,7 @@ public class PlayerSelection extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 firstDeleteButtonPressed = true;
-                buttonText = firstSelectButton.getText().toString();
+                buttonText = firstDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
             }
         });
@@ -149,7 +153,7 @@ public class PlayerSelection extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 secondDeleteButtonPressed = true;
-                buttonText = secondSelectButton.getText().toString();
+                buttonText = secondDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
             }
         });
@@ -158,7 +162,7 @@ public class PlayerSelection extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 thirdDeleteButtonPressed = true;
-                buttonText = thirdSelectButton.getText().toString();
+                buttonText = thirdDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
             }
         });
@@ -270,18 +274,21 @@ public class PlayerSelection extends AppCompatActivity{
                             firstKillsText.setVisibility(View.INVISIBLE);
                             firstFloorsText.setVisibility(View.INVISIBLE);
                             firstSelectButton.setText("Create");
+                            firstDeleteButton.setVisibility(View.INVISIBLE);
                         }
                         if (!secondPlayerExists) {
                             secondLevelText.setVisibility(View.INVISIBLE);
                             secondKillsText.setVisibility(View.INVISIBLE);
                             secondFloorsText.setVisibility(View.INVISIBLE);
                             secondSelectButton.setText("Create");
+                            secondDeleteButton.setVisibility(View.INVISIBLE);
                         }
                         if (!thirdPlayerExists) {
                             thirdLevelText.setVisibility(View.INVISIBLE);
                             thirdKillsText.setVisibility(View.INVISIBLE);
                             thirdFloorsText.setVisibility(View.INVISIBLE);
                             thirdSelectButton.setText("Create");
+                            thirdDeleteButton.setVisibility(View.INVISIBLE);
                         }
                     }
                 },
@@ -376,6 +383,7 @@ public class PlayerSelection extends AppCompatActivity{
                 thirdDeleteButtonPressed = false;
             }
             deleteRequest();
+            getRequest();
         }
     }
 
