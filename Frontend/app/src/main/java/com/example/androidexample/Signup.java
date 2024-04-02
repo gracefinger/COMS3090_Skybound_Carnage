@@ -27,6 +27,7 @@ public class Signup extends AppCompatActivity {
 
     private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080"; //base server url
     private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
+    //edited the GET_URL to coordinate with backend
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
     //for debugging: Postman
