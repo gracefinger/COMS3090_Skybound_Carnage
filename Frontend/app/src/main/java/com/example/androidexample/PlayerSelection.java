@@ -43,6 +43,9 @@ public class PlayerSelection extends AppCompatActivity{
     private TextView secondFloorsText;
     private TextView thirdFloorsText;
     private String textBoxString;
+    private String firstUserId;
+    private String secondUserId;
+    private String thirdUserId;
     private int stringIterator = 0;
     private int playerIterator = 0;
     private boolean didPlayerIterate = false;
@@ -61,9 +64,19 @@ public class PlayerSelection extends AppCompatActivity{
     private Boolean secondButtonSelected = false;
     private Boolean thirdButtonSelected = false;
 
+    private Button firstDeleteButton;
+    private Button secondDeleteButton;
+    private Button thirdDeleteButton;
+
+    private boolean firstDeleteButtonPressed = false;
+    private boolean secondDeleteButtonPressed = false;
+    private boolean thirdDeleteButtonPressed = false;
+
+
 
     //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Leaderboards";
     private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
+    private String deleteUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -123,6 +136,33 @@ public class PlayerSelection extends AppCompatActivity{
             }
         });
 
+        firstDeleteButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                firstDeleteButtonPressed = true;
+                buttonText = firstSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
+            }
+        });
+
+        secondDeleteButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                secondDeleteButtonPressed = true;
+                buttonText = secondSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
+            }
+        });
+
+        thirdDeleteButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                thirdDeleteButtonPressed = true;
+                buttonText = thirdSelectButton.getText().toString();
+                buttonTextHelper(buttonText);
+            }
+        });
+
         firstKillsText.setMovementMethod(new ScrollingMovementMethod());
 
         getRequest();
@@ -146,24 +186,23 @@ public class PlayerSelection extends AppCompatActivity{
                                     firstPlayerExists = true;
                                     if (stringIterator == 0) {
                                         printString = literalLevelText + textBoxString;
-                                        printString = printString.replace(";", "");
-                                        printString = printString.replace("[", "");
-                                        printString = printString.replace("\"", "");
+                                        printStringHelper();
                                         firstLevelText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 1) {
                                         printString = literalKillsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         firstKillsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 2) {
                                         printString = literalFloorsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         firstFloorsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
+                                    } else if (stringIterator == 3) {
+                                        firstUserId = textBoxString;
+                                        firstUserId = firstUserId.replace(";", "");
+                                        stringClearer();
                                         playerIterator++;
                                         didPlayerIterate = true;
                                     }
@@ -172,25 +211,23 @@ public class PlayerSelection extends AppCompatActivity{
                                     if (stringIterator == 0) {
                                         didPlayerIterate = false;
                                         printString = literalLevelText + textBoxString;
-                                        printString = printString.replace(";", "");
-                                        printString = printString.replace("[", "");
-                                        printString = printString.replace("\"", "");
-                                        printString = printString.replace(",", "");
+                                        printStringHelper();
                                         secondLevelText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 1) {
                                         printString = literalKillsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         secondKillsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 2) {
                                         printString = literalFloorsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         secondFloorsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
+                                    } else if (stringIterator == 3) {
+                                        secondUserId = textBoxString;
+                                        secondUserId = secondUserId.replace(";", "");
+                                        stringClearer();
                                         playerIterator++;
                                         didPlayerIterate = true;
                                     }
@@ -199,25 +236,25 @@ public class PlayerSelection extends AppCompatActivity{
                                     if (stringIterator == 0) {
                                         didPlayerIterate = false;
                                         printString = literalLevelText + textBoxString;
-                                        printString = printString.replace(";", "");
-                                        printString = printString.replace("[", "");
-                                        printString = printString.replace("\"", "");
-                                        printString = printString.replace(",", "");
+                                        printStringHelper();
                                         thirdLevelText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 1) {
                                         printString = literalKillsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         thirdKillsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
                                     } else if (stringIterator == 2) {
                                         printString = literalFloorsText + textBoxString;
-                                        printString = printString.replace(";", "");
+                                        printStringHelper();
                                         thirdFloorsText.setText(printString);
-                                        textBoxString = "";
-                                        printString = "";
+                                        stringClearer();
+                                    } else if (stringIterator == 3) {
+                                        thirdUserId = textBoxString;
+                                        thirdUserId = thirdUserId.replace(";", "");
+                                        stringClearer();
+                                        playerIterator++;
+                                        didPlayerIterate = true;
                                     }
                                 }
                                 if (didPlayerIterate == false) {
@@ -278,20 +315,11 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-/*
-    private void putRequest() {
-        String body = null;
-        if (firstButtonSelected) {
-            body = "1";
-        } else if (secondButtonSelected) {
-            body = "2";
-        } else if (thirdButtonSelected) {
-            body = "3";
-        }
+
+    private void deleteRequest() {
         StringRequest request = new StringRequest(
-                Request.Method.PUT,
+                Request.Method.DELETE,
                 url,
-                body,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
@@ -327,9 +355,6 @@ public class PlayerSelection extends AppCompatActivity{
     }
 
 
-*/
-
-
     private void buttonTextHelper(String ButtonText) {
         if (buttonText.equals("Select")) {
             //TAKE TO SOMEWHERE SUCH AS LOBBY SCREEN
@@ -339,6 +364,30 @@ public class PlayerSelection extends AppCompatActivity{
             //TAKE TO SOMEWHERE SUCH AS CHARACTER CUSTOMIZATION
             Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class);
             startActivity(intent);
+        } else if (buttonText.equals("Delete")) {
+            if (firstDeleteButtonPressed) {
+                deleteUrl = url + "/" + firstUserId;
+                firstDeleteButtonPressed = false;
+            } else if (secondDeleteButtonPressed) {
+                deleteUrl = url + "/" + secondUserId;
+                secondDeleteButtonPressed = false;
+            } else if (thirdDeleteButtonPressed) {
+                deleteUrl = url + "/" + thirdUserId;
+                thirdDeleteButtonPressed = false;
+            }
+            deleteRequest();
         }
+    }
+
+    private void printStringHelper() {
+        printString = printString.replace(";", "");
+        printString = printString.replace("[", "");
+        printString = printString.replace("\"", "");
+        printString = printString.replace(",", "");
+    }
+
+    private void stringClearer() {
+        printString = "";
+        textBoxString = "";
     }
 }
