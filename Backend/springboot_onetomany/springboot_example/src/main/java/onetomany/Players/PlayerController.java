@@ -83,13 +83,19 @@ public class PlayerController {
         PlayerRepository.findById(id).setLevel(request.getLevel());
         PlayerRepository.findById(id).setXp(request.getXp());
         PlayerRepository.findById(id).setShape(request.getShape());
+        PlayerRepository.findById(id).setActive(request.getActive());
         PlayerRepository.save(PlayerRepository.findById(id));
         return PlayerRepository.findById(id);
     }
 
     @DeleteMapping(path = "/Players/{id}")
-    String deleteSettings(@PathVariable int id){
+    String deletePlayer(@PathVariable int id){
+        int delete = PlayerRepository.findById(id).getStats().getId();
+        PlayerRepository.findById(id).setStats(null);
+        StatsRepository.findById(delete).setPlayer(null);
+        StatsRepository.deleteById(delete);
         PlayerRepository.deleteById(id);
+
         return success;
     }
 }
