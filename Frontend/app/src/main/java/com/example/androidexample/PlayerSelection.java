@@ -74,6 +74,22 @@ public class PlayerSelection extends AppCompatActivity{
     private boolean thirdDeleteButtonPressed = false;
 
 
+    //FOLLOWING VARIABLES ARE FOR GETTING THE USER DATA SO I CAN PUT IT
+    //BACK INTO A PUT REQUEST TO UPDATE THE ISACTIVE VARIABLE, BUT I NEED
+    //ALL VARIABLES IN PUT REQUEST
+    private String userColor;
+    private int userShape;
+    private double userHealth;
+    private double userXp;
+    private int userDifficulty;
+    private int userLevel;
+    private boolean userIsSinglePlayer;
+    private boolean userIsActive;
+
+    private JSONObject JObject = new JSONObject();
+
+
+
 
     private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/3";
     //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
@@ -147,8 +163,9 @@ public class PlayerSelection extends AppCompatActivity{
                 firstDeleteButtonPressed = true;
                 buttonText = firstDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
-                deleteRequest();
-                getRequest();
+                int i = 0;
+                userDataGetRequest();
+                recreate();
             }
         });
 
@@ -158,8 +175,8 @@ public class PlayerSelection extends AppCompatActivity{
                 secondDeleteButtonPressed = true;
                 buttonText = secondDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
-                deleteRequest();
-                getRequest();
+                userDataGetRequest();
+                recreate();
             }
         });
 
@@ -169,8 +186,8 @@ public class PlayerSelection extends AppCompatActivity{
                 thirdDeleteButtonPressed = true;
                 buttonText = thirdDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
-                deleteRequest();
-                getRequest();
+                userDataGetRequest();
+                recreate();
             }
         });
 
@@ -330,13 +347,92 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    private void deleteRequest() {
+    private void userDataGetRequest() {
         StringRequest request = new StringRequest(
-                Request.Method.DELETE,
+                Request.Method.GET,
                 deleteUrl,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
+                        JSONObject JObject;
+                        //firstKillsText.setText(response);
+                        try {
+                            JObject = new JSONObject(response);
+                            //firstKillsText.setText(response);
+                            userColor = JObject.getString("color");
+                            userShape = JObject.getInt("shape");
+                            userHealth = JObject.getDouble("health");
+                            userXp = JObject.getDouble("xp");
+                            userDifficulty = JObject.getInt("difficulty");
+                            userLevel = JObject.getInt("level");
+                            userIsSinglePlayer = JObject.getBoolean("isSingleplayer");
+                            userIsActive = JObject.getBoolean("active");
+                            putRequest();
+                            Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.d("VolleyDelete", error.toString());
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+    }
+
+
+
+
+    private void putRequest() {
+
+        //firstKillsText.setText(response);
+        try {
+            //firstKillsText.setText(response);
+            JObject.put("color", userColor);
+            JObject.put("shape", userShape);
+            JObject.put("health", userHealth);
+            JObject.put("xp", userXp);
+            JObject.put("difficulty", userDifficulty);
+            JObject.put("level", userLevel);
+            JObject.put("isSingleplayer", userIsSinglePlayer);
+            JObject.put("active", false);
+            Log.d("PutJSon", JObject.toString());
+            Log.d("UserTest2", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.PUT,
+                deleteUrl,
+                JObject,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("PutJSon", JObject.toString());
+                        Log.d("UserTest2", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
 
                     }
                 },
@@ -389,7 +485,7 @@ public class PlayerSelection extends AppCompatActivity{
                 deleteUrl += "/" + thirdUserId;
                 thirdDeleteButtonPressed = false;
             }
-            deleteRequest();
+            //deleteRequest();
             getRequest();
         }
     }
