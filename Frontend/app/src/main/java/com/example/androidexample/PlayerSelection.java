@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.util.Log;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
@@ -74,9 +75,9 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    //private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play";
-    private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
-    private String deleteUrl = "";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/3";
+    //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
+    private String deleteUrl = "http://coms-309-020.class.las.iastate.edu:8080/Players";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -146,6 +147,8 @@ public class PlayerSelection extends AppCompatActivity{
                 firstDeleteButtonPressed = true;
                 buttonText = firstDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
+                deleteRequest();
+                getRequest();
             }
         });
 
@@ -155,6 +158,8 @@ public class PlayerSelection extends AppCompatActivity{
                 secondDeleteButtonPressed = true;
                 buttonText = secondDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
+                deleteRequest();
+                getRequest();
             }
         });
 
@@ -164,6 +169,8 @@ public class PlayerSelection extends AppCompatActivity{
                 thirdDeleteButtonPressed = true;
                 buttonText = thirdDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
+                deleteRequest();
+                getRequest();
             }
         });
 
@@ -326,7 +333,7 @@ public class PlayerSelection extends AppCompatActivity{
     private void deleteRequest() {
         StringRequest request = new StringRequest(
                 Request.Method.DELETE,
-                url,
+                deleteUrl,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
@@ -336,7 +343,7 @@ public class PlayerSelection extends AppCompatActivity{
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-
+                        Log.d("VolleyDelete", error.toString());
                     }
                 }
         ){
@@ -373,13 +380,13 @@ public class PlayerSelection extends AppCompatActivity{
             startActivity(intent);
         } else if (buttonText.equals("Delete")) {
             if (firstDeleteButtonPressed) {
-                deleteUrl = url + "/" + firstUserId;
+                deleteUrl += "/" + firstUserId;
                 firstDeleteButtonPressed = false;
             } else if (secondDeleteButtonPressed) {
-                deleteUrl = url + "/" + secondUserId;
+                deleteUrl += "/" + secondUserId;
                 secondDeleteButtonPressed = false;
             } else if (thirdDeleteButtonPressed) {
-                deleteUrl = url + "/" + thirdUserId;
+                deleteUrl += "/" + thirdUserId;
                 thirdDeleteButtonPressed = false;
             }
             deleteRequest();
