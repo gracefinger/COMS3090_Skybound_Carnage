@@ -105,6 +105,7 @@ public class Player {
         this.Account = Account;
     }
 
+    @JsonIgnore
     public Stats getStats() {return Stats; }
 
     public void setStats(Stats Stats) { this.Stats = Stats; }
