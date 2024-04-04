@@ -33,7 +33,7 @@ import org.springframework.stereotype.Controller;
  */
 
 
-@ServerEndpoint("/chat/1/{id}")
+@ServerEndpoint("/chat/{id}")
 @Controller
 public class ChatSocket {
 
