@@ -57,8 +57,8 @@ public class Login extends AppCompatActivity {
             public void onClick(View v) {
                 String usernameEntered = usernameEditText.getText().toString();
                 String passwordEntered = passwordEditText.getText().toString();
-                String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
-                //String url = postmanURL + usernameEntered + "/" + passwordEntered;
+                //String url = GET_ACCOUNT + usernameEntered + "/" + passwordEntered;
+                String url = postmanURL + usernameEntered + "/" + passwordEntered;
                 makeGETJsonObjReq(url);
             }
         });
@@ -80,6 +80,17 @@ public class Login extends AppCompatActivity {
         });
     }
 
+    private JSONObject makePUTJSONObject(String string){
+        JSONObject obj;
+            try {
+                obj = new JSONObject(string);
+                return obj;
+            } catch (JSONException err) {
+                Log.d("Failure to make JSON obj", err.toString());
+                return null;
+            }
+    }
+
     private void makeGETJsonObjReq(String url) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
@@ -94,10 +105,63 @@ public class Login extends AppCompatActivity {
                             if(jsonResponse.equals("failure")){
                                 Toast.makeText(getApplicationContext(), "Account does not exist.", Toast.LENGTH_LONG).show();
                             }else{
-                                USER_ID = Integer.parseInt(jsonResponse);
-                                user = new User(USER_ID, usernameEditText.getText().toString(), passwordEditText.getText().toString());
+                                //make PUT request to set user as active
+                                String jsonPUTString = "{\"ifActive\":\"true\"}";
+                                JSONObject object = makePUTJSONObject(jsonPUTString);
+                                String url = postmanURL + jsonResponse;
+                                makePUTJsonObjReq(url, object);
+                            }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(getApplicationContext(), "Something went wrong.", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Volley Error", error.toString());
+                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                params.put("param1", "value1");
+                params.put("param2", "value2");
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+
+    private void makePUTJsonObjReq(String url, JSONObject body) {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                body,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            String jsonResponse = response.getString("message");
+                            if(jsonResponse.equals("failure")){
+                                Toast.makeText(getApplicationContext(), "Could not set user active.", Toast.LENGTH_LONG).show();
+                            }else{
+                                //USER_ID = Integer.parseInt(jsonResponse);
+                                //user = new User(USER_ID, usernameEditText.getText().toString(), passwordEditText.getText().toString());
                                 Intent intent = new Intent(Login.this, CharacterCustomization.class);
-                                intent.putExtra("USER", user);
+                                //intent.putExtra("USER", user);
                                 startActivity(intent);
                             }
                         } catch (JSONException e) {

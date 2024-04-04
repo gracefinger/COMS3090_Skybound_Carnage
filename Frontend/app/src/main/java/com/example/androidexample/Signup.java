@@ -31,7 +31,8 @@ public class Signup extends AppCompatActivity {
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
     //for debugging: Postman
-    private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
+    private String postmanGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/User/"; //need to add username
+    private String postmanPOST_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
 
     private EditText usernameEditText;
     private EditText emailEditText;
@@ -63,6 +64,7 @@ public class Signup extends AppCompatActivity {
         backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
         verifyButton = findViewById(R.id.verifyBtn);
 
+        //only visible once signed up
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -75,8 +77,8 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
-                String get = GET_URL + username;
-                //String get = postmanURL + "/" + username;
+                //String get = GET_URL + username;
+                String get = postmanGET_URL + username;
                 makeGETJsonObjReq(get);
             }
         });
@@ -91,8 +93,8 @@ public class Signup extends AppCompatActivity {
                     confirm = confirmEditText.getText().toString();
                     JSONObject POSTobject = makePOSTString(username, email, password);
                     if (password.equals(confirm)) {
-                        makePOSTJsonObjReq(POST_URL, POSTobject);
-                        //makePOSTJsonObjReq(postmanURL, POSTobject);
+                        //makePOSTJsonObjReq(POST_URL, POSTobject);
+                        makePOSTJsonObjReq(postmanPOST_URL, POSTobject);
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }

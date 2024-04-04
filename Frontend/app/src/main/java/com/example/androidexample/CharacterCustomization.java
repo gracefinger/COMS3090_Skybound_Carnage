@@ -33,20 +33,20 @@ public class CharacterCustomization extends AppCompatActivity{
         }
 
         //color spinner
-        Spinner spShape = findViewById(R.id.spColor);
-        String[] colors = new String[]{"red", "blue", "green"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, colors);
-        spShape.setAdapter(adapter);
-        spShape.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                method = (String) parent.getItemAtPosition(position);
-            }
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-                method = "red";
-            }
-        });
+//        Spinner spShape = findViewById(R.id.spColor);
+//        String[] colors = new String[]{"red", "blue", "green"};
+//        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, colors);
+//        spShape.setAdapter(adapter);
+//        spShape.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+//            @Override
+//            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+//                method = (String) parent.getItemAtPosition(position);
+//            }
+//            @Override
+//            public void onNothingSelected(AdapterView<?> parent) {
+//                method = "red";
+//            }
+//        });
 
         /* click listener on done button pressed */
         doneBtn.setOnClickListener(new View.OnClickListener() {
