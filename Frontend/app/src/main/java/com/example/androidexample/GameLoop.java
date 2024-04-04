@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 import android.graphics.Canvas;
+import android.util.Log;
 import android.view.Surface;
 import android.view.SurfaceHolder;
 
@@ -11,11 +12,11 @@ public class GameLoop extends Thread{
     private static final double UPS_PERIOD = 1E+3/MAX_UPS;
     private boolean isRunning = false;
     private SurfaceHolder surfaceHolder;
-    private Game game;
+    private com.example.androidexample.Game game;
     private double averageUPS;
     private double averageFPS;
 
-    public GameLoop(Game game, SurfaceHolder surfaceHolder) {
+    public GameLoop(com.example.androidexample.Game game, SurfaceHolder surfaceHolder) {
         this.surfaceHolder = surfaceHolder;
         this.game = game;
     }
@@ -29,6 +30,7 @@ public class GameLoop extends Thread{
     }
 
     public void startLoop() {
+        Log.d("GameLoop.java", "startLoop()");
         isRunning = true;
         start();
     }
@@ -97,6 +99,17 @@ public class GameLoop extends Thread{
                 startTime = System.currentTimeMillis() - startTime;
             }
 
+        }
+    }
+
+    public void stopLoop() {
+        Log.d("GameLoop.java", "stopLoop()");
+        isRunning = false;
+        // Wait for thread to join
+        try {
+            join();
+        } catch (InterruptedException e){
+            e.printStackTrace();;
         }
     }
 }

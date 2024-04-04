@@ -1,10 +1,16 @@
-package com.example.androidexample;
+package com.example.androidexample.gameobject;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 
 import androidx.core.content.ContextCompat;
+
+import com.example.androidexample.GameDisplay;
+import com.example.androidexample.GameLoop;
+import com.example.androidexample.gamepanel.HealthBar;
+import com.example.androidexample.gamepanel.Joystick;
+import com.example.androidexample.R;
+import com.example.androidexample.Utils;
 
 //Main player, extends Circle, which extends GameObject
 public class Player extends Circle{
@@ -43,12 +49,16 @@ public class Player extends Circle{
         }
     }
 
-    public void draw(Canvas canvas){
-        super.draw(canvas);
-        healthBar.draw(canvas);
+    public void draw(Canvas canvas, GameDisplay gameDisplay){
+        super.draw(canvas, gameDisplay);
+        healthBar.draw(canvas, gameDisplay);
     }
 
     public int getHealthPoints() {
         return healthPoints;
+    }
+
+    public void setHealthPoints(int healthPoints) {
+        this.healthPoints = healthPoints;
     }
 }
