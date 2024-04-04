@@ -155,6 +155,141 @@ public class RoomController {
 
         }
 
+        // "Complex" Hallways
+        // Rooms that don't overlap on the x-axis or y-axis with another room still need a corridor,
+        // This is done by finding one of the nearest rooms and then drawing 2 hallways one on each axis
+        // to overlap with each other effectively forming one hallway that turns at a 90-degree angle
+        for(int i = 0; i <= floor.length - 1; i++){
+            double shortestDist = 500;
+            Room HallEnd = floor[0];
+            int HallEndId = 0;
+            //Look for rooms with no halls
+            if(floor[i].getHallCount() == 0){
+                for(int j = 0; j <= floor.length - 1; j++){
+                    //Make sure the room doesn't look at itself
+                    if(i == j){break;}
+                    //Find the center point of our disconnected room
+                    double Center1X = (floor[i].getX() + floor[i].getxLen()) - (floor[i].getxLen() / 2.0);
+                    double Center1Y = (floor[i].getY() + floor[i].getyLen()) - (floor[i].getyLen() / 2.0);
+
+                    //Find the center point of our j room
+                    double Center2X = (floor[j].getX() + floor[j].getxLen()) - (floor[j].getxLen() / 2.0);
+                    double Center2Y = (floor[j].getY() + floor[j].getyLen()) - (floor[j].getyLen() / 2.0);
+
+                    //Using Pythagorean's Theorem we can find the distance between our room centers
+                    double distBetween = Math.sqrt((Math.pow(Math.abs(Center1X - Center2X) ,2)) + Math.pow(Math.abs(Center1Y - Center2Y) ,2));
+                    if(distBetween < shortestDist) {
+                        HallEnd = floor[j];
+                        HallEndId = j;
+                        shortestDist = distBetween;
+                    }
+                }
+
+                //We now break hallway creation into four sections, each one accounting
+                //for a different quadrant using our first room as a relative zero
+                //Priming Variables
+                int HallXx, HallXxLen, HallXy, HallXyLen;
+                int HallYx, HallYxLen, HallYy, HallYyLen;
+                Room HallX = null, HallY = null;
+
+                //Quadrant 1 where the second room is +x and +y from initial room
+                if(floor[i].getX() < HallEnd.getX() && floor[i].getY() < HallEnd.getY()){
+
+                    //Generate the hall on the x-axis
+                    HallXx = floor[i].getX() + floor[i].getxLen();
+                    HallXxLen = (HallEnd.getX() + HallEnd.getxLen() - 1) - HallXx;
+
+                    HallXy = floor[i].getY() + 1;
+                    HallXyLen = floor[i].getyLen() - 2;
+
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+
+                    //Generate the hall on the y-axis
+                    HallYx = HallEnd.getX() + 1;
+                    HallYxLen = HallEnd.getxLen() - 2;
+
+                    HallYy = floor[i].getY() + 1;
+                    HallYyLen = HallEnd.getY() - HallYy;
+
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                }
+
+                //Quadrant 2 where the second room is -x and +y from initial room
+                if(floor[i].getX() > HallEnd.getX() && floor[i].getY() < HallEnd.getY()){
+
+                    //Generate the hall on the x-axis
+                    HallXx = HallEnd.getX() + 1;
+                    HallXxLen = floor[i].getX() - HallXx;
+
+                    HallXy = floor[i].getY() + 1;
+                    HallXyLen = floor[i].getyLen() - 2;
+
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+
+                    //Generate the hall on the y-axis
+                    HallYx = HallEnd.getX() + 1;
+                    HallYxLen = HallEnd.getxLen() - 2;
+
+                    HallYy = floor[i].getY() + 1;
+                    HallYyLen = HallEnd.getY() - HallYy;
+
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                }
+
+                //Quadrant 3 where the second room is -x and -y from initial room
+                if(floor[i].getX() > HallEnd.getX() && floor[i].getY() > HallEnd.getY()){
+
+                    //Generate the hall on the x-axis
+                    HallXx = HallEnd.getX() + HallEnd.getxLen();
+                    HallXxLen = floor[i].getX() - HallXx;
+
+                    HallXy = HallEnd.getY() + 1;
+                    HallXyLen = floor[i].getyLen() - 2;
+
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+
+                    //Generate the hall on the y-axis
+                    HallYx = floor[i].getX() + 1;
+                    HallYxLen = floor[i].getxLen() - 2;
+
+                    HallYy = HallEnd.getY() + 1;
+                    HallYyLen = floor[i].getY() - HallYy;
+
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                }
+
+                //Quadrant 4 where the second room is +x and -y from initial room
+                if(floor[i].getX() < HallEnd.getX() && floor[i].getY() > HallEnd.getY()){
+
+                    //Generate the hall on the x-axis
+                    HallXx = floor[i].getX() + 1;
+                    HallXxLen = HallXx - HallEnd.getX();
+
+                    HallXy = HallEnd.getY() + 1;
+                    HallXyLen = floor[i].getyLen() - 2;
+
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+
+                    //Generate the hall on the y-axis
+                    HallYx = floor[i].getX() + 1;
+                    HallYxLen = floor[i].getxLen() - 2;
+
+                    HallYy = HallEnd.getY() + 1;
+                    HallYyLen = floor[i].getY() - HallYy;
+
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                }
+
+                //Add halls and increment Hall Counts
+                floorHalls.add(HallX);
+                floorHalls.add(HallY);
+                floor[i].setHallCount(floor[i].getHallCount() + 1);
+                floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
+            }
+
+
+        }
+
         for(int i = 0; i <= floor.length - 1; i++){
             floorHalls.add(floor[i]);
         }
