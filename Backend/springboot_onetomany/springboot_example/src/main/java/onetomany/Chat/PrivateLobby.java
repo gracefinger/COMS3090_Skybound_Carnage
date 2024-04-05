@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.websocket.OnClose;
 import javax.websocket.OnError;
 import javax.websocket.OnMessage;
@@ -27,7 +28,7 @@ public class PrivateLobby {
     // Repositories for account and message data
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
-
+    private static LobbyRepository lobbyRepository;
     // Maps to store sessions and usernames
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
@@ -51,6 +52,10 @@ public class PrivateLobby {
     public void setMessageRepository(MessageRepository repo) {
         msgRepo = repo;
     }
+    @Autowired
+    public void setLobbyRepository(LobbyRepository repo) {
+        lobbyRepository = repo;
+    }
 
     // Method called when a new WebSocket connection is opened
     @OnOpen
@@ -65,8 +70,10 @@ public class PrivateLobby {
             sessionUsernameMap.put(session, username);
             usernameSessionMap.put(username, session);
 
-            if (lobbySessionMap.containsKey(lobbyCode)) {
-                lobbySessionMap.get(lobbyCode).add(session);
+            Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
+            if (lobby != null) {
+                // Add the session to the lobby
+                lobbySessionMap.computeIfAbsent(lobbyCode, k -> ConcurrentHashMap.newKeySet()).add(session);
                 session.getBasicRemote().sendText("Joined Lobby Code: " + lobbyCode);
             } else {
                 session.getBasicRemote().sendText("Invalid lobby code");

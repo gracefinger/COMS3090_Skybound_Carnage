@@ -12,7 +12,7 @@ public class Player {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
     private int color;
     private int shape;
     private double health;
@@ -51,12 +51,13 @@ public class Player {
         this.saveId = saveId;
     }
 
+
     public int getId() {
-        return id;
+        return Math.toIntExact(id);
     }
 
     public void setId(int id) {
-        this.id = id;
+        this.id = (long) id;
     }
 
     public int getShape() {

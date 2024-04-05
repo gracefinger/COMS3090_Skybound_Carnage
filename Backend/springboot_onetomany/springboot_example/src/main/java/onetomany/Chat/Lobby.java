@@ -2,24 +2,44 @@ package onetomany.Chat;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.Players.Player;
+import onetomany.Players.PlayerRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.persistence.*;
+import java.util.List;
+import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 public class Lobby {
-
+    private static LobbyRepository lobbyRepository;
+    private static PlayerRepository playerRepository;
+    @Autowired
+    public void setLobbyRepository (LobbyRepository repo){
+        lobbyRepository =repo;
+    }
+    @Autowired
+    public void setPlayerRepository (PlayerRepository repo){
+        playerRepository =repo;
+    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String lobbyCode;
 
-    @OneToMany(mappedBy = "lobby", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<Player> players;
+    @OneToMany(mappedBy = "lobby", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Player> players = new ArrayList<>();
 
-    // Getters and Setters
+    // add player to lobby
+    public void addPlayer(Player player) {
+        players.add(player);
+        player.setLobby(this);
+        playerRepository.save(player);  // save the player
+        lobbyRepository.save(this);     // save the lobby
+    }
+
 
     public Long getId() {
         return id;
@@ -43,6 +63,12 @@ public class Lobby {
 
     public void setPlayers(List<Player> players) {
         this.players = players;
+    }
+
+    // remove player from lobby
+    public void removePlayer(Player player) {
+        players.remove(player);
+        player.setLobby(null);
     }
 }
 

@@ -20,12 +20,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+
 @ServerEndpoint("/chat/{id}")
 @Component
 public class ChatSocket {
 
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
+    private static LobbyRepository lobbyRepository;
     private static Map<Session, String> sessionUsernameMap = new ConcurrentHashMap<>();
     private static Map<String, Session> usernameSessionMap = new ConcurrentHashMap<>();
     private static Map<String, Set<Session>> lobbySessionMap = new ConcurrentHashMap<>();
@@ -44,7 +46,9 @@ public class ChatSocket {
     }
 
     @Autowired
-    private LobbyRepository lobbyRepository;
+    public void setLobbyRepository (LobbyRepository repo){
+        lobbyRepository =repo;
+    }
 
     @OnOpen
     public void onOpen(Session session, @PathParam("id") int id) throws IOException {
@@ -67,23 +71,28 @@ public class ChatSocket {
             // Add the session to the lobby
             lobbySessionMap.computeIfAbsent(lobbyCode, k -> ConcurrentHashMap.newKeySet()).add(session);
             sessionLobbyCodeMap.put(session, lobbyCode);
-            // Send the lobby code back to the client
-            session.getBasicRemote().sendText("Created Lobby Code: " + lobbyCode);
+
+            // Send the lobby code back to the client and redirect them to the lobby's WebSocket URL
+           // String lobbyUrl = "ws://localhost:8080/chat/" + id + "/" + lobbyCode;
+            session.getBasicRemote().sendText("Created Lobby Code: " + lobbyCode); //+ ". Join URL: " + lobbyUrl);
 
             logger.log(Level.INFO, "Lobby Code: {0} created for user: {1}", new Object[]{lobbyCode, username});
 
             // Send the chat history to the user and broadcast their join message
             sendMessageToPArticularUser(username, getChatHistory());
-            broadcast("User: " + username + " has Joined the Chat");
+            broadcast("User: " + username + " has Joined the Chat", lobbyCode);
         }
     }
 
+
+
     @OnMessage
-    public void onMessage(Session session, String message) throws IOException {
+    public void onMessage(Session session, String message, @PathParam("lobbyCode") String lobbyCode) throws IOException {
         String username = sessionUsernameMap.get(session);
         logger.log(Level.INFO, "[onMessage] {0}: {1}", new Object[]{username, message});
 
         if (message.startsWith("@")) {
+            // Handle direct messages
             String[] split_msg = message.split("\\s+");
             StringBuilder actualMessageBuilder = new StringBuilder();
             for (int i = 1; i < split_msg.length; i++) {
@@ -94,10 +103,12 @@ public class ChatSocket {
             sendMessageToPArticularUser(destUserName, "[DM from " + username + "]: " + actualMessage);
             sendMessageToPArticularUser(username, "[DM from " + username + "]: " + actualMessage);
         } else {
-            broadcast(username + ": " + message);
+            // Broadcast the message to all users in the lobby
+            broadcast(username + ": " + message, lobbyCode);
         }
         msgRepo.save(new Message(username, message));
     }
+
 
     @OnClose
     public void onClose(Session session) throws IOException {
@@ -116,8 +127,13 @@ public class ChatSocket {
                 }
             }
         }
-        broadcast(username + " disconnected");
+        // Broadcast the disconnection message to all users in the lobby
+         lobbyCode = sessionLobbyCodeMap.get(session);
+        if (lobbyCode != null) {
+            broadcast(username + " disconnected", lobbyCode);
+        }
     }
+
 
     @OnError
     public void onError(Session session, Throwable throwable) {
@@ -133,22 +149,26 @@ public class ChatSocket {
         }
     }
 
-    private void broadcast(String message) {
-        sessionUsernameMap.forEach((session, username) -> {
-            try {
-                session.getBasicRemote().sendText(message);
-            } catch (IOException e) {
-                logger.log(Level.INFO, "[Broadcast Exception] {0}", e.getMessage());
-            }
-        });
+    private void broadcast(String message, String lobbyCode) {
+        Set<Session> sessions = lobbySessionMap.get(lobbyCode);
+        if (sessions != null) {
+            sessions.forEach(session -> {
+                try {
+                    session.getBasicRemote().sendText(message);
+                } catch (IOException e) {
+                    logger.log(Level.INFO, "[Broadcast Exception] {0}", e.getMessage());
+                }
+            });
+        }
     }
+
 
     private String getChatHistory() {
         List<Message> messages = msgRepo.findAll();
         StringBuilder sb = new StringBuilder();
         if (messages != null && !messages.isEmpty()) {
             for (Message message : messages) {
-                sb.append(message.getUsername()).append(": ").append(message.getContent()).append("\n");
+                sb.append(message.getUsername()).append(": ").append(message.getContent()).append("\\n");
             }
         }
         return sb.toString();
