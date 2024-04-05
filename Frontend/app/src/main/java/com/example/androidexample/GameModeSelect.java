@@ -40,14 +40,15 @@ public class GameModeSelect extends AppCompatActivity{
         mPlayerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //TODO: go to join/create lobby screen
+                //TODO: go to single player gameplay
             }
         });
 
         sPlayerBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //TODO: go to single player gameplay
+                Intent intent = new Intent(GameModeSelect.this, SinglePlayerGameplay.class);
+                startActivity(intent);
             }
         });
 

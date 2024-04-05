@@ -2,6 +2,7 @@ package onetomany.Players;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.Accounts.Account;
+import onetomany.Chat.Lobby;
 import onetomany.Stats.Stats;
 
 import javax.persistence.*;
@@ -9,65 +10,54 @@ import javax.persistence.*;
 @Entity
 public class Player {
 
-    /* 
-     * The annotation @ID marks the field below as the primary key for the table created by springboot
-     * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
-     */
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private int color;
     private int shape;
     private double health;
     private double xp;
     private int difficulty;
     private int level;
+    private Boolean isActive;
     private Boolean isSingleplayer;
     private int saveId;
 
-
-    /*
-     * @ManyToOne tells springboot that multiple instances of Player can map to one instance of OR multiple rows of the Player table can map to one Account row
-     * @JoinColumn specifies the ownership of the key i.e. The Player table will contain a foreign key from the Account table and the column color will be Account_id
-     * @JsonIgnore is to assure that there is no infinite loop while returning either Account/Player objects (Player->Account->[Players]->...)
-     */
     @ManyToOne
     @JoinColumn(name = "account_id")
     @JsonIgnore
-    private Account Account;
+    private Account account;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "stats_id")
+    @OneToOne(mappedBy = "player", cascade = CascadeType.ALL)
+    private Stats stats;
+
+    @ManyToOne
+    @JoinColumn(name = "lobby_id")
     @JsonIgnore
-    private Stats Stats;
+    private Lobby lobby;
 
-     // =============================== Constructors ================================== //
-
-    public Player(){
-
+    public Player() {
     }
-    
-    public Player( int shape, double health, double xp, int color, int difficulty, int level, Boolean isSingleplayer, int saveId) {
+
+    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer, int saveId) {
         this.shape = shape;
         this.health = health;
         this.xp = xp;
         this.color = color;
         this.difficulty = difficulty;
         this.level = level;
+        this.isActive = isActive;
         this.isSingleplayer = isSingleplayer;
         this.saveId = saveId;
     }
 
 
-    // =============================== Getters and Setters for each field ================================== //
-
-
     public int getId() {
-        return id;
+        return Math.toIntExact(id);
     }
 
     public void setId(int id) {
-        this.id = id;
+        this.id = (long) id;
     }
 
     public int getShape() {
@@ -93,18 +83,23 @@ public class Player {
     public void setXp(double xp) {
         this.xp = xp;
     }
+
     @JsonIgnore
     public Account getAccount() {
-        return Account;
+        return account;
     }
 
-    public void setAccount(Account Account) {
-        this.Account = Account;
+    public void setAccount(Account account) {
+        this.account = account;
     }
 
-    public Stats getStats() {return Stats; }
+    public Stats getStats() {
+        return stats;
+    }
 
-    public void setStats(Stats Stats) { this.Stats = Stats; }
+    public void setStats(Stats stats) {
+        this.stats = stats;
+    }
 
     public int getDifficulty() {
         return difficulty;
@@ -130,7 +125,6 @@ public class Player {
         this.level = level;
     }
 
-
     public Boolean getIsSingleplayer() {
         return isSingleplayer;
     }
@@ -147,4 +141,19 @@ public class Player {
         this.saveId = saveId;
     }
 
+    public Boolean getActive() {
+        return isActive;
+    }
+
+    public void setActive(Boolean active) {
+        isActive = active;
+    }
+
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobby) {
+        this.lobby = lobby;
+    }
 }

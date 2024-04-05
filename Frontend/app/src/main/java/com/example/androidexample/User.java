@@ -1,6 +1,6 @@
 package com.example.androidexample;
 
-import android.os.Parcelable;
+import com.example.androidexample.gameobject.Player;
 
 import java.io.Serializable;
 
@@ -8,7 +8,7 @@ import java.io.Serializable;
  * This class holds user data.
  */
 public class User implements Serializable {
-    public final int id;
+    public static int id;
     private Player[] players = new Player[3];
 //    private enum color {
 //        RED,

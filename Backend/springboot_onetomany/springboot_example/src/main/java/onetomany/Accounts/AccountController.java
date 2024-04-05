@@ -42,13 +42,22 @@ public class AccountController {
         Account user = AccountRepository.findByUsername(username);
         Account pass = AccountRepository.findByPassword(password);
         if(user.equals(pass) && (user.getUsername() != null)){
-          return "" + user.getId();
+            user.setIfActive(true);
+            return "{\"message\":\"" + user.getId() +"\"}";
         }
         
         return failure;
     }
 
-    @GetMapping(path = "/Accounts/{username}")
+    @GetMapping(path="/Accounts/Email/{emailId}")
+    String getEmailCheck(@PathVariable String emailId){
+        if(AccountRepository.findByEmailId(emailId) == null){
+            return failure;
+        }
+        return "{\"message\":\"" + AccountRepository.findByEmailId(emailId).getId() +"\"}";
+    }
+
+    @GetMapping(path = "/Accounts/User/{username}")
     String getUserCheck(@PathVariable String username){
         Account user = AccountRepository.findByUsername(username);
         if(user != null){
@@ -62,9 +71,6 @@ public class AccountController {
         if (Account == null)
             return failure;
         if (AccountRepository.findByUsername(Account.getUsername()) != null){
-            return failure;
-        }
-        if (AccountRepository.findByPassword(Account.getPassword()) != null){
             return failure;
         }
         if (AccountRepository.findByEmailId(Account.getEmailId()) != null){
@@ -87,7 +93,7 @@ public class AccountController {
         AccountRepository.findById(id).setUsername(request.getUsername());
         AccountRepository.findById(id).setPassword(request.getPassword());
         AccountRepository.findById(id).setEmailId(request.getEmailId());
-        AccountRepository.findById(id).setSettings(request.getSettings());
+        //AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
         AccountRepository.save(AccountRepository.findById(id));

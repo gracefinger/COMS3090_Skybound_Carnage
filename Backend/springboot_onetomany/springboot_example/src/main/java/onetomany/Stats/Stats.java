@@ -5,18 +5,9 @@ import onetomany.Players.Player;
 
 import javax.persistence.*;
 
-/**
- * 
- * @author Vivek Bengre
- */ 
-
 @Entity
 public class Stats {
-    
-    /* 
-     * The annotation @ID marks the field below as the primary key for the table created by springboot
-     * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
-     */
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -28,19 +19,16 @@ public class Stats {
     private int level;
     private int items;
 
-    /*
-     * @OneToOne creates a relation between the current entity/table(Stats) with the entity/table defined below it(Player)
-     * @JsonIgnore is to assure that there is no infinite loop while returning either Player/Stats objects (Stats->Player->Stats->...)
-     */
-    @OneToOne(cascade = CascadeType.ALL,mappedBy = "Stats")
+    // Assuming Stats is the owning side of the relationship
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "player_id") // This column should exist in your Stats table
     @JsonIgnore
-    private Player Player;
+    private Player player;
 
-    
-     // =============================== Constructors ================================== //
+    public Stats() {
+    }
 
-
-    public Stats( double timeLeft, int floor, double health, double xp, int kills, int level, int items) {
+    public Stats(double timeLeft, int floor, double health, double xp, int kills, int level, int items) {
         this.timeLeft = timeLeft;
         this.floor = floor;
         this.health = health;
@@ -50,81 +38,78 @@ public class Stats {
         this.items = items;
     }
 
-    public Stats() {
-    }
+    // Getters and setters...
 
-    // =============================== Getters and Setters for each field ================================== //
-
-    public int getId(){
+    public int getId() {
         return id;
     }
 
-    public void setId(int id){
+    public void setId(int id) {
         this.id = id;
     }
 
-    public double getTimeLeft(){
+    public double getTimeLeft() {
         return timeLeft;
     }
 
-    public void setTimeLeft(double timeLeft){
+    public void setTimeLeft(double timeLeft) {
         this.timeLeft = timeLeft;
     }
 
-    public int getFloor(){
+    public int getFloor() {
         return floor;
     }
 
-    public void setFloor(int floor){
+    public void setFloor(int floor) {
         this.floor = floor;
     }
 
-    public double getXp(){
+    public double getXp() {
         return xp;
     }
 
-    public void setXp(double xp){
+    public void setXp(double xp) {
         this.xp = xp;
     }
 
-    public int getKills(){
+    public int getKills() {
         return kills;
     }
 
-    public void setKills(int kills){
+    public void setKills(int kills) {
         this.kills = kills;
     }
 
-    public int getLevel(){
+    public int getLevel() {
         return level;
     }
 
-    public void setLevel(int level){
+    public void setLevel(int level) {
         this.level = level;
     }
 
-    //@JsonIgnore
-    public Player getPlayer(){
-        return Player;
+    @JsonIgnore
+    public Player getPlayer() {
+        return player;
     }
 
-    public void setPlayer(Player Player){
-        this.Player = Player;
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 
-    public double getHealth(){
+    public double getHealth() {
         return health;
     }
 
-    public void setHealth(double health){
+    public void setHealth(double health) {
         this.health = health;
     }
 
-    public int getItems(){
+    public int getItems() {
         return items;
     }
 
-    public void setItems(int items){
+    public void setItems(int items) {
         this.items = items;
     }
 }
