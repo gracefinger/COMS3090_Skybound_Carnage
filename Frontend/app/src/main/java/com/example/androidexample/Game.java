@@ -58,6 +58,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         // Initialize enemy
         setFocusable(true);
+        // Initialize Allies
+        // Here we need to call to wherever the Lobby id was given and connect to /Multi/{id}/{session} or lobbyid
+        // We then send a single message with OUR COLOR SETTING
+        // We then take every response and add the usernames into an array and for each element in the array non-null
+        // We draw another Ally to the screen and bind them someone, whether we add the username to the constructor or whatever
+
         // Initialize game display to follow player
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);

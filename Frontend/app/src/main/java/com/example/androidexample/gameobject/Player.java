@@ -61,6 +61,9 @@ public class Player extends Circle{
         positionX += velocityX;
         positionY += velocityY;
 
+        //WE NEED TO BROADCAST ON THE WEBSOCKET OUR VELOCITY X AND VELOCITY Y
+        //SO THAT OTHER PLAYERS CAN GET THEM
+
         //Update direction
         if (velocityX != 0 || velocityY != 0){
             // Normalize velocity to get direction (unit vector of velocity)
