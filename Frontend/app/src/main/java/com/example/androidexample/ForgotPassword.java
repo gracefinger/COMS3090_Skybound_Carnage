@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+import static java.lang.String.format;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.androidexample.User;
@@ -29,8 +31,11 @@ import java.util.Map;
 
 public class ForgotPassword extends AppCompatActivity{
     //URL declarations
-    private String GET = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/Email/";
-    private String postmanGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/Email/";
+    private String emailGET = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/Email/";
+    private String postmanEmailGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/Email/";
+
+    private String idGET = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/";
+    private String postmanIdGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
 
     private String PUT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/";
     private String postmanPUT_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
@@ -44,6 +49,14 @@ public class ForgotPassword extends AppCompatActivity{
     private TextView ConfirmPasswordText;
     private EditText confirmEntered;
     private Button setNewPasswordBtn;
+
+    private JSONObject PUTobject;
+
+    private int id;
+    private String username;
+    private String emailId;
+    private String password;
+    private boolean ifActive;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,21 +83,45 @@ public class ForgotPassword extends AppCompatActivity{
         createNewPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //GET request
-                    //if account with email exists, make everything else visible, store id returned
-                    //else, error message
+                //String url = postmanEmailGET_URL + emailEntered.getText().toString();
+                String url = emailGET + emailEntered.getText().toString();
+                makeEmailGETReq(url);
             }
         });
 
         setNewPasswordBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //PUT request
+                //check if new password and confirm are equal
+                String newPassword = passwordEntered.getText().toString();
+                String confirm = confirmEntered.getText().toString();
+                if(newPassword.equals(confirm)) {
+                    //String url = postmanPUT_URL + id;
+                    String url = PUT + id;
+                    PUTobject = makePUTObject(id, username, emailId, newPassword, ifActive);
+                    makePUTJsonObjReq(url, PUTobject);
+                }else{
+                    Toast.makeText(getApplicationContext(), "Confirm does not match entered password.", Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
 
-    private void makeGETReq(String url) {
+    private JSONObject makePUTObject(int id, String username, String emailId, String password, boolean ifActive){
+        String jsonString;
+        jsonString = format("{\"id\":\"%d\", \"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"ifActive\":\"%b\"}"
+                ,id, username, emailId, password, ifActive);
+        JSONObject obj;
+        try{
+            obj = new JSONObject(jsonString);
+            return obj;
+        }catch(JSONException err){
+            Log.d("Failure to make JSON obj", err.toString());
+            return null;
+        }
+    }
+
+    private void makeEmailGETReq(String url) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
                 url,
@@ -96,13 +133,16 @@ public class ForgotPassword extends AppCompatActivity{
                         try {
                             String jsonResponse = response.getString("message");
                             if(jsonResponse.equals("failure")){
-                                Toast.makeText(getApplicationContext(), "", Toast.LENGTH_LONG).show();
+                                Toast.makeText(getApplicationContext(), "Account with this email does not exist.", Toast.LENGTH_LONG).show();
                             }else{
-
+                                id = Integer.parseInt(jsonResponse);
+                                //String url = postmanIdGET_URL + jsonResponse;
+                                String url = idGET + jsonResponse;
+                                makeDataGETRequest(url);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(getApplicationContext(), "", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getApplicationContext(), "JSONException", Toast.LENGTH_LONG).show();
                         }
                     }
                 },
@@ -133,6 +173,53 @@ public class ForgotPassword extends AppCompatActivity{
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 
+    private void makeDataGETRequest(String url) {
+        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("Volley Response", response.toString());
+                        try {
+                            id = response.getInt("id");
+                            username = response.getString("username");
+                            emailId = response.getString("emailId");
+                            password = response.getString("password");
+                            ifActive = response.getBoolean("ifActive");
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Log.d("Something went wrong", response.toString());
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.d("Volley Error", error.toString());
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                params.put("param1", "value1");
+                params.put("param2", "value2");
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
+    }
+
     private void makePUTJsonObjReq(String url, JSONObject body) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,
@@ -141,25 +228,17 @@ public class ForgotPassword extends AppCompatActivity{
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("Volley Response", response.toString());
-                        try {
-                            String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("failure")){
-                                Toast.makeText(getApplicationContext(), "", Toast.LENGTH_LONG).show();
-                            }else{
-
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                            Toast.makeText(getApplicationContext(), "", Toast.LENGTH_LONG).show();
+                        if(response == null){
+                            Toast.makeText(getApplicationContext(), "Request returned null.", Toast.LENGTH_LONG).show();
+                        }else{
+                            Toast.makeText(getApplicationContext(), "Password successfully changed!", Toast.LENGTH_LONG).show();
                         }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
+                        Log.d("Volley Error", error.toString());
                     }
                 }
         ) {
