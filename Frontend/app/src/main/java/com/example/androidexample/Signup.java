@@ -186,16 +186,12 @@ public class Signup extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
-                        try {
-                            String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("failure")){
-                                Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
-                            }else{
-                                Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
-                                loginButton.setVisibility(View.VISIBLE);
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
+                        String jsonResponse = response.toString();
+                        if(jsonResponse.contains("failure")){
+                            Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
+                        }else{
+                            Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
+                            loginButton.setVisibility(View.VISIBLE);
                         }
                     }
                 },

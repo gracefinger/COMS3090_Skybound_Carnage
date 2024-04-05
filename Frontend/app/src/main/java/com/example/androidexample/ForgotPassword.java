@@ -4,8 +4,6 @@ import static java.lang.String.format;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.androidexample.User;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -23,9 +21,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.w3c.dom.Text;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -56,7 +52,7 @@ public class ForgotPassword extends AppCompatActivity{
     private String username;
     private String emailId;
     private String password;
-    private boolean ifActive;
+    private boolean isActive;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -98,8 +94,18 @@ public class ForgotPassword extends AppCompatActivity{
                 if(newPassword.equals(confirm)) {
                     //String url = postmanPUT_URL + id;
                     String url = PUT + id;
-                    PUTobject = makePUTObject(id, username, emailId, newPassword, ifActive);
-                    makePUTJsonObjReq(url, PUTobject);
+                    //PUTobject = makePUTObject(id, username, emailId, newPassword, isActive);
+                    JSONObject PUTobject = new JSONObject();
+                    try {
+                        PUTobject.put("id", id);
+                        PUTobject.put("username", username);
+                        PUTobject.put("emailId", emailId);
+                        PUTobject.put("password", newPassword);
+                        PUTobject.put("isActive", isActive);
+                        makePUTJsonObjReq(url, PUTobject);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
                 }else{
                     Toast.makeText(getApplicationContext(), "Confirm does not match entered password.", Toast.LENGTH_LONG).show();
                 }
@@ -107,19 +113,19 @@ public class ForgotPassword extends AppCompatActivity{
         });
     }
 
-    private JSONObject makePUTObject(int id, String username, String emailId, String password, boolean ifActive){
-        String jsonString;
-        jsonString = format("{\"id\":\"%d\", \"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"ifActive\":\"%b\"}"
-                ,id, username, emailId, password, ifActive);
-        JSONObject obj;
-        try{
-            obj = new JSONObject(jsonString);
-            return obj;
-        }catch(JSONException err){
-            Log.d("Failure to make JSON obj", err.toString());
-            return null;
-        }
-    }
+//    private JSONObject makePUTObject(int id, String username, String emailId, String password, boolean ifActive){
+//        String jsonString;
+//        jsonString = format("{\"id\":\"%d\", \"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"ifActive\":\"%b\"}"
+//                ,id, username, emailId, password, ifActive);
+//        JSONObject obj;
+//        try{
+//            obj = new JSONObject(jsonString);
+//            return obj;
+//        }catch(JSONException err){
+//            Log.d("Failure to make JSON obj", err.toString());
+//            return null;
+//        }
+//    }
 
     private void makeEmailGETReq(String url) {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
@@ -187,7 +193,12 @@ public class ForgotPassword extends AppCompatActivity{
                             username = response.getString("username");
                             emailId = response.getString("emailId");
                             password = response.getString("password");
-                            ifActive = response.getBoolean("ifActive");
+                            isActive = response.getBoolean("isActive");
+                            NewPasswordText.setVisibility(View.VISIBLE);
+                            passwordEntered.setVisibility(View.VISIBLE);
+                            ConfirmPasswordText.setVisibility(View.VISIBLE);
+                            confirmEntered.setVisibility(View.VISIBLE);
+                            setNewPasswordBtn.setVisibility(View.VISIBLE);
                         } catch (JSONException e) {
                             e.printStackTrace();
                             Log.d("Something went wrong", response.toString());
@@ -228,11 +239,8 @@ public class ForgotPassword extends AppCompatActivity{
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        if(response == null){
-                            Toast.makeText(getApplicationContext(), "Request returned null.", Toast.LENGTH_LONG).show();
-                        }else{
-                            Toast.makeText(getApplicationContext(), "Password successfully changed!", Toast.LENGTH_LONG).show();
-                        }
+                        Log.d("PUT Response", response.toString());
+                        Toast.makeText(getApplicationContext(), "Password changed!", Toast.LENGTH_LONG).show();
                     }
                 },
                 new Response.ErrorListener() {

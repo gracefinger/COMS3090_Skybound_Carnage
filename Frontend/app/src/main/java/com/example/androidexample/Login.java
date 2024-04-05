@@ -43,6 +43,8 @@ public class Login extends AppCompatActivity {
     private String password;
     private boolean isActive;
 
+    private JSONObject object = new JSONObject();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -102,7 +104,7 @@ public class Login extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("First GET Volley Response", response.toString());
+                        Log.d("ONE", response.toString());
                         try {
                             String jsonResponse = response.getString("message");
                             if(jsonResponse.equals("failure")){
@@ -114,7 +116,6 @@ public class Login extends AppCompatActivity {
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(getApplicationContext(), "Something went wrong.", Toast.LENGTH_LONG).show();
                         }
                     }
                 },
@@ -153,7 +154,7 @@ public class Login extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("GET Data Volley Response", response.toString());
+                        Log.d("TWO", response.toString());
                         try {
                             id = response.getInt("id");
                             username = response.getString("username");
@@ -163,20 +164,7 @@ public class Login extends AppCompatActivity {
                             String usernameEntered = usernameEditText.getText().toString();
                             String passwordEntered = passwordEditText.getText().toString();
                             if(username.equals(usernameEntered) && password.equals(passwordEntered)) {
-                                //make PUT request to set user as active if username and password match
-                                //JSONObject object = makePUTObject(id, username, emailId, password, true);
-                                JSONObject object = new JSONObject();
-                                object.put("id", id);
-                                object.put("username", username);
-                                object.put("emailId", emailId);
-                                object.put("password", password);
-                                object.put("isActive", true);
-                                //object.put("settings_id", 8);
-                                String url = GET_ACCOUNT + id;
-                                //String url = postmanURL + id;
-                                Log.d("objectb4", object.toString());
-                                makePUTJsonObjReq(url, object);
-                                //Log.d("objectAfter", object.toString());
+                                makePUTJsonObjReq();
                             }else{
                                 Log.d("entered data does not match database", response.toString());
                             }
@@ -212,28 +200,28 @@ public class Login extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 
-    private void makePUTJsonObjReq(String url, JSONObject body) {
+    private void makePUTJsonObjReq() {
+
+        try {
+            object.put("id", id);
+            object.put("username", username);
+            object.put("emailId", emailId);
+            object.put("password", password);
+            object.put("isActive", true);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.PUT,
-                url,
-                body,
+                GET_ACCOUNT + id,
+                object,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Log.d("Request body", body.toString());
-                        Log.d("PUT Volley Response", response.toString());
-//                        try {
-//                            //String jsonResponse = response.getString("message");
-//                            if(response == null){
-//                                Toast.makeText(getApplicationContext(), "Could not set user active.", Toast.LENGTH_LONG).show();
-//                            }else{
-//                                Intent intent = new Intent(Login.this, CharacterCustomization.class);
-//                                startActivity(intent);
-//                            }
-//                        } catch (JSONException e) {
-//                            e.printStackTrace();
-//                            Toast.makeText(getApplicationContext(), "Something went wrong.", Toast.LENGTH_LONG).show();
-//                        }
+                        Log.d("THREE", response.toString());
+                        Intent intent = new Intent(Login.this, CharacterCustomization.class);
+                        startActivity(intent);
                     }
                 },
                 new Response.ErrorListener() {
