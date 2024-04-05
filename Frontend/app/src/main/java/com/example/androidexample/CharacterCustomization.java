@@ -1,9 +1,14 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.User.id;
+import static com.example.androidexample.gameobject.Player.playerIdArray;
+import static com.example.androidexample.gameobject.Player.totalPlayerIds;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -11,12 +16,29 @@ import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class CharacterCustomization extends AppCompatActivity{
 
     private String method;
     private User user;
     private TextView nameText;
     private Button doneBtn;
+    private String url = "";
+    private String classText = "";
+
+    private String userColor = "";
+    private int userColorInt = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,11 +55,27 @@ public class CharacterCustomization extends AppCompatActivity{
         }
 
         //color spinner
-        Spinner spShape = findViewById(R.id.spColor);
+        Spinner spColor = findViewById(R.id.spColor);
         String[] colors = new String[]{"red", "blue", "green"};
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, colors);
-        spShape.setAdapter(adapter);
-        spShape.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spColor.setAdapter(adapter);
+        spColor.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                method = (String) parent.getItemAtPosition(position);
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                method = "red";
+            }
+        });
+
+        //color spinner
+        Spinner spClass = findViewById(R.id.spClass);
+        String[] classSelect = new String[]{"melee", "ranged", "magic"};
+        ArrayAdapter<String> adapterClass = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, classSelect);
+        spClass.setAdapter(adapterClass);
+        spClass.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 method = (String) parent.getItemAtPosition(position);
@@ -53,9 +91,85 @@ public class CharacterCustomization extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 /* when done button is pressed, use intent to switch to Game Mode Select*/
+                classText = spClass.getSelectedItem().toString();
+                userColor = spColor.getSelectedItem().toString();
+                postRequest();
                 Intent intent = new Intent(CharacterCustomization.this, GameModeSelect.class);
                 startActivity(intent);
             }
         });
+    }
+
+
+
+    private void postRequest() {
+
+        url = "http://coms-309-020.class.las.iastate.edu:8080/3/Players";
+
+        if (userColor == "red") {
+            userColorInt = 1;
+        } else if (userColor == "blue") {
+            userColorInt = 2;
+        } else if (userColor == "green") {
+            userColorInt = 3;
+        }
+
+
+        // Convert input to JSONObject
+        JSONObject putBody = new JSONObject();
+        try{
+            putBody.put("color", userColorInt);
+            putBody.put("difficulty", 1);
+            //putBody.put("class", classText);
+            putBody.put("health", 100);
+            putBody.put("isSingleplayer", true);
+            putBody.put("level", 1);
+            putBody.put("save_id", 0);
+            putBody.put("shape", 69);
+            putBody.put("xp", 69);
+            putBody.put("active", true);
+            Log.d("Volley Array", putBody.toString());
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.POST,
+                url,
+                putBody,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        //playerIdArray[totalPlayerIds] = response.toString();
+                        //totalPlayerIds++;
+                        //Log.d("Volley Array", response.toString());
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.d("Volley Array", error.toString());
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
     }
 }

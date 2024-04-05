@@ -8,7 +8,7 @@ import java.io.Serializable;
  * This class holds user data.
  */
 public class User implements Serializable {
-    public final int id;
+    public static int id;
     private Player[] players = new Player[3];
 //    private enum color {
 //        RED,

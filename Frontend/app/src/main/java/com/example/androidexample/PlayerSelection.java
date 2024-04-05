@@ -61,9 +61,9 @@ public class PlayerSelection extends AppCompatActivity{
     private String printString = "";
     private String buttonText;
 
-    private Boolean firstButtonSelected = false;
-    private Boolean secondButtonSelected = false;
-    private Boolean thirdButtonSelected = false;
+    public static Boolean firstButtonSelected = false;
+    public static Boolean secondButtonSelected = false;
+    public static Boolean thirdButtonSelected = false;
 
     private Button firstDeleteButton;
     private Button secondDeleteButton;
