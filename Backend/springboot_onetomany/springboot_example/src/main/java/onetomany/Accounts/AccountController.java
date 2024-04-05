@@ -42,7 +42,8 @@ public class AccountController {
         Account user = AccountRepository.findByUsername(username);
         Account pass = AccountRepository.findByPassword(password);
         if(user.equals(pass) && (user.getUsername() != null)){
-          return "{\"message\":\"" + user.getId() +"\"}";
+            user.setIfActive(true);
+            return "{\"message\":\"" + user.getId() +"\"}";
         }
         
         return failure;
@@ -92,7 +93,7 @@ public class AccountController {
         AccountRepository.findById(id).setUsername(request.getUsername());
         AccountRepository.findById(id).setPassword(request.getPassword());
         AccountRepository.findById(id).setEmailId(request.getEmailId());
-        AccountRepository.findById(id).setSettings(request.getSettings());
+        //AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
         AccountRepository.save(AccountRepository.findById(id));

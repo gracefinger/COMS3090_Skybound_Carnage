@@ -22,8 +22,8 @@ public class Player extends Circle{
     private HealthBar healthBar;
     private int healthPoints;
 
-    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick){
-        super(positionX, positionY, context, ContextCompat.getColor(context, R.color.red), radius);
+    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int Pcolor){
+        super(positionX, positionY, context, ContextCompat.getColor(context, Pcolor), radius);
         this.joystick = joystick;
         this.healthBar = new HealthBar(this, context);
         this.healthPoints = MAX_HEALTH_POINTS;

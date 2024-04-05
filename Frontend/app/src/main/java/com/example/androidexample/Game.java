@@ -53,7 +53,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
-        player = new Player(1000, 500, 30, getContext(), joystick);
+        player = new Player(1000, 500, 30, getContext(), joystick, 3);
         // Initialize enemy
         setFocusable(true);
         // Initialize game display to follow player
