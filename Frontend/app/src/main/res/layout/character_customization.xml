@@ -19,21 +19,12 @@
         android:textSize="25sp">
     </TextView>
 
-    <TextView
-        android:id="@+id/character_name_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="30dp"
-        android:textColor="@color/white"
-        android:textSize="20sp">
-    </TextView>
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="30dp">
+        android:layout_marginTop="20sp">
 
         <TextView
             android:id="@+id/select_shape"
@@ -76,6 +67,36 @@
             android:background="@android:drawable/btn_dropdown"
             android:spinnerMode="dropdown">
         </Spinner>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp">
+
+        <TextView
+            android:id="@+id/select_difficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Select difficulty:"
+            android:textSize="20sp"
+            android:textColor="@color/white">
+        </TextView>
+
+        <Spinner
+            android:id="@+id/spDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="10dp"
+            android:background="@android:drawable/btn_dropdown"
+            android:spinnerMode="dropdown">
+        </Spinner>
+
 
     </LinearLayout>
 

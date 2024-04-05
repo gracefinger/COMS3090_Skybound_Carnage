@@ -36,6 +36,8 @@ public class CharacterCustomization extends AppCompatActivity{
     private Button doneBtn;
     private String url = "";
     private String classText = "";
+    private String userDifficulty = "";
+    private int userDifficultyInt = 0;
 
     private String userColor = "";
     private int userColorInt = 0;
@@ -45,7 +47,7 @@ public class CharacterCustomization extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.character_customization);
 
-        nameText = findViewById(R.id.character_name_text);
+        //nameText = findViewById(R.id.character_name_text);
         doneBtn = findViewById(R.id.doneButton);
 
         Bundle extras = getIntent().getExtras();
@@ -86,6 +88,22 @@ public class CharacterCustomization extends AppCompatActivity{
             }
         });
 
+        //color spinner
+        Spinner spDifficulty = findViewById(R.id.spDifficulty);
+        String[] difficultySelect = new String[]{"easy", "medium", "hard"};
+        ArrayAdapter<String> adapterDifficulty = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, difficultySelect);
+        spDifficulty.setAdapter(adapterDifficulty);
+        spDifficulty.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                method = (String) parent.getItemAtPosition(position);
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                method = "easy";
+            }
+        });
+
         /* click listener on done button pressed */
         doneBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -93,6 +111,7 @@ public class CharacterCustomization extends AppCompatActivity{
                 /* when done button is pressed, use intent to switch to Game Mode Select*/
                 classText = spClass.getSelectedItem().toString();
                 userColor = spColor.getSelectedItem().toString();
+                userDifficulty = spDifficulty.getSelectedItem().toString();
                 postRequest();
                 Intent intent = new Intent(CharacterCustomization.this, GameModeSelect.class);
                 startActivity(intent);
@@ -106,25 +125,37 @@ public class CharacterCustomization extends AppCompatActivity{
 
         url = "http://coms-309-020.class.las.iastate.edu:8080/3/Players";
 
-        if (userColor == "red") {
+        if (userColor.equals("red")) {
             userColorInt = 1;
-        } else if (userColor == "blue") {
+        } else if (userColor.equals("blue")) {
             userColorInt = 2;
-        } else if (userColor == "green") {
+        } else if (userColor.equals("green")) {
             userColorInt = 3;
         }
+
+        Log.d("user diff", userDifficulty);
+
+        if (userDifficulty.equals("easy")) {
+            userDifficultyInt = 1;
+        } else if (userDifficulty.equals("medium")) {
+            userDifficultyInt = 2;
+        } else if (userDifficulty.equals("hard")) {
+            userDifficultyInt = 3;
+        }
+
+
 
 
         // Convert input to JSONObject
         JSONObject putBody = new JSONObject();
         try{
             putBody.put("color", userColorInt);
-            putBody.put("difficulty", 1);
+            putBody.put("difficulty", userDifficultyInt);
             //putBody.put("class", classText);
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
-            putBody.put("save_id", 0);
+            putBody.put("saveId", 1);
             putBody.put("shape", 69);
             putBody.put("xp", 69);
             putBody.put("active", true);
