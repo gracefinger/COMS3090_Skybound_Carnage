@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.CharacterCustomization.userColorGlobal;
+
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -53,7 +55,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
-        player = new Player(1000, 500, 30, getContext(), joystick, 3);
+        player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         // Initialize enemy
         setFocusable(true);
         // Initialize game display to follow player

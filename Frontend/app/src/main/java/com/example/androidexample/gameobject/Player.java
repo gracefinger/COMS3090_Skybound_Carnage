@@ -2,15 +2,29 @@ package com.example.androidexample.gameobject;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.GameDisplay;
 import com.example.androidexample.GameLoop;
+import com.example.androidexample.VolleySingleton;
 import com.example.androidexample.gamepanel.HealthBar;
 import com.example.androidexample.gamepanel.Joystick;
 import com.example.androidexample.R;
 import com.example.androidexample.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
 
 //Main player, extends Circle, which extends GameObject
 public class Player extends Circle{
@@ -21,12 +35,19 @@ public class Player extends Circle{
     private final Joystick joystick;
     private HealthBar healthBar;
     private int healthPoints;
+    private String url;
 
-    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int Pcolor){
-        super(positionX, positionY, context, ContextCompat.getColor(context, Pcolor), radius);
+
+    public static String[] playerIdArray = new String[3];
+    public static int totalPlayerIds = 1;
+
+    private String userColor;
+    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int pColor){
+        super(positionX, positionY, context, ContextCompat.getColor(context, pColor), radius);
         this.joystick = joystick;
         this.healthBar = new HealthBar(this, context);
         this.healthPoints = MAX_HEALTH_POINTS;
+        //this.userColor = userColor;
     }
 
 
@@ -60,5 +81,54 @@ public class Player extends Circle{
 
     public void setHealthPoints(int healthPoints) {
         this.healthPoints = healthPoints;
+    }
+
+
+    private void getRequest() {
+        url = "http://coms-309-020.class.las.iastate.edu:8080/Players" + totalPlayerIds;
+
+        // Request a string response from the provided URL.
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        JSONObject JObject;
+                        //firstKillsText.setText(response);
+                        try {
+                            JObject = new JSONObject(response);
+                            //firstKillsText.setText(response);
+                            userColor = JObject.getString("color");
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+
+                    }
+                }){
+
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+       // VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
     }
 }

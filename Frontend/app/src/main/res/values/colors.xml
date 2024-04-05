@@ -8,5 +8,6 @@
     <color name="magenta">#75117A</color>
     <color name="red">#F21A11</color>
     <color name="orange">#AF7300</color>
+    <color name="blue">#0000FF</color>
     <color name="gameover">#710901</color>
 </resources>
