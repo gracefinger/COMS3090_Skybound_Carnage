@@ -19,10 +19,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import onetomany.Accounts.*;
-import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Component;
 
 @ServerEndpoint("/chat/{id}/{lobbyCode}")
-@Controller
+@Component
 public class PrivateLobby {
     // Repositories for account and message data
     private static AccountRepository AccRepo;
@@ -39,7 +39,7 @@ public class PrivateLobby {
     private static Random random = new Random();
 
     // Logger for logging events
-    private final Logger logger = LoggerFactory.getLogger(ChatSocket.class);
+    private final Logger logger = LoggerFactory.getLogger(PrivateLobby.class);
 
     // Autowired setters for repositories
     @Autowired
@@ -54,45 +54,30 @@ public class PrivateLobby {
 
     // Method called when a new WebSocket connection is opened
     @OnOpen
-    public void onOpen(Session session, @PathParam("id") int id) throws IOException {
-        // Get the username associated with the provided ID
+    public void onOpen(Session session, @PathParam("id") int id, @PathParam("lobbyCode") String lobbyCode) throws IOException {
         String username = AccRepo.findById(id).getUsername();
         logger.info("[onOpen] " + username);
 
-        // Check if the username already exists
         if (usernameSessionMap.containsKey(username)) {
             session.getBasicRemote().sendText("Username already exists");
             session.close();
         } else {
-            // Add the session and username to the maps
             sessionUsernameMap.put(session, username);
             usernameSessionMap.put(username, session);
 
-            // Generate a random three-digit lobby code
-            String lobbyCode = String.format("%03d", random.nextInt(1000));
-
-            // Check if the lobby code is valid
-            if (lobbyCode == null || lobbyCode.length() != 3 || !lobbyCode.matches("\\d{3}")) {
+            if (lobbySessionMap.containsKey(lobbyCode)) {
+                lobbySessionMap.get(lobbyCode).add(session);
+                session.getBasicRemote().sendText("Joined Lobby Code: " + lobbyCode);
+            } else {
                 session.getBasicRemote().sendText("Invalid lobby code");
                 session.close();
                 return;
             }
 
-            // Add the session to the lobby
-            if (!lobbySessionMap.containsKey(lobbyCode)) {
-                lobbySessionMap.put(lobbyCode, new HashSet<>());
-            }
-            lobbySessionMap.get(lobbyCode).add(session);
-
-            // Send the lobby code to the client
-            session.getBasicRemote().sendText("Lobby Code: " + lobbyCode);
-
-            // Send the chat history to the user and broadcast their join message
             sendMessageToPArticularUser(username, getChatHistory());
             broadcast("User: " + username + " has Joined the Chat", lobbyCode);
         }
     }
-
 
     // Method called when a message is received from a client
     @OnMessage
@@ -104,7 +89,7 @@ public class PrivateLobby {
         // Check if the message is a direct message
         if (message.startsWith("@")) {
             // Split the message into words
-            String[] split_msg =  message.split("\\s+");
+            String[] split_msg = message.split("\\s+");
             StringBuilder actualMessageBuilder = new StringBuilder();
             for (int i = 1; i < split_msg.length; i++) {
                 actualMessageBuilder.append(split_msg[i]).append(" ");
@@ -154,7 +139,6 @@ public class PrivateLobby {
         }
     }
 
-
     // Method called when an error occurs
     @OnError
     public void onError(Session session, Throwable throwable) {
@@ -197,3 +181,4 @@ public class PrivateLobby {
         return sb.toString();
     }
 }
+
