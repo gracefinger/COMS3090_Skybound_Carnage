@@ -4,8 +4,12 @@ import static com.example.androidexample.User.id;
 import static com.example.androidexample.gameobject.Player.playerIdArray;
 import static com.example.androidexample.gameobject.Player.totalPlayerIds;
 
-import androidx.appcompat.app.AppCompatActivity;
+import static java.security.AccessController.getContext;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -41,6 +45,7 @@ public class CharacterCustomization extends AppCompatActivity{
 
     private String userColor = "";
     private int userColorInt = 0;
+    public static int userColorGlobal = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,7 +63,7 @@ public class CharacterCustomization extends AppCompatActivity{
 
         //color spinner
         Spinner spColor = findViewById(R.id.spColor);
-        String[] colors = new String[]{"red", "blue", "green"};
+        String[] colors = new String[]{"red", "magenta", "blue"};
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, colors);
         spColor.setAdapter(adapter);
         spColor.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -127,10 +132,13 @@ public class CharacterCustomization extends AppCompatActivity{
 
         if (userColor.equals("red")) {
             userColorInt = 1;
-        } else if (userColor.equals("blue")) {
+            userColorGlobal =  R.color.red;
+        } else if (userColor.equals("magenta")) {
             userColorInt = 2;
-        } else if (userColor.equals("green")) {
+            userColorGlobal = R.color.magenta;
+        } else if (userColor.equals("blue")) {
             userColorInt = 3;
+            userColorGlobal = R.color.blue;
         }
 
         Log.d("user diff", userDifficulty);
@@ -155,7 +163,7 @@ public class CharacterCustomization extends AppCompatActivity{
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
-            putBody.put("saveId", 1);
+            putBody.put("saveId", 2);
             putBody.put("shape", 69);
             putBody.put("xp", 69);
             putBody.put("active", true);

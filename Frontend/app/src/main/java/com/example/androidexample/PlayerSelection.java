@@ -163,7 +163,6 @@ public class PlayerSelection extends AppCompatActivity{
                 firstDeleteButtonPressed = true;
                 buttonText = firstDeleteButton.getText().toString();
                 buttonTextHelper(buttonText);
-                int i = 0;
                 userDataGetRequest();
                 recreate();
             }
@@ -278,6 +277,7 @@ public class PlayerSelection extends AppCompatActivity{
                                         thirdFloorsText.setText(printString);
                                         stringClearer();
                                     } else if (stringIterator == 3) {
+                                        //playerIdArray[] = textBoxString;
                                         thirdUserId = textBoxString;
                                         thirdUserId = thirdUserId.replace(";", "");
                                         stringClearer();
