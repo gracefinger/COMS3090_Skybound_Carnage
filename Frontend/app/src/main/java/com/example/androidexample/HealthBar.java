@@ -6,6 +6,8 @@ import android.graphics.Paint;
 
 import androidx.core.content.ContextCompat;
 
+import com.example.androidexample.gameobject.Player;
+
 public class HealthBar {
 
     private Player player;

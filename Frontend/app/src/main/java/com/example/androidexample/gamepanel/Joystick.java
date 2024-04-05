@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.gamepanel;
 
 import android.graphics.Canvas;
 import android.graphics.Color;

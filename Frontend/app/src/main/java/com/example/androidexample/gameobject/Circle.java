@@ -1,10 +1,10 @@
-package com.example.androidexample;
+package com.example.androidexample.gameobject;
 
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 
-import androidx.core.content.ContextCompat;
+import com.example.androidexample.GameDisplay;
 
 //Circle is an abstract class that implements a draw method from GameObject for drawing the object as a circle
 public abstract class Circle extends GameObject{
@@ -30,8 +30,8 @@ public abstract class Circle extends GameObject{
         return radius;
     }
 
-    public void draw(Canvas canvas) {
-        canvas.drawCircle((float)positionX, (float)positionY, (float)radius, paint);
+    public void draw(Canvas canvas, GameDisplay gameDisplay) {
+        canvas.drawCircle((float) gameDisplay.gameToDisplayCoordinatesX(positionX), (float) gameDisplay.gameToDisplayCoordinatesY(positionY), (float)radius, paint);
     }
 
 }

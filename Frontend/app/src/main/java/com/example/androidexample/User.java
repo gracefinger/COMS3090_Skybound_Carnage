@@ -1,6 +1,6 @@
 package com.example.androidexample;
 
-import android.os.Parcelable;
+import com.example.androidexample.gameobject.Player;
 
 import java.io.Serializable;
 
