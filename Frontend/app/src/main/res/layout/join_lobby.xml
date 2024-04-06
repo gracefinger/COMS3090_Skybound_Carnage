@@ -26,16 +26,27 @@
         android:layout_marginLeft="10dp">
 
         <TextView
-            android:id="@+id/AvailableGames"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Available Games..."
+            android:text="Available Public Games:"
             android:layout_marginTop="10dp"
             android:textColor="@color/white"
             android:layout_gravity="center"
-            android:layout_marginLeft="210dp"
-            android:textSize="30sp">
+            android:layout_marginLeft="20dp"
+            android:textSize="20sp">
+        </TextView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Enter Private Lobby Code:"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"
+            android:layout_marginLeft="150dp"
+            android:textSize="20sp">
         </TextView>
 
     </LinearLayout>
@@ -55,11 +66,29 @@
             android:layout_marginTop="10dp"
             android:textColor="@color/black"
             android:layout_gravity="center"
-            android:layout_marginLeft="180dp"
+            android:layout_marginLeft="20dp"
             android:textSize="15sp">
         </TextView>
 
+        <EditText
+            android:id="@+id/private_code_editTxt"
+            android:layout_marginTop="35dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="65dp"
+            android:hint="Private Lobby Code"
+            android:minHeight="48dp">
+        </EditText>
 
+        <Button
+            android:id="@+id/join_private_lobby_btn"
+            android:layout_marginTop="35dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/black"
+            android:text="Join"
+            android:textSize="20sp">
+        </Button>
 
     </LinearLayout>
 

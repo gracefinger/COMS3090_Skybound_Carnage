@@ -18,6 +18,9 @@ import org.w3c.dom.Text;
 public class JoinLobby extends AppCompatActivity{
     private Button backButton;
     public static Boolean fromJoin; //for keeping track in Lobby class whether the user came from the create lobby or join lobby file
+    private Button joinBtn;
+    int code;
+    private EditText codeEdtxt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +28,13 @@ public class JoinLobby extends AppCompatActivity{
         setContentView(R.layout.join_lobby);
 
         backButton = findViewById(R.id.backBtn);
+        joinBtn = findViewById(R.id.join_private_lobby_btn);
+        codeEdtxt = findViewById(R.id.private_code_editTxt);
+
+        Bundle extras = getIntent().getExtras();
+        if(extras != null) {
+            code = extras.getInt("LOBBY_CODE");
+        }
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -32,6 +42,18 @@ public class JoinLobby extends AppCompatActivity{
                 fromJoin = true;
                 Intent intent = new Intent(JoinLobby.this, JoinOrCreateLobby.class);
                 startActivity(intent);
+            }
+        });
+
+        joinBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(codeEdtxt.getText().toString().equals(String.valueOf(code))){
+                    Intent intent = new Intent(JoinLobby.this, Lobby.class);
+                    startActivity(intent);
+                }else{
+                    Toast.makeText(getApplicationContext(), "Invalid lobby code.", Toast.LENGTH_LONG).show();
+                }
             }
         });
 

@@ -49,8 +49,8 @@ public class CreateLobby extends AppCompatActivity{
     private int code;
     private TextView privateCodeText, lobbyCodeText;
 
-    //private String url = "ws://coms-309-020.class.las.iastate.edu:8080/getLobby";
-    private String url = "ws://10.0.2.2:8080/getLobby";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/getLobby";
+    //private String url = "ws://10.0.2.2:8080/getLobby";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -142,7 +142,9 @@ public class CreateLobby extends AppCompatActivity{
             public void onClick(View v) {
                 fromCreate = true;
                 Intent intent = new Intent(CreateLobby.this, JoinLobby.class);
-                intent.putExtra("LOBBY_CODE", code);
+                if(!isPublic) {
+                    intent.putExtra("LOBBY_CODE", code);
+                }
                 startActivity(intent);
             }
         });
@@ -151,7 +153,14 @@ public class CreateLobby extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 if(!isPublic) {
-                    getCodeRequest();
+                    //getCodeRequest();
+
+                    //hard-coded for testing
+                    code = 1234;
+                    privateCodeText.setVisibility(View.VISIBLE);
+                    lobbyCodeText.setText(String.valueOf(code));
+                    lobbyCodeText.setVisibility(View.VISIBLE);
+                    playButton.setVisibility(View.VISIBLE);
                 }else{
                     //TODO: public lobby
                 }

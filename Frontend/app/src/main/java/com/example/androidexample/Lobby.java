@@ -27,7 +27,6 @@ public class Lobby extends AppCompatActivity{
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 if (fromJoin) {
                     Intent intent = new Intent(Lobby.this, JoinLobby.class);
                     startActivity(intent);
