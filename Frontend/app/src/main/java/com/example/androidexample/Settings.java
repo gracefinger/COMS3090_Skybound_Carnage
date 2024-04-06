@@ -131,6 +131,7 @@ public class Settings extends AppCompatActivity {
             public void onClick(View v) {
                 //when back button is pressed, use intent to switch to Home screen
                 Intent intent = new Intent(Settings.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", true);
                 startActivity(intent);  // go to SignupActivity
             }
         });

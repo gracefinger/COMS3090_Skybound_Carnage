@@ -43,6 +43,8 @@ public class Login extends AppCompatActivity {
     private String password;
     private boolean isActive;
 
+    private boolean isLoggedIn = false;
+
     private JSONObject object = new JSONObject();
 
     @Override
@@ -113,7 +115,9 @@ public class Login extends AppCompatActivity {
                                 //String url = postmanURL + jsonResponse;
 //                                String url = GET_ACCOUNT + jsonResponse;
 //                                makeDataGETRequest(url);
-                                Intent intent = new Intent(Login.this, CharacterCustomization.class);
+                                isLoggedIn = true;
+                                Intent intent = new Intent(Login.this, Home.class);
+                                intent.putExtra("IS_LOGGED_IN", isLoggedIn);
                                 startActivity(intent);
                             }
                         } catch (JSONException e) {
