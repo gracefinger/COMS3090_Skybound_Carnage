@@ -21,6 +21,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import onetomany.Accounts.*;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @ServerEndpoint("/chat/{id}/{lobbyCode}")
 @Component
@@ -55,6 +57,18 @@ public class PrivateLobby {
     @Autowired
     public void setLobbyRepository(LobbyRepository repo) {
         lobbyRepository = repo;
+    }
+    @Autowired
+    private Lobby lobbyCodeService;
+
+    // Existing WebSocket methods...
+
+    @GetMapping("/getLobby")
+    public String generateLobbyCode() {
+        // Generate a new lobby code
+        String lobbyCode = lobbyCodeService.generateLobbyCode();
+        // Return the lobby code
+        return "Generated Lobby Code: " + lobbyCode;
     }
 
     // Method called when a new WebSocket connection is opened
@@ -187,5 +201,7 @@ public class PrivateLobby {
         }
         return sb.toString();
     }
+
+
 }
 

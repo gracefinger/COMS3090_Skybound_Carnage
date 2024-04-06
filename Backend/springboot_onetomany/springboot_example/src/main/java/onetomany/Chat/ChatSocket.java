@@ -5,8 +5,11 @@ import onetomany.Chat.Message;
 import onetomany.Chat.MessageRepository;
 import onetomany.Chat.Lobby;
 import onetomany.Chat.LobbyRepository;
+import onetomany.Players.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import javax.websocket.*;
 import javax.websocket.server.PathParam;
@@ -48,6 +51,18 @@ public class ChatSocket {
     @Autowired
     public void setLobbyRepository (LobbyRepository repo){
         lobbyRepository =repo;
+    }
+    @Autowired
+    private Lobby lobbyCodeService;
+
+    // Existing WebSocket methods...
+
+    @GetMapping("/getLobby")
+    public String generateLobbyCode() {
+        // Generate a new lobby code
+        String lobbyCode = lobbyCodeService.generateLobbyCode();
+        // Return the lobby code
+        return "Generated Lobby Code: " + lobbyCode;
     }
 
     @OnOpen
@@ -174,7 +189,4 @@ public class ChatSocket {
         return sb.toString();
     }
 
-    private String generateLobbyCode() {
-        return String.format("%03d", (int) (Math.random() * 1000));
-    }
 }

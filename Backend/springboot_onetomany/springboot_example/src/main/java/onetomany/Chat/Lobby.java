@@ -10,6 +10,7 @@ import java.util.List;
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 @Entity
 public class Lobby {
@@ -69,6 +70,11 @@ public class Lobby {
     public void removePlayer(Player player) {
         players.remove(player);
         player.setLobby(null);
+    }
+    private static final Random random = new Random();
+
+    public String generateLobbyCode() {
+        return String.format("%03d", random.nextInt(1000));
     }
 }
 
