@@ -28,6 +28,7 @@
 
         <Button
             android:id="@+id/backButton"
+            android:backgroundTint="@color/black"
             android:layout_width="wrap_content"
             android:layout_height="50sp"
             android:text="Back"
@@ -54,6 +55,7 @@
             android:id="@+id/connectButton"
             android:layout_width="wrap_content"
             android:layout_height="50sp"
+            android:backgroundTint="@color/black"
             android:text="Connect" />
 
         <EditText
@@ -68,6 +70,7 @@
             android:id="@+id/sendButton"
             android:layout_width="wrap_content"
             android:layout_height="50sp"
+            android:backgroundTint="@color/black"
             android:text="Send" />
 
 
@@ -87,6 +90,7 @@
             android:layout_width="wrap_content"
             android:layout_height="50sp"
             android:layout_marginLeft="30sp"
+            android:backgroundTint="@color/black"
             android:text="Mute" />
 
         <Button
@@ -95,6 +99,7 @@
             android:layout_height="50sp"
             android:layout_marginLeft="30sp"
             android:text="Unmute"
+            android:backgroundTint="@color/black"
             android:textSize="11sp"/>
 
         <Button
@@ -102,6 +107,7 @@
             android:layout_width="90sp"
             android:layout_height="50sp"
             android:layout_marginLeft="30sp"
+            android:backgroundTint="@color/black"
             android:text="Apply"
             android:textSize="11sp"/>
 

@@ -23,8 +23,7 @@
         android:layout_width="500dp"
         android:layout_height="50dp"
         android:layout_marginTop="20dp"
-        android:layout_marginLeft="10dp"
-        >
+        android:layout_marginLeft="10dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -46,16 +45,13 @@
             android:layout_marginRight="10dp"
             android:background="@android:drawable/btn_dropdown"
             android:spinnerMode="dropdown"/>
-
-
-
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="500dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
         android:layout_marginTop="20dp"
-        android:layout_marginLeft="50dp">
+        android:layout_marginLeft="10dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -78,14 +74,28 @@
             android:background="@android:drawable/btn_dropdown"
             android:spinnerMode="dropdown"/>
 
+        <TextView
+            android:id="@+id/private_code_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:text="Private Lobby Code: ">
+        </TextView>
+
+        <TextView
+            android:id="@+id/lobbyCode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white">
+        </TextView>
+
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="500dp"
         android:layout_height="50dp"
         android:layout_marginTop="20dp"
-        android:layout_marginLeft="20dp"
-        >
+        android:layout_marginLeft="10dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -103,16 +113,11 @@
             android:id="@+id/spMethodTimeLimit"
             android:layout_width="150sp"
             android:layout_height="50sp"
-            android:layout_marginLeft="45sp"
+            android:layout_marginLeft="61dp"
             android:layout_marginRight="10dp"
             android:background="@android:drawable/btn_dropdown"
             android:spinnerMode="dropdown"/>
-
-
-
     </LinearLayout>
-
-
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -121,19 +126,28 @@
         android:layout_gravity="center">
 
         <Button
-            android:id="@+id/playBtn"
+            android:id="@+id/backBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Play"
+            android:text="Back to Game-Mode Select"
             android:layout_marginRight="10dp"
             android:backgroundTint="@color/black">
         </Button>
 
         <Button
-            android:id="@+id/backBtn"
+            android:id="@+id/generate_code"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Back to Game-Mode Select"
+            android:backgroundTint="@color/black"
+            android:text="Generate code"
+            android:layout_marginRight="20dp">
+        </Button>
+
+        <Button
+            android:id="@+id/playBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Play"
             android:layout_marginRight="10dp"
             android:backgroundTint="@color/black">
         </Button>
