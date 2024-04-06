@@ -33,7 +33,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     private com.example.androidexample.Game game;
     public static int messageResponseCounter = 0;
 
-    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/3";
+    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/2";
     private String messageEcho = "";
     private boolean hasUser = false;
     private boolean xVelocityDone = false;
@@ -61,37 +61,37 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     }
 
     @Override
-    protected void onStart(){
-        Log.d("MainActivity.java","onStart()");
+    protected void onStart() {
+        Log.d("MainActivity.java", "onStart()");
         super.onStart();
 
     }
 
     @Override
-    protected void onResume(){
-        Log.d("MainActivity.java","onResume()");
+    protected void onResume() {
+        Log.d("MainActivity.java", "onResume()");
         super.onResume();
 
     }
 
     @Override
-    protected void onPause(){
-        Log.d("MainActivity.java","onPause()");
+    protected void onPause() {
+        Log.d("MainActivity.java", "onPause()");
         game.pause();
         super.onPause();
 
     }
 
     @Override
-    protected void onStop(){
-        Log.d("MainActivity.java","onStop()");
+    protected void onStop() {
+        Log.d("MainActivity.java", "onStop()");
         super.onStop();
 
     }
 
     @Override
-    protected void onDestroy(){
-        Log.d("MainActivity.java","onDestroy()");
+    protected void onDestroy() {
+        Log.d("MainActivity.java", "onDestroy()");
         super.onDestroy();
 
     }
@@ -107,64 +107,66 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     public void onWebSocketMessage(String message) {
 
         boolean usernameDone = false;
+        xVelocityDone = false;
 
-        if (allyArrayList.contains(username)) {
-            usernameExists = true;
-        } else {
-            usernameExists = false;
-        }
 
         String usernameTextString = "";
         String colorTextString = "";
         String yVelocityString = "";
         String colorString = "";
+        int i = 0;
 
-        for (int i = 0; i < message.length(); i++) {
-            if (message.charAt(i) == ':' && !usernameDone) {
+        for ( i = 0; i < message.length(); i++) {
+            if (message.charAt(i) == ':') {break;}
+                usernameTextString += message.charAt(i);
                 username = usernameTextString;
                 Log.d("Username", username);
-                i++;
-                usernameDone = true;
-            }
-            usernameTextString += message.charAt(i);
-
-            if (usernameDone && usernameExists) {
-                colorTextString += message.charAt(i);
-                if (message.charAt(i) == ':' && !xVelocityDone) {
-                    allyXVelocity = colorTextString;
-                    Log.d("X velo", allyXVelocity);
-                    i++;
-                    xVelocityDone = true;
-                }
-            }
-
-            if (usernameDone && xVelocityDone && usernameExists) {
-                yVelocityString += message.charAt(i);
-            }
-
-            if (usernameDone && !usernameExists) {
-                colorString += message.charAt(i);
-            }
 
         }
 
-        allyYVelocity = yVelocityString;
-        Log.d("Y velo", allyYVelocity);
+            if (allyArrayList.contains(username)) {
+                usernameExists = true;
+            } else {
+                usernameExists = false;
+            }
+    if(usernameExists) {
+        for (i = i + 1; i < message.length(); i++) {
+            if (message.charAt(i) == ':') {break;}
+                colorTextString += message.charAt(i);
+                allyXVelocity = colorTextString;
+                Log.d("XVelo", allyXVelocity);
+
+        }
+
+        for (i = i + 1; i < message.length(); i++) {
+            if (message.charAt(i) == ':') {break;}
+                yVelocityString += message.charAt(i);
+                allyYVelocity = yVelocityString;
+                Log.d("yVelo", allyYVelocity);
+
+        }
+    }else{
+        for (i = i + 1; i < message.length(); i++) {
+                colorString += message.charAt(i);
+                Log.d("COLOUR", colorString);
+    }
+
+
+
+        }
 
         double xVelDouble = Double.parseDouble(allyXVelocity);
         double yVelDouble = Double.parseDouble(allyYVelocity);
 
 
-
         runOnUiThread(() -> {
             //messageResponseCounter++;
             //username:message //color
-
-            if (allyArrayList.contains(username)) {
-                for (int i = 0; i < allyArrayList.size(); i++) {
-                    if (allyArrayList.get(i).allyUsername.equals(username)) {
-                        allyArrayList.get(i).setXVelocity(xVelDouble);
-                        allyArrayList.get(i).setXVelocity(yVelDouble);
+            if (usernameExists) {
+                for (int j = 0; j < allyArrayList.size(); j++) {
+                    if (allyArrayList.get(j).allyUsername.equals(username)) {
+                        allyArrayList.get(j).setXVelocity(xVelDouble);
+                        allyArrayList.get(j).setYVelocity(yVelDouble);
                     }
                 }
             } else {
@@ -193,4 +195,5 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
 
     @Override
     public void onWebSocketError(Exception ex) {//Log.d(ex.toString());}
+    }
 }
