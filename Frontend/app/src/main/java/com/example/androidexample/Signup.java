@@ -209,7 +209,8 @@ public class Signup extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "POST Volley Error", Toast.LENGTH_LONG).show();
+                        //Toast.makeText(getApplicationContext(), "POST Volley Error", Toast.LENGTH_LONG).show();
+                        loginButton.setVisibility(View.VISIBLE);
                     }
                 }
         ) {
