@@ -27,6 +27,8 @@ public class Home extends AppCompatActivity {
     //private Button adminButton;//define leaderboard button variable
     private Button leaderboardButton;
     //private Button lobChatButton;
+    private Button playBtn;
+    private boolean isLoggedIn = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,15 +40,24 @@ public class Home extends AppCompatActivity {
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Home XML
         settingsButton = findViewById(R.id.main_settings_btn);      // link to settings button in the Home XML
         leaderboardButton = findViewById(R.id.main_leaderboard_btn);// link to leaderboard button in the Home XML
+        playBtn = findViewById(R.id.HomePlayBtn);
         //lobChatButton = findViewById(R.id.lobChatButton);
 
-
+        Bundle extras = getIntent().getExtras();
+        if(extras != null) {
+            isLoggedIn = extras.getBoolean("IS_LOGGED_IN");
+            if(isLoggedIn){
+                loginButton.setVisibility(View.INVISIBLE);
+                signupButton.setVisibility(View.INVISIBLE);
+                playBtn.setVisibility(View.VISIBLE);
+                leaderboardButton.setVisibility(View.VISIBLE);
+                settingsButton.setVisibility(View.VISIBLE);
+            }
+        }
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                /* when login button is pressed, use intent to switch to Login Activity */
                 Intent intent = new Intent(Home.this, Login.class);
                 startActivity(intent);
             }
@@ -55,8 +66,6 @@ public class Home extends AppCompatActivity {
         signupButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                /* when signup button is pressed, use intent to switch to Signup Activity */
                 Intent intent = new Intent(Home.this, Signup.class);
                 startActivity(intent);
             }
@@ -65,7 +74,6 @@ public class Home extends AppCompatActivity {
         settingsButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 Intent intent = new Intent(Home.this, Settings.class);
                 startActivity(intent);
             }
@@ -74,8 +82,15 @@ public class Home extends AppCompatActivity {
         leaderboardButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when leaderboard button is pressed, use intent to switch to leaderboard Activity */
-                Intent intent = new Intent(Home.this, MultiPlayerGameplay.class);
+                Intent intent = new Intent(Home.this, Leaderboard.class);
+                startActivity(intent);
+            }
+        });
+
+        playBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Home.this, PlayerSelection.class);
                 startActivity(intent);
             }
         });

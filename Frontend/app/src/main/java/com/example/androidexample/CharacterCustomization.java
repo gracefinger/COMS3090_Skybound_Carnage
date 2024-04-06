@@ -60,8 +60,7 @@ public class CharacterCustomization extends AppCompatActivity{
             user = (User)extras.getSerializable("USER"); //user comes from Login
             nameText.setText(user.getUsername());
         }
-
-        //color spinner
+        
         Spinner spColor = findViewById(R.id.spColor);
         String[] colors = new String[]{"red", "magenta", "blue"};
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, colors);

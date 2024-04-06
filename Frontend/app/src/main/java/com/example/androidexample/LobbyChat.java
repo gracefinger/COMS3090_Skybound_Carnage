@@ -91,29 +91,6 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
             }
         });
 
-        /*
-        connectButton.setOnClickListener(new View.OnClickListener() {
-            String serverUrl = base_URL + username.getText().toString();
-
-            // Establish WebSocket connection and set listener
-            WebSocketManager.getInstance().connectWebSocket(serverUrl);
-            WebSocketManager.getInstance().setWebSocketListener(MainActivity.this);
-            @Override
-            public void onClick(View v) {
-                //Will go to gameplay eventually, nowhere for now
-            }
-        }); */
-
-        /*
-        sendButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Intent intent = new Intent(Lobby.this, LobbyChat.class);
-                startActivity(intent);
-            }
-        });*/
-
     }
 
     @Override

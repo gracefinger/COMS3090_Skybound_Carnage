@@ -124,8 +124,8 @@ public class PlayerSelection extends AppCompatActivity{
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(PlayerSelection.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", true);
                 startActivity(intent);
             }
         });
