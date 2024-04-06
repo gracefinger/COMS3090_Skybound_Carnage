@@ -12,6 +12,7 @@ import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
 
+import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
 import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.Enemy;
@@ -28,6 +29,7 @@ import java.util.List;
 
 public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Player player;
+    private final Ally ally;
     private final Joystick joystick;
     private final Performance performance;
     private GameLoop gameLoop;
@@ -59,6 +61,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Initialize enemy
         setFocusable(true);
         // Initialize Allies
+        //ally = new Ally(1000, 500, 30, getContext(), joystick, )
         // Here we need to call to wherever the Lobby id was given and connect to /Multi/{id}/{session} or lobbyid
         // We then send a single message with OUR COLOR SETTING
         // We then take every response and add the usernames into an array and for each element in the array non-null

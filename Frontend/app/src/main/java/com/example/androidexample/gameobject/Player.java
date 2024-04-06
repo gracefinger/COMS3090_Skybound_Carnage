@@ -14,20 +14,28 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.GameDisplay;
 import com.example.androidexample.GameLoop;
+import com.example.androidexample.LobbyChat;
 import com.example.androidexample.VolleySingleton;
+import com.example.androidexample.WebSocketListener;
+import com.example.androidexample.WebSocketManager;
 import com.example.androidexample.gamepanel.HealthBar;
 import com.example.androidexample.gamepanel.Joystick;
 import com.example.androidexample.R;
 import com.example.androidexample.Utils;
 
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.java_websocket.client.WebSocketClient;
+
+import java.net.URI;
+
 //Main player, extends Circle, which extends GameObject
-public class Player extends Circle{
+public class Player extends Circle implements WebSocketListener {
     public static final int MAX_HEALTH_POINTS = 20;
     private static final double SPEED_PIXELS_PER_SECOND = 40.0;
     //WILL HAVE TO ACCOUNT FOR PLAYER MOVEMENT SPEED VARIABLE
@@ -63,6 +71,11 @@ public class Player extends Circle{
 
         //WE NEED TO BROADCAST ON THE WEBSOCKET OUR VELOCITY X AND VELOCITY Y
         //SO THAT OTHER PLAYERS CAN GET THEM
+        String serverUrl = base_URL + username.getText().toString();
+
+        // Establish WebSocket connection and set listener
+        WebSocketManager.getInstance().connectWebSocket(serverUrl);
+        WebSocketManager.getInstance().setWebSocketListener(Player.this);
 
         //Update direction
         if (velocityX != 0 || velocityY != 0){
@@ -134,4 +147,44 @@ public class Player extends Circle{
         // Adding request to request queue
        // VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
     }
+
+
+
+
+
+
+
+
+    @Override
+    public void onWebSocketMessage(String message) {
+        /**
+         * In Android, all UI-related operations must be performed on the main UI thread
+         * to ensure smooth and responsive user interfaces. The 'runOnUiThread' method
+         * is used to post a runnable to the UI thread's message queue, allowing UI updates
+         * to occur safely from a background or non-UI thread.
+         */
+        runOnUiThread(() -> {
+            if(isMuted == false) {
+                String s = msgTv.getText().toString();
+                msgTv.setText(s + "\n"+message);
+            }
+        });
+    }
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+        String closedBy = remote ? "server" : "local";
+        runOnUiThread(() -> {
+            String s = msgTv.getText().toString();
+            msgTv.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
+        });
+    }
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+        msgTv.setText("Salutations!");
+    }
+
+    @Override
+    public void onWebSocketError(Exception ex) {}
 }
