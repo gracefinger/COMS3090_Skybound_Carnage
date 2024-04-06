@@ -52,6 +52,18 @@ public class ChatSocket {
     public void setLobbyRepository (LobbyRepository repo){
         lobbyRepository =repo;
     }
+    @Autowired
+    private Lobby lobbyCodeService;
+
+    // Existing WebSocket methods...
+
+    @GetMapping("/getLobby")
+    public String generateLobbyCode() {
+        // Generate a new lobby code
+        String lobbyCode = lobbyCodeService.generateLobbyCode();
+        // Return the lobby code
+        return "Generated Lobby Code: " + lobbyCode;
+    }
 
     @OnOpen
     public void onOpen(Session session, @PathParam("id") int id) throws IOException {
@@ -177,11 +189,4 @@ public class ChatSocket {
         return sb.toString();
     }
 
-    private String generateLobbyCode() {
-        return String.format("%03d", (int) (Math.random() * 1000));
-    }
-    @GetMapping("/chat/{id}/{lobbyCode}")
-    public Lobby getLobbyByCode(@PathVariable String lobbyCode) {
-        return lobbyRepository.findByLobbyCode(lobbyCode);
-    }
 }
