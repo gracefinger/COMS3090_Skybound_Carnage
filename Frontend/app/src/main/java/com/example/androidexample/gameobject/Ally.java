@@ -15,7 +15,7 @@ public class Ally extends Circle{
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
 
     public Ally(double positionX, double positionY, Context context, double radius, String allyUsername) {
-        super(positionX, positionY, context, ContextCompat.getColor(context, R.color.orange), radius);
+        super(positionX, positionY, context, ContextCompat.getColor(context, R.color.red), radius);
         this.allyUsername = allyUsername;
     }
 

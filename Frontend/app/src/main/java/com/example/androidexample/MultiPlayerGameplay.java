@@ -33,7 +33,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     private com.example.androidexample.Game game;
     public static int messageResponseCounter = 0;
 
-    private String url = "";
+    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/3";
     private String messageEcho = "";
     private boolean hasUser = false;
     private boolean xVelocityDone = false;
@@ -46,12 +46,13 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.home);
+        //setContentView(R.layout.home);
+        setContentView(R.layout.multiplayer_gameplay);
 
         game = new com.example.androidexample.Game(this);
         setContentView(game);
 
-        String serverUrl = url;
+        //String serverUrl = url;
 
         // Establish WebSocket connection and set listener
         WebSocketManager.getInstance().connectWebSocket(url);
@@ -113,6 +114,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
         for (int i = 0; i < message.length(); i++) {
             if (message.charAt(i) == ':' && !usernameDone) {
                 username = usernameTextString;
+                //Log.d("Username", username);
                 i++;
                 usernameDone = true;
             }
@@ -122,6 +124,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
                 colorTextString += message.charAt(i);
                 if (message.charAt(i) == ':' && !xVelocityDone) {
                     allyXVelocity = colorTextString;
+                    //Log.d("X velo", allyXVelocity);
                     i++;
                     xVelocityDone = true;
                 }
@@ -133,6 +136,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
         }
 
         allyYVelocity = yVelocityString;
+        //Log.d("Y velo", allyYVelocity);
 
         double xVelDouble = Double.parseDouble(allyXVelocity);
         double yVelDouble = Double.parseDouble(allyYVelocity);
@@ -153,7 +157,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
             } else {
                 allyArrayList.add(new Ally(1000, 500, this, 30, username));
             }
-            WebSocketManager.getInstance().sendMessage(messageEcho);
+            //WebSocketManager.getInstance().sendMessage(messageEcho);
         });
     }
 

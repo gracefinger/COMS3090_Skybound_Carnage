@@ -61,6 +61,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
+        //player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
         // Initialize enemy
@@ -152,7 +153,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         for (Attack attack : attackList){
             attack.draw(canvas, gameDisplay);
         }
-
+        for (Ally ally : allyArrayList) {
+            ally.draw(canvas, gameDisplay);
+        }
         // Draw Game over if the player dies
         if (player.getHealthPoints() <= 0) {
             gameOver.draw(canvas);
@@ -170,6 +173,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         joystick.update();
         player.update();
+        for (Ally ally : allyArrayList) {
+            ally.update();
+        }
 
         if (Enemy.readyToSpawn()){
             enemyList.add(new Enemy(getContext(), player));

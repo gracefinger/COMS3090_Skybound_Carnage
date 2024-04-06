@@ -45,7 +45,7 @@ public class CharacterCustomization extends AppCompatActivity{
 
     private String userColor = "";
     private int userColorInt = 0;
-    public static int userColorGlobal = 0;
+    public static int userColorGlobal = R.color.blue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
