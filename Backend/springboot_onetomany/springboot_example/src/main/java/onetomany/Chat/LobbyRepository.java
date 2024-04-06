@@ -9,5 +9,6 @@ import java.util.List;
 @Repository
 public interface LobbyRepository extends JpaRepository<Lobby, Long> {
     Lobby findByLobbyCode(String lobbyCode);
+
 }
 

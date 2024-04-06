@@ -58,17 +58,16 @@ public class PrivateLobby {
     public void setLobbyRepository(LobbyRepository repo) {
         lobbyRepository = repo;
     }
-    @Autowired
-    private Lobby lobbyCodeService;
-
-    // Existing WebSocket methods...
 
     @GetMapping("/getLobby")
-    public String generateLobbyCode() {
-        // Generate a new lobby code
-        String lobbyCode = lobbyCodeService.generateLobbyCode();
-        // Return the lobby code
-        return "Generated Lobby Code: " + lobbyCode;
+    public String getLobbyCode(@PathParam("lobbyCode") String lobbyCode) {
+        // Retrieve the Lobby object from the repository
+        Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
+        if (lobby == null) {
+            return "Lobby not found";
+        }
+        // Return the lobby code from the Lobby object
+        return "Lobby Code: " + lobby.getLobbyCode();
     }
 
     // Method called when a new WebSocket connection is opened
@@ -201,7 +200,9 @@ public class PrivateLobby {
         }
         return sb.toString();
     }
-
+    public String generateLobbyCode() {
+        return String.format("%03d", random.nextInt(1000));
+    }
 
 }
 
