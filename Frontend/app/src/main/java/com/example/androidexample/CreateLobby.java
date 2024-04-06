@@ -35,7 +35,13 @@ public class CreateLobby extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.create_lobby);
 
-        Spinner spPlayers = findViewById(R.id.spMethodPlayers);
+        spMethodPlayers = findViewById(R.id.spMethodPlayers);
+        spMethodPrivatePublic = findViewById(R.id.spMethodPrivPub);
+        spMethodTimeLimit = findViewById(R.id.spMethodTimeLimit);
+        backButton = findViewById(R.id.backBtn);
+        playButton = findViewById(R.id.playBtn);
+
+        //Max player spinner
         String[] methods = new String[]{"1", "2", "3", "4"};
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, methods);
         spMethodPlayers.setAdapter(adapter);
@@ -59,8 +65,6 @@ public class CreateLobby extends AppCompatActivity{
 
 
 
-
-        Spinner spPrivatePublic = findViewById(R.id.spMethodPrivPub);
         String[] methodsPrivPub = new String[]{"Private, Public"};
         ArrayAdapter<String> adapter1 = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, methodsPrivPub);
         spMethodPrivatePublic.setAdapter(adapter1);
@@ -80,9 +84,6 @@ public class CreateLobby extends AppCompatActivity{
         });
 
 
-
-
-        Spinner spTimeLimit = findViewById(R.id.spMethodTimeLimit);
         String[] methodsTimeLimit = new String[]{"1 minute", "2 minutes", "5 minutes", "10 minutes"};
         ArrayAdapter<String> adapter2 = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, methodsTimeLimit);
         spMethodTimeLimit.setAdapter(adapter2);
@@ -104,9 +105,6 @@ public class CreateLobby extends AppCompatActivity{
         });
 
 
-
-        backButton = findViewById(R.id.backBtn);
-        playButton = findViewById(R.id.playBtn);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
