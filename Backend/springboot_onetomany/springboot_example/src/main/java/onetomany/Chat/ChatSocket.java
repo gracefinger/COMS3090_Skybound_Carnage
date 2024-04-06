@@ -180,5 +180,8 @@ public class ChatSocket {
     private String generateLobbyCode() {
         return String.format("%03d", (int) (Math.random() * 1000));
     }
-
+    @GetMapping("/chat/{id}/{lobbyCode}")
+    public Lobby getLobbyByCode(@PathVariable String lobbyCode) {
+        return lobbyRepository.findByLobbyCode(lobbyCode);
+    }
 }
