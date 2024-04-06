@@ -111,8 +111,10 @@ public class Login extends AppCompatActivity {
                                 Toast.makeText(getApplicationContext(), "Account does not exist.", Toast.LENGTH_LONG).show();
                             }else{
                                 //String url = postmanURL + jsonResponse;
-                                String url = GET_ACCOUNT + jsonResponse;
-                                makeDataGETRequest(url);
+//                                String url = GET_ACCOUNT + jsonResponse;
+//                                makeDataGETRequest(url);
+                                Intent intent = new Intent(Login.this, CharacterCustomization.class);
+                                startActivity(intent);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
