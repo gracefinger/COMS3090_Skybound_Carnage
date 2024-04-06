@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
+import static com.example.androidexample.MultiPlayerGameplay.messageResponseCounter;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,6 +13,7 @@ import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
 
+import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
 import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.Enemy;
@@ -28,6 +30,10 @@ import java.util.List;
 
 public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Player player;
+    //private final Ally ally;
+
+    public static ArrayList<Ally> allyArrayList = new ArrayList<>();
+
     private final Joystick joystick;
     private final Performance performance;
     private GameLoop gameLoop;
@@ -55,9 +61,24 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
+        //player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
+        WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
         // Initialize enemy
         setFocusable(true);
+        // Initialize Allies
+        //ally = new Ally(1000, 500, 30, getContext(), joystick, )
+        // Here we need to call to wherever the Lobby id was given and connect to /Multi/{id}/{session} or lobbyid
+
+        // We then send a single message with OUR COLOR SETTING
+
+        // We then take every response and add the usernames into an array and for each element in the array non-null
+        // We draw another Ally to the screen and bind them someone, whether we add the username to the constructor or whatever
+        /*for (int i = 0; i < messageResponseCounter; i++) {
+            allyArrayList.add(new Ally(1000, 500, getContext(), 30));
+        }*/
+        //ally = new Ally(1000, 500, 30, getContext(), joystick, )
+
         // Initialize game display to follow player
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
@@ -132,7 +153,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         for (Attack attack : attackList){
             attack.draw(canvas, gameDisplay);
         }
-
+        for (Ally ally : allyArrayList) {
+            ally.draw(canvas, gameDisplay);
+        }
         // Draw Game over if the player dies
         if (player.getHealthPoints() <= 0) {
             gameOver.draw(canvas);
@@ -150,6 +173,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         joystick.update();
         player.update();
+        for (Ally ally : allyArrayList) {
+            ally.update();
+        }
 
         if (Enemy.readyToSpawn()){
             enemyList.add(new Enemy(getContext(), player));
