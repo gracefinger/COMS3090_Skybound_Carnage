@@ -5,8 +5,11 @@ import onetomany.Chat.Message;
 import onetomany.Chat.MessageRepository;
 import onetomany.Chat.Lobby;
 import onetomany.Chat.LobbyRepository;
+import onetomany.Players.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import javax.websocket.*;
 import javax.websocket.server.PathParam;
@@ -177,4 +180,5 @@ public class ChatSocket {
     private String generateLobbyCode() {
         return String.format("%03d", (int) (Math.random() * 1000));
     }
+
 }

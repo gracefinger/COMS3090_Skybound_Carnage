@@ -21,6 +21,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import onetomany.Accounts.*;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @ServerEndpoint("/chat/{id}/{lobbyCode}")
 @Component
@@ -186,6 +188,10 @@ public class PrivateLobby {
             }
         }
         return sb.toString();
+    }
+    @GetMapping("/chat/{id}/{lobbyCode}")
+    public Lobby getLobbyByCode(@PathVariable String lobbyCode) {
+        return lobbyRepository.findByLobbyCode(lobbyCode);
     }
 }
 
