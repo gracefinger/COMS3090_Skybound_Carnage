@@ -72,43 +72,43 @@ public class RoomController {
                 int yEnd2 = floor[j].getY() + floor[j].getyLen();
 
                 //Check for overlapping X
-            if((xStart1 <= xStart2 && xStart2 <= xEnd1) || (xStart1 <= xEnd2 && xEnd2 <= xEnd1)) {
-               Room start;
-               Room stop;
+                if((xStart1 <= xStart2 && xStart2 <= xEnd1) || (xStart1 <= xEnd2 && xEnd2 <= xEnd1)) {
+                    Room start;
+                    Room stop;
 
-               int hallX = Math.max(xStart1, xStart2) + 1;
-               int hallXLen = Math.min(xEnd1, xEnd2) - 1 - hallX;
-
-
-               //Start with the smaller of the two rooms on the X axis
-               if((xEnd1 - xStart1) < (xEnd2 - xStart2)){ start = floor[i]; stop = floor[j];}
-               else{start = floor[j]; stop = floor[i];}
-
-               //Prime the X values
-               Room hall = new Room( hallX, 0, hallXLen, 0, false, 0);
-
-               int y = 0;
-               int yLen = 0;
-               if(start.getY() < stop.getY()){
-                   y = start.getY() + start.getyLen();
-                   yLen = stop.getY() - start.getY() - start.getyLen();
-               }
-               if(start.getY() > stop.getY()){
-                    y = stop.getY() + stop.getyLen();
-                    yLen = start.getY() - stop.getY() - stop.getyLen();
-               }
-
-               hall.setY(y);
-               hall.setyLen(yLen);
+                    int hallX = Math.max(xStart1, xStart2) + 1;
+                    int hallXLen = Math.min(xEnd1, xEnd2) - 1 - hallX;
 
 
+                    //Start with the smaller of the two rooms on the X axis
+                    if((xEnd1 - xStart1) < (xEnd2 - xStart2)){ start = floor[i]; stop = floor[j];}
+                    else{start = floor[j]; stop = floor[i];}
 
-               //Stop us from making very slim hallways
-               if(hallXLen >= 3) {
-                   floorHalls.add(hall);
-                   floor[i].setHallCount(floor[i].getHallCount() + 1);
-                   floor[j].setHallCount(floor[j].getHallCount() + 1);
-               }
+                    //Prime the X values
+                    Room hall = new Room( hallX, 0, hallXLen, 0, false, 0);
+
+                    int y = 0;
+                    int yLen = 0;
+                    if(start.getY() < stop.getY()){
+                        y = start.getY() + start.getyLen();
+                        yLen = stop.getY() - start.getY() - start.getyLen();
+                    }
+                    if(start.getY() > stop.getY()){
+                        y = stop.getY() + stop.getyLen();
+                        yLen = start.getY() - stop.getY() - stop.getyLen();
+                    }
+
+                    hall.setY(y);
+                    hall.setyLen(yLen);
+
+
+
+                    //Stop us from making very slim hallways
+                    if(hallXLen >= 3) {
+                        floorHalls.add(hall);
+                        floor[i].setHallCount(floor[i].getHallCount() + 1);
+                        floor[j].setHallCount(floor[j].getHallCount() + 1);
+                    }
                 }
 
                 //Check for overlapping Y

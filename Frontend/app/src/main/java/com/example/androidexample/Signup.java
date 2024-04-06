@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+import static java.lang.String.format;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -25,13 +27,12 @@ import java.util.Map;
 
 public class Signup extends AppCompatActivity {
 
-    private static final String URL = "http://coms-309-020.class.las.iastate.edu:8080"; //base server url
-    private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts"; //create account endpoint
-    //edited the GET_URL to coordinate with backend
+    private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //create account endpoint
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
     //for debugging: Postman
-    private String postmanURL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts";
+    private String postmanPOST_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
+    private String postmanGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/User/"; //need to add username
 
     private EditText usernameEditText;
     private EditText emailEditText;
@@ -63,6 +64,7 @@ public class Signup extends AppCompatActivity {
         backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
         verifyButton = findViewById(R.id.verifyBtn);
 
+        //only visible once signed up
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -76,7 +78,7 @@ public class Signup extends AppCompatActivity {
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
                 String get = GET_URL + username;
-                //String get = postmanURL + "/" + username;
+                //String get = postmanGET_URL + username;
                 makeGETJsonObjReq(get);
             }
         });
@@ -89,10 +91,10 @@ public class Signup extends AppCompatActivity {
                     email = emailEditText.getText().toString();
                     password = passwordEditText.getText().toString();
                     confirm = confirmEditText.getText().toString();
-                    JSONObject POSTobject = makePOSTString(username, email, password);
+                    JSONObject POSTobject = makePOSTString(username, email, password, false);
                     if (password.equals(confirm)) {
                         makePOSTJsonObjReq(POST_URL, POSTobject);
-                        //makePOSTJsonObjReq(postmanURL, POSTobject);
+                        //makePOSTJsonObjReq(postmanPOST_URL, POSTobject);
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }
@@ -111,8 +113,8 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-    JSONObject makePOSTString(String username, String email, String password) {
-        String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\"}", username, email, password);
+    JSONObject makePOSTString(String username, String email, String password, boolean ifActive) {
+        String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"ifActive\":\"%b\"}", username, email, password, ifActive);
         JSONObject obj;
         {
             try {
@@ -184,16 +186,12 @@ public class Signup extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
-                        try {
-                            String jsonResponse = response.getString("message");
-                            if(jsonResponse.equals("failure")){
-                                Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
-                            }else{
-                                Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
-                                loginButton.setVisibility(View.VISIBLE);
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
+                        String jsonResponse = response.toString();
+                        if(jsonResponse.contains("failure")){
+                            Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
+                        }else{
+                            Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
+                            loginButton.setVisibility(View.VISIBLE);
                         }
                     }
                 },
