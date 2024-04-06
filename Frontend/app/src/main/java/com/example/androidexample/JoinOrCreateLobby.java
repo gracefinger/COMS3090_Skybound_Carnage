@@ -32,8 +32,7 @@ public class JoinOrCreateLobby extends AppCompatActivity{
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(JoinOrCreateLobby.this, CharacterCustomization.class);
+                Intent intent = new Intent(JoinOrCreateLobby.this, GameModeSelect.class);
                 startActivity(intent);
             }
         });
@@ -41,7 +40,6 @@ public class JoinOrCreateLobby extends AppCompatActivity{
         createLobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 Intent intent = new Intent(JoinOrCreateLobby.this, CreateLobby.class);
                 startActivity(intent);
             }
@@ -50,7 +48,6 @@ public class JoinOrCreateLobby extends AppCompatActivity{
         joinLobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 Intent intent = new Intent(JoinOrCreateLobby.this, JoinLobby.class);
                 startActivity(intent);
             }

@@ -29,9 +29,8 @@ public class JoinLobby extends AppCompatActivity{
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 fromJoin = true;
-                Intent intent = new Intent(JoinLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(JoinLobby.this, JoinOrCreateLobby.class);
                 startActivity(intent);
             }
         });

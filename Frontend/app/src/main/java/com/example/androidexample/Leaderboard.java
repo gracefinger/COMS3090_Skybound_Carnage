@@ -112,9 +112,8 @@ public class Leaderboard extends AppCompatActivity {
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                //when signup button is pressed, use intent to switch to Signup Activity
                 Intent intent = new Intent(Leaderboard.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", true);
                 startActivity(intent);  // go to SignupActivity
             }
         });

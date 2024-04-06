@@ -105,17 +105,13 @@ public class CreateLobby extends AppCompatActivity{
 
 
 
-
-
-
         backButton = findViewById(R.id.backBtn);
         playButton = findViewById(R.id.playBtn);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(CreateLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(CreateLobby.this, JoinOrCreateLobby.class);
                 startActivity(intent);
             }
         });
@@ -123,10 +119,8 @@ public class CreateLobby extends AppCompatActivity{
         playButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                //WILL GO TO GAME WHEN PRESSED, WILL EDIT LATER
                 fromCreate = true;
-                Intent intent = new Intent(CreateLobby.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(CreateLobby.this, Lobby.class);
                 startActivity(intent);
             }
         });
