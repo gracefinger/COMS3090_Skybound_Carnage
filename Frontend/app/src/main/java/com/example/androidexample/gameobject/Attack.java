@@ -1,8 +1,11 @@
-package com.example.androidexample;
+package com.example.androidexample.gameobject;
 
 import android.content.Context;
 
 import androidx.core.content.ContextCompat;
+
+import com.example.androidexample.GameLoop;
+import com.example.androidexample.R;
 
 public class Attack extends Circle{
 

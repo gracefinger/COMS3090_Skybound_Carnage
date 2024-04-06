@@ -9,13 +9,12 @@
     android:orientation="vertical">
 
     <TextView
-        android:id="@+id/login_top_message"
         android:text="@string/login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
-        android:layout_marginBottom="25dp"
+        android:layout_marginBottom="20dp"
         android:textSize="30dp"
         android:textColor="#ffffff">
     </TextView>
@@ -24,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginBottom="30dp"
+        android:layout_marginBottom="20dp"
         android:orientation="horizontal">
 
         <TextView
@@ -72,7 +71,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="20dp"
         android:orientation="horizontal">
 
         <Button
@@ -81,28 +80,6 @@
             android:layout_height="wrap_content"
             android:layout_marginRight="10dp"
             android:text="Login"
-            android:textSize="20sp"
-            android:backgroundTint="@color/black"
-            android:textColor="#ffffff">
-        </Button>
-
-        <Button
-            android:id="@+id/login_begin_btn"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginRight="10dp"
-            android:text="Begin"
-            android:textSize="20sp"
-            android:backgroundTint="@color/black"
-            android:textColor="#ffffff">
-        </Button>
-
-        <Button
-            android:id="@+id/login_signup_btn"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="Signup"
             android:textSize="20sp"
             android:backgroundTint="@color/black"
             android:textColor="#ffffff">
@@ -121,47 +98,14 @@
 
     </LinearLayout>
 
-<!--    <LinearLayout-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_gravity="center"-->
-<!--        android:layout_marginTop="5dp">-->
-<!--        <TextView-->
-<!--            android:id="@+id/userid"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_marginRight="10dp"-->
-<!--            android:text="userid">-->
-<!--        </TextView>-->
-
-<!--        <TextView-->
-<!--            android:id="@+id/username"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_marginRight="10dp"-->
-<!--            android:text="username">-->
-<!--        </TextView>-->
-
-<!--        <TextView-->
-<!--            android:id="@+id/email"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_marginRight="10dp"-->
-<!--            android:text="email">-->
-<!--        </TextView>-->
-
-<!--        <TextView-->
-<!--            android:id="@+id/password"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_marginRight="10dp"-->
-<!--            android:text="password">-->
-<!--        </TextView>-->
-<!--    </LinearLayout>-->
-
+    <Button
+        android:id="@+id/forgot_password_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/black"
+        android:text="Forgot Password?"
+        android:layout_marginTop="10dp">
+    </Button>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

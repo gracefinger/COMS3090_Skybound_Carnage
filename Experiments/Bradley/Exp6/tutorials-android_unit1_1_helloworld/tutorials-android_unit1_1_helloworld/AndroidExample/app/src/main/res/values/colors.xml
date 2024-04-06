@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#B2C1BDBD</color>
+    <color name="yellow">#FFF000</color>
+    <color name="magenta">#75117A</color>
+    <color name="red">#F21A11</color>
+    <color name="orange">#AF7300</color>
+    <color name="gameover">#710901</color>
+</resources>

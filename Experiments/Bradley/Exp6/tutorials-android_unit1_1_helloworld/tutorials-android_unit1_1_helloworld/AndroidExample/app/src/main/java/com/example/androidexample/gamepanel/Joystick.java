@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.gamepanel;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -61,13 +61,13 @@ public class Joystick {
     public boolean isPressed(double touchPositionX, double touchPositionY) {
         joystickCenterToTouchDistance = Math.sqrt(
                 Math.pow(outerCircleCenterPositionX - touchPositionX, 2) +
-                        Math.pow(outerCircleCenterPositionY - touchPositionY, 2)
+                Math.pow(outerCircleCenterPositionY - touchPositionY, 2)
         );
         return joystickCenterToTouchDistance < outerCircleRadius;
     }
 
     public void setIsPressed(boolean isPressed) {
-        this.isPressed = isPressed;
+         this.isPressed = isPressed;
     }
 
     public boolean getIsPressed() {

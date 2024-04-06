@@ -1,16 +1,24 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.CharacterCustomization.userColorGlobal;
+
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.util.DisplayMetrics;
 import android.view.MotionEvent;
-import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
-import android.view.View;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
+
+import com.example.androidexample.gameobject.Attack;
+import com.example.androidexample.gameobject.Circle;
+import com.example.androidexample.gameobject.Enemy;
+import com.example.androidexample.gameobject.Player;
+import com.example.androidexample.gamepanel.GameOver;
+import com.example.androidexample.gamepanel.Joystick;
+import com.example.androidexample.gamepanel.Performance;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -21,12 +29,15 @@ import java.util.List;
 public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Player player;
     private final Joystick joystick;
+    private final Performance performance;
     private GameLoop gameLoop;
     private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
     private Context context;
     private int joystickPointerId = 0;
     private int numberOfAttacksToCheck = 0;
+    private GameOver gameOver;
+    private GameDisplay gameDisplay;
 
     public Game(Context context) {
         super(context);
@@ -38,13 +49,19 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         this.context = context;
         gameLoop = new GameLoop(this, surfaceHolder);
 
-        // Initialize joysticks
+        // Initialize game panels
+        performance = new Performance(getContext(), gameLoop);
+        gameOver = new GameOver(getContext());
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
-        player = new Player(1000, 500, 30, getContext(), joystick);
+        player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         // Initialize enemy
         setFocusable(true);
+        // Initialize game display to follow player
+        DisplayMetrics displayMetrics = new DisplayMetrics();
+        ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+        gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
     }
 
     @Override
@@ -104,41 +121,33 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
-        drawUPS(canvas);
-        drawFPS(canvas);
 
         joystick.draw(canvas);
-        player.draw(canvas);
+        player.draw(canvas, gameDisplay);
 
         for (Enemy enemy : enemyList){
-            enemy.draw(canvas);
+            enemy.draw(canvas, gameDisplay);
         }
 
         for (Attack attack : attackList){
-            attack.draw(canvas);
+            attack.draw(canvas, gameDisplay);
         }
 
+        // Draw Game over if the player dies
+        if (player.getHealthPoints() <= 0) {
+            gameOver.draw(canvas);
+        }
     }
 
-    public void drawUPS(Canvas canvas){
-        String averageUPS = Double.toString(gameLoop.getAverageUPS());
-        Paint paint = new Paint();
-        int color = ContextCompat.getColor(context, R.color.magenta);
-        paint.setColor(color);
-        paint.setTextSize(50);
-        canvas.drawText( "UPS" + averageUPS,100,100, paint);
-    }
 
-    public void drawFPS(Canvas canvas){
-        String averageFPS = Double.toString(gameLoop.getAverageFPS());
-        Paint paint = new Paint();
-        int color = ContextCompat.getColor(context, R.color.magenta);
-        paint.setColor(color);
-        paint.setTextSize(50);
-        canvas.drawText( "FPS" + averageFPS,100,200, paint);
-    }
 
     public void update() {
+
+        //If player dead, stop updating
+        if(player.getHealthPoints() <= 0){
+            return;
+        }
+
         joystick.update();
         player.update();
 
@@ -164,6 +173,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             Circle enemy = iteratorEnemy.next();
             if (Circle.isColliding(enemy, player)){
                 iteratorEnemy.remove();
+                player.setHealthPoints(player.getHealthPoints() - 1);
                 continue;
             }
 
@@ -179,7 +189,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
         }
 
+        gameDisplay.update();
 
+    }
+
+    public void pause() {
+        gameLoop.stopLoop();
     }
 }
 

@@ -1,4 +1,5 @@
-//package onetomany.Chat;
+
+//package onetomany.Mulitplayer;
 //
 //import org.springframework.context.annotation.Bean;
 //import org.springframework.context.annotation.Configuration;
@@ -11,14 +12,11 @@
 // * so that requests to ws:// will be honored.
 // */
 //@Configuration
-//public class ReadyUpConfig {
+//public class MultiSocketConfig {
 //    @Bean
-//    public ServerEndpointExporter serverEndpointExporter(){
+//    public ServerEndpointExporter multiPlayerServerEndpointExporter() {
 //        return new ServerEndpointExporter();
 //    }
-//
 //}
-
-
 
 

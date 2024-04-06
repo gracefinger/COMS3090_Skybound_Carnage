@@ -9,7 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 
-@Controller
 @ServerEndpoint("/chat/{username}")
 public class ReadyUpController {
 
@@ -41,6 +40,9 @@ public class ReadyUpController {
     public void onClose(Session session, @PathParam("username") String username) {
         // Remove session from the map
         sessionUsernameMap.remove(username);
+        if(sessionUsernameMap.isEmpty()){
+
+        }
         logger.info("Session closed, ID: " + session.getId());
     }
 
