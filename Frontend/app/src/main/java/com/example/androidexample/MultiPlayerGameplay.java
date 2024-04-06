@@ -1,5 +1,10 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.CharacterCustomization.userColorGlobal;
+import static com.example.androidexample.Game.allyArrayList;
+
+import static java.security.AccessController.getContext;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -8,7 +13,11 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
+import com.example.androidexample.gameobject.Ally;
+
 import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /*
 import com.android.volley.AuthFailureError;
@@ -22,6 +31,17 @@ import com.android.volley.toolbox.Volley;
 public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketListener {
 
     private com.example.androidexample.Game game;
+    public static int messageResponseCounter = 0;
+
+    private String url = "";
+    private String messageEcho = "";
+    private boolean hasUser = false;
+    private boolean xVelocityDone = false;
+    private String allyXVelocity = "";
+    private String allyYVelocity = "";
+    private String username = "";
+    private String userMessage = "";
+    private String velocityMessage = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +50,12 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
 
         game = new com.example.androidexample.Game(this);
         setContentView(game);
+
+        String serverUrl = url;
+
+        // Establish WebSocket connection and set listener
+        WebSocketManager.getInstance().connectWebSocket(url);
+        WebSocketManager.getInstance().setWebSocketListener(MultiPlayerGameplay.this);
     }
 
     @Override
@@ -77,30 +103,74 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
 
     @Override
     public void onWebSocketMessage(String message) {
-        /**
-         * In Android, all UI-related operations must be performed on the main UI thread
-         * to ensure smooth and responsive user interfaces. The 'runOnUiThread' method
-         * is used to post a runnable to the UI thread's message queue, allowing UI updates
-         * to occur safely from a background or non-UI thread.
-         */
+
+        boolean usernameDone = false;
+
+        String usernameTextString = "";
+        String colorTextString = "";
+        String yVelocityString = "";
+
+        for (int i = 0; i < message.length(); i++) {
+            if (message.charAt(i) == ':' && !usernameDone) {
+                username = usernameTextString;
+                i++;
+                usernameDone = true;
+            }
+            usernameTextString += message.charAt(i);
+
+            if (usernameDone) {
+                colorTextString += message.charAt(i);
+                if (message.charAt(i) == ':' && !xVelocityDone) {
+                    allyXVelocity = colorTextString;
+                    i++;
+                    xVelocityDone = true;
+                }
+            }
+
+            if (usernameDone && xVelocityDone) {
+                yVelocityString += message.charAt(i);
+            }
+        }
+
+        allyYVelocity = yVelocityString;
+
+        double xVelDouble = Double.parseDouble(allyXVelocity);
+        double yVelDouble = Double.parseDouble(allyYVelocity);
+
+
+
         runOnUiThread(() -> {
-                String s = msgTv.getText().toString();
-                msgTv.setText(s + "\n"+message);
+            //messageResponseCounter++;
+            //username:message //color
+
+            if (allyArrayList.contains(username)) {
+                for (int i = 0; i < allyArrayList.size(); i++) {
+                    if (allyArrayList.get(i).allyUsername.equals(username)) {
+                        allyArrayList.get(i).setXVelocity(xVelDouble);
+                        allyArrayList.get(i).setXVelocity(yVelDouble);
+                    }
+                }
+            } else {
+                allyArrayList.add(new Ally(1000, 500, this, 30, username));
+            }
+            WebSocketManager.getInstance().sendMessage(messageEcho);
         });
     }
 
     @Override
     public void onWebSocketClose(int code, String reason, boolean remote) {
-        String closedBy = remote ? "server" : "local";
         runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
+
         });
     }
 
     @Override
     public void onWebSocketOpen(ServerHandshake handshakedata) {
-        msgTv.setText("Salutations!");
+
+
+        // Send the message
+        WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
+
     }
 
     @Override

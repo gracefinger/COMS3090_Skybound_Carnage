@@ -35,7 +35,7 @@ import org.java_websocket.client.WebSocketClient;
 import java.net.URI;
 
 //Main player, extends Circle, which extends GameObject
-public class Player extends Circle implements WebSocketListener {
+public class Player extends Circle {
     public static final int MAX_HEALTH_POINTS = 20;
     private static final double SPEED_PIXELS_PER_SECOND = 40.0;
     //WILL HAVE TO ACCOUNT FOR PLAYER MOVEMENT SPEED VARIABLE
@@ -44,6 +44,7 @@ public class Player extends Circle implements WebSocketListener {
     private HealthBar healthBar;
     private int healthPoints;
     private String url;
+    private String velocityString = "";
 
 
     public static String[] playerIdArray = new String[3];
@@ -65,17 +66,13 @@ public class Player extends Circle implements WebSocketListener {
         velocityX = joystick.getActuatorX() * MAX_SPEED;
         velocityY = joystick.getActuatorY() * MAX_SPEED;
 
+        velocityString = String.valueOf(velocityX) + ":" + String.valueOf(velocityY);
+        WebSocketManager.getInstance().sendMessage(velocityString);
+
         //Update position
         positionX += velocityX;
         positionY += velocityY;
 
-        //WE NEED TO BROADCAST ON THE WEBSOCKET OUR VELOCITY X AND VELOCITY Y
-        //SO THAT OTHER PLAYERS CAN GET THEM
-        String serverUrl = base_URL + username.getText().toString();
-
-        // Establish WebSocket connection and set listener
-        WebSocketManager.getInstance().connectWebSocket(serverUrl);
-        WebSocketManager.getInstance().setWebSocketListener(Player.this);
 
         //Update direction
         if (velocityX != 0 || velocityY != 0){
@@ -98,6 +95,15 @@ public class Player extends Circle implements WebSocketListener {
     public void setHealthPoints(int healthPoints) {
         this.healthPoints = healthPoints;
     }
+
+    public double getXVelocity() {
+        return velocityX;
+    }
+
+    public double getYVelocity() {
+        return velocityY;
+    }
+
 
 
     private void getRequest() {
@@ -147,44 +153,4 @@ public class Player extends Circle implements WebSocketListener {
         // Adding request to request queue
        // VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
     }
-
-
-
-
-
-
-
-
-    @Override
-    public void onWebSocketMessage(String message) {
-        /**
-         * In Android, all UI-related operations must be performed on the main UI thread
-         * to ensure smooth and responsive user interfaces. The 'runOnUiThread' method
-         * is used to post a runnable to the UI thread's message queue, allowing UI updates
-         * to occur safely from a background or non-UI thread.
-         */
-        runOnUiThread(() -> {
-            if(isMuted == false) {
-                String s = msgTv.getText().toString();
-                msgTv.setText(s + "\n"+message);
-            }
-        });
-    }
-
-    @Override
-    public void onWebSocketClose(int code, String reason, boolean remote) {
-        String closedBy = remote ? "server" : "local";
-        runOnUiThread(() -> {
-            String s = msgTv.getText().toString();
-            msgTv.setText(s + "---\nconnection closed by " + closedBy + "\nreason: " + reason);
-        });
-    }
-
-    @Override
-    public void onWebSocketOpen(ServerHandshake handshakedata) {
-        msgTv.setText("Salutations!");
-    }
-
-    @Override
-    public void onWebSocketError(Exception ex) {}
 }
