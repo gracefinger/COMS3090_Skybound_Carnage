@@ -164,7 +164,7 @@ public class Leaderboard extends AppCompatActivity {
 
 
                 textBox.setText("");
-                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/5";
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/" + Signup.GlobalAccId;
                 lifetimeGetRequest();
             }
         });

@@ -17,6 +17,7 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.androidexample.Signup;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -116,6 +117,8 @@ public class Login extends AppCompatActivity {
 //                                String url = GET_ACCOUNT + jsonResponse;
 //                                makeDataGETRequest(url);
                                 isLoggedIn = true;
+                                String jsonId = response.getString("message");
+                                Signup.GlobalAccId = Integer.parseInt(jsonId);
                                 Intent intent = new Intent(Login.this, Home.class);
                                 intent.putExtra("IS_LOGGED_IN", isLoggedIn);
                                 startActivity(intent);

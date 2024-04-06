@@ -27,6 +27,7 @@ import java.util.Map;
 
 public class Signup extends AppCompatActivity {
 
+
     private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //create account endpoint
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
 
@@ -42,6 +43,8 @@ public class Signup extends AppCompatActivity {
     private Button signupButton;
     private Button backButton;
     private Button verifyButton;
+
+    public static int GlobalAccId;
 
     private boolean uniqueUsername;
     private String username;
@@ -190,6 +193,13 @@ public class Signup extends AppCompatActivity {
                         if(jsonResponse.contains("failure")){
                             Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
                         }else{
+                            String jsonId = null;
+                            try {
+                                jsonId = response.getString("message");
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+                            Signup.GlobalAccId = Integer.parseInt(jsonId);
                             Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
                             loginButton.setVisibility(View.VISIBLE);
                         }
