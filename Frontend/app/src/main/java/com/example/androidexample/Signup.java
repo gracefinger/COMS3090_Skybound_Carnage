@@ -187,8 +187,6 @@ public class Signup extends AppCompatActivity {
                                 Toast.makeText(getApplicationContext(), "Account with email already exists.", Toast.LENGTH_LONG).show();
                             }else{
                                 Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
-                                //store returned user_id
-                                //User.id = Integer.parseInt(jsonResponse);
                                 loginButton.setVisibility(View.VISIBLE);
                             }
                         } catch (JSONException e) {

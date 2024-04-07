@@ -33,13 +33,7 @@ public class Login extends AppCompatActivity {
     private Button forgotPasswordButton;
 
     //Data
-    private int id;
-    private String username;
-    private String emailId;
-    private String password;
-    private boolean isActive;
     private boolean isLoggedIn = false;
-    private JSONObject object = new JSONObject();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,19 +68,6 @@ public class Login extends AppCompatActivity {
             }
         });
     }
-
-//    private JSONObject makePUTObject(int id, String username, String emailId, String password, boolean isActive){
-//        String jsonString;
-//        jsonString = format("{\"id\":%d, \"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"isActive\":%b}",id, username, emailId, password, isActive);
-//        JSONObject obj;
-//        try{
-//            obj = new JSONObject(jsonString);
-//            return obj;
-//        }catch(JSONException err){
-//            Log.d("Failure to make JSON obj", err.toString());
-//            return null;
-//        }
-//    }
 
     private void makeGETReq() {
         //define URL based on entered user data
@@ -145,109 +126,4 @@ public class Login extends AppCompatActivity {
         };
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
-
-//    private void makeDataGETRequest(String url) {
-//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-//                Request.Method.GET,
-//                url,
-//                null,
-//                new Response.Listener<JSONObject>() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("TWO", response.toString());
-//                        try {
-//                            id = response.getInt("id");
-//                            username = response.getString("username");
-//                            emailId = response.getString("emailId");
-//                            password = response.getString("password");
-//                            isActive = response.getBoolean("isActive");
-//                            String usernameEntered = usernameEditText.getText().toString();
-//                            String passwordEntered = passwordEditText.getText().toString();
-//                            if(username.equals(usernameEntered) && password.equals(passwordEntered)) {
-//                                makePUTJsonObjReq();
-//                            }else{
-//                                Log.d("entered data does not match database", response.toString());
-//                            }
-//                        } catch (JSONException e) {
-//                            e.printStackTrace();
-//                            Log.d("Something went wrong", response.toString());
-//                        }
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        Log.d("Volley Error", error.toString());
-//                    }
-//                }
-//        ){
-//            @Override
-//            public Map<String, String> getHeaders() throws AuthFailureError {
-//                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-//    }
-//
-//    private void makePUTJsonObjReq() {
-//
-//        try {
-//            object.put("id", id);
-//            object.put("username", username);
-//            object.put("emailId", emailId);
-//            object.put("password", password);
-//            object.put("isActive", true);
-//        } catch (JSONException e) {
-//            throw new RuntimeException(e);
-//        }
-//
-//        JsonObjectRequest jsonObjReq = new JsonObjectRequest(
-//                Request.Method.PUT,
-//                GET_ACCOUNT + id,
-//                object,
-//                new Response.Listener<JSONObject>() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("THREE", response.toString());
-//                        Intent intent = new Intent(Login.this, CharacterCustomization.class);
-//                        startActivity(intent);
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        Log.e("Volley Error", error.toString());
-//                        Toast.makeText(getApplicationContext(), "Volley Error", Toast.LENGTH_LONG).show();
-//                    }
-//                }
-//        ) {
-//            @Override
-//            public Map<String, String> getHeaders() throws AuthFailureError {
-//                HashMap<String, String> headers = new HashMap<String, String>();
-//                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<String, String>();
-//                params.put("param1", "value1");
-//                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
-//    }
 }
