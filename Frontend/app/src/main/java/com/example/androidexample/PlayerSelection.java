@@ -91,7 +91,7 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/3";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/";
     //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
     private String deleteUrl = "http://coms-309-020.class.las.iastate.edu:8080/Players";
 
@@ -120,6 +120,8 @@ public class PlayerSelection extends AppCompatActivity{
         thirdKillsText = findViewById(R.id.player3Kills);
         thirdLevelText = findViewById(R.id.player3Level);
         thirdFloorsText = findViewById(R.id.player3Floors);
+
+        url += Signup.GlobalAccId;
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override

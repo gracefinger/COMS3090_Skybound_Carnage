@@ -35,7 +35,7 @@ public class Signup extends AppCompatActivity {
     private Button verifyButton;
 
     //Data
-    private boolean isUniqueUsername; //determines if username has been verified or not
+    private boolean isUniqueUsername;
     private String username;
     private String email;
     private String password;
