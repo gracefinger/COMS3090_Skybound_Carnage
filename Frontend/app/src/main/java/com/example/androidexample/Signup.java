@@ -188,7 +188,7 @@ public class Signup extends AppCompatActivity {
                             }else{
                                 Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
                                 //store returned user_id
-                                User.id = Integer.parseInt(jsonResponse);
+                                //User.id = Integer.parseInt(jsonResponse);
                                 loginButton.setVisibility(View.VISIBLE);
                             }
                         } catch (JSONException e) {
