@@ -34,7 +34,7 @@ public class GameModeSelect extends AppCompatActivity{
 
         mPlayerBtn = findViewById(R.id.multiplayer_btn);
         sPlayerBtn = findViewById(R.id.singleplayer_btn);
-        changeAvatarBtn = findViewById(R.id.change_avatar_btn);
+        //changeAvatarBtn = findViewById(R.id.change_avatar_btn);
         exitGameBtn = findViewById(R.id.exit_game_btn);
 
         mPlayerBtn.setOnClickListener(new View.OnClickListener() {

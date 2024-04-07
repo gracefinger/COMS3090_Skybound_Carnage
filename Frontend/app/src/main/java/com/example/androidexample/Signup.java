@@ -1,40 +1,30 @@
 package com.example.androidexample;
 
 import static java.lang.String.format;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
-
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
-
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class Signup extends AppCompatActivity {
+    //URLs
+    private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts";
+    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/";
 
-
-    private String POST_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/"; //create account endpoint
-    private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/"; //GET request endpoint requires username to be added
-
-    //for debugging: Postman
-    private String postmanPOST_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/";
-    private String postmanGET_URL = "https://0b131820-0755-411b-994c-9a264717f15f.mock.pstmn.io/Accounts/User/"; //need to add username
-
+    //UI elements
     private EditText usernameEditText;
     private EditText emailEditText;
     private EditText passwordEditText;
@@ -44,27 +34,27 @@ public class Signup extends AppCompatActivity {
     private Button backButton;
     private Button verifyButton;
 
-    public static int GlobalAccId;
-
-    private boolean uniqueUsername;
+    //Data
+    private boolean isUniqueUsername;
     private String username;
     private String email;
     private String password;
     private String confirm;
+    private JSONObject body = new JSONObject();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.signup);
 
-        /* initialize UI elements */
-        usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML
-        emailEditText = findViewById(R.id.signup_email_edt);        //link to email edtext in XML
-        passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML
-        confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
-        loginButton = findViewById(R.id.signup_login_btn);    // link to login button in the Signup activity XML
-        signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
-        backButton = findViewById(R.id.signup_back_btn);      //link to back button in the Signup activity XML
+        // initialize UI elements
+        usernameEditText = findViewById(R.id.signup_username_edt);
+        emailEditText = findViewById(R.id.signup_email_edt);
+        passwordEditText = findViewById(R.id.signup_password_edt);
+        confirmEditText = findViewById(R.id.signup_confirm_edt);
+        loginButton = findViewById(R.id.signup_login_btn);
+        signupButton = findViewById(R.id.signup_signup_btn);
+        backButton = findViewById(R.id.signup_back_btn);
         verifyButton = findViewById(R.id.verifyBtn);
 
         //only visible once signed up
@@ -80,24 +70,20 @@ public class Signup extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = usernameEditText.getText().toString();
-                String get = GET_URL + username;
-                //String get = postmanGET_URL + username;
-                makeGETJsonObjReq(get);
+                makeGETReq();
             }
         });
 
         signupButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(uniqueUsername) {
+                if(isUniqueUsername) {
                     username = usernameEditText.getText().toString();
                     email = emailEditText.getText().toString();
                     password = passwordEditText.getText().toString();
                     confirm = confirmEditText.getText().toString();
-                    JSONObject POSTobject = makePOSTString(username, email, password, false);
                     if (password.equals(confirm)) {
-                        makePOSTJsonObjReq(POST_URL, POSTobject);
-                        //makePOSTJsonObjReq(postmanPOST_URL, POSTobject);
+                        makePOSTReq();
                     } else {
                         Toast.makeText(getApplicationContext(), "Entered password does not match.", Toast.LENGTH_LONG).show();
                     }
@@ -116,48 +102,38 @@ public class Signup extends AppCompatActivity {
         });
     }
 
-    JSONObject makePOSTString(String username, String email, String password, boolean ifActive) {
-        String jsonString = String.format("{\"username\":\"%s\", \"emailId\":\"%s\", \"password\":\"%s\", \"ifActive\":\"%b\"}", username, email, password, ifActive);
-        JSONObject obj;
-        {
-            try {
-                obj = new JSONObject(jsonString);
-                return obj;
-            } catch (JSONException err) {
-                Log.d("Failure to make JSON obj", err.toString());
-                return null;
-            }
-        }
-    }
-
-    private void makeGETJsonObjReq(String url) {
+    /*This request is called on the verify username button pressed
+    It checks to make sure that there is no account with this username already existing*/
+    private void makeGETReq() {
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.GET,
-                url,
-                null,
+                GET_URL + username,
+                null, //GET Request has no request body
                 new Response.Listener<JSONObject>() {
+                    /*Response will either be:
+                    {"message":"success"} - meaning the username is unique and account creation can proceed OR
+                    {"message":"failure"} - meaning the username is taken and user must use another username */
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
                         try {
                             String jsonResponse = response.getString("message");
                             if(jsonResponse.equals("success")){
-                                uniqueUsername = true;
+                                isUniqueUsername = true;
                                 Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
                             }else{
-                                uniqueUsername = false;
+                                isUniqueUsername = false;
                                 Toast.makeText(getApplicationContext(), "Username is unavailable. Please choose another.", Toast.LENGTH_LONG).show();
                             }
                         } catch (JSONException e) {
-                            e.printStackTrace();
+                            Log.d("GET onResponse", e.toString());
                         }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                        Toast.makeText(getApplicationContext(), "GET Volley Error", Toast.LENGTH_LONG).show();
+                        Log.d("GET onError", error.toString());
                     }
                 }
         ) {
@@ -180,37 +156,49 @@ public class Signup extends AppCompatActivity {
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 
-    private void makePOSTJsonObjReq(String url, JSONObject requestBody) {
+    private void makePOSTReq() {
+        //create the request body - the account to be added to database
+        try {
+            body.put("username", username);
+            body.put("emailId", email);
+            body.put("password", password);
+            body.put("isActive", false);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
         JsonObjectRequest jsonObjReq = new JsonObjectRequest(
                 Request.Method.POST,
-                url,
-                requestBody,
+                POST_URL,
+                body,
                 new Response.Listener<JSONObject>() {
+                    /*Response will either be:
+                    {"message":"failure"} - meaning the request body was null,
+                        the username is already taken, or the email is already taken OR
+                    {"message":"{id}"} - meaning the account was created. Store the ID as
+                        a global variable for reference later*/
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("Volley Response", response.toString());
-                        String jsonResponse = response.toString();
-                        if(jsonResponse.contains("failure")){
-                            Toast.makeText(getApplicationContext(), "Failure to create account.", Toast.LENGTH_LONG).show();
-                        }else{
-                            String jsonId = null;
-                            try {
-                                jsonId = response.getString("message");
-                            } catch (JSONException e) {
-                                throw new RuntimeException(e);
+                        try {
+                            String jsonResponse = response.getString("message");
+                            if(jsonResponse.equals("failure")){
+                                Log.d("Could not create account", response.toString());
+                                Toast.makeText(getApplicationContext(), "Account with email already exists.", Toast.LENGTH_LONG).show();
+                            }else{
+                                Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
+                                loginButton.setVisibility(View.VISIBLE);
                             }
-                            Signup.GlobalAccId = Integer.parseInt(jsonId);
-                            Toast.makeText(getApplicationContext(), "Account Created.", Toast.LENGTH_LONG).show();
-                            loginButton.setVisibility(View.VISIBLE);
+                        } catch (JSONException e) {
+                            Log.d("POST onResponse", e.toString());
+                            throw new RuntimeException(e);
                         }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
-                        //Toast.makeText(getApplicationContext(), "POST Volley Error", Toast.LENGTH_LONG).show();
-                        loginButton.setVisibility(View.VISIBLE);
+                        Log.d("POST onError", error.toString());
                     }
                 }
         ) {
@@ -230,8 +218,6 @@ public class Signup extends AppCompatActivity {
                 return params;
             }
         };
-
-        // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
 }

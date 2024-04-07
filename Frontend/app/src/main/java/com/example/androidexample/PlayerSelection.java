@@ -121,7 +121,8 @@ public class PlayerSelection extends AppCompatActivity{
         thirdLevelText = findViewById(R.id.player3Level);
         thirdFloorsText = findViewById(R.id.player3Floors);
 
-        url += Signup.GlobalAccId;
+        //url += Signup.GlobalAccId;
+        url += User.id;
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
