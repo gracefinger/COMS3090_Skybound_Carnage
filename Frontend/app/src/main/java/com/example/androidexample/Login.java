@@ -118,7 +118,7 @@ public class Login extends AppCompatActivity {
 //                                makeDataGETRequest(url);
                                 isLoggedIn = true;
                                 String jsonId = response.getString("message");
-                                Signup.GlobalAccId = Integer.parseInt(jsonId);
+                                User.id = Integer.parseInt(jsonId);
                                 Intent intent = new Intent(Login.this, Home.class);
                                 intent.putExtra("IS_LOGGED_IN", isLoggedIn);
                                 startActivity(intent);
