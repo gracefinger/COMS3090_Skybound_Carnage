@@ -33,7 +33,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     private com.example.androidexample.Game game;
     public static int messageResponseCounter = 0;
 
-    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/2";
+    private String url = "ws://localhost:8080/multi/5";
     private String messageEcho = "";
     private boolean hasUser = false;
     private boolean xVelocityDone = false;
@@ -124,11 +124,15 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
 
         }
 
-            if (allyArrayList.contains(username)) {
+        for (Ally ally : allyArrayList) {
+            if(ally.getAllyUsername().equals(username) ){
                 usernameExists = true;
+                break;
             } else {
                 usernameExists = false;
             }
+        }
+
     if(usernameExists) {
         for (i = i + 1; i < message.length(); i++) {
             if (message.charAt(i) == ':') {break;}
@@ -164,7 +168,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
             //username:message //color
             if (usernameExists) {
                 for (int j = 0; j < allyArrayList.size(); j++) {
-                    if (allyArrayList.get(j).allyUsername.equals(username)) {
+                    if (allyArrayList.get(j).getAllyUsername().equals(username)) {
                         allyArrayList.get(j).setXVelocity(xVelDouble);
                         allyArrayList.get(j).setYVelocity(yVelDouble);
                     }
@@ -175,6 +179,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
             }
             //WebSocketManager.getInstance().sendMessage(messageEcho);
         });
+        Log.d("ArrayAlly", allyArrayList.toString());
     }
 
     @Override
