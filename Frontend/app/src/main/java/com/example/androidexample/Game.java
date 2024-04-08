@@ -43,6 +43,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int joystickPointerId = 0;
     private int numberOfAttacksToCheck = 0;
     private GameOver gameOver;
+    private Pause pauseButton;
     private GameDisplay gameDisplay;
 
     public Game(Context context) {
@@ -58,6 +59,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Initialize game panels
         performance = new Performance(getContext(), gameLoop);
         gameOver = new GameOver(getContext());
+        //pauseButton = new Pause(getContext());
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
