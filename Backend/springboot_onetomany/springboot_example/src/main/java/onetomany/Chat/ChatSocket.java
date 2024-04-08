@@ -6,6 +6,7 @@ import onetomany.Chat.MessageRepository;
 import onetomany.Chat.Lobby;
 import onetomany.Chat.LobbyRepository;
 import onetomany.Players.Player;
+import onetomany.Players.PlayerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +32,7 @@ public class ChatSocket {
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
     private static LobbyRepository lobbyRepository;
+//    private static PlayerRepository playerRepository;
     private static Map<Session, String> sessionUsernameMap = new ConcurrentHashMap<>();
     private static Map<String, Session> usernameSessionMap = new ConcurrentHashMap<>();
     private static Map<String, Set<Session>> lobbySessionMap = new ConcurrentHashMap<>();
@@ -142,11 +144,7 @@ public class ChatSocket {
                 }
             }
         }
-        // Broadcast the disconnection message to all users in the lobby
-         lobbyCode = sessionLobbyCodeMap.get(session);
-        if (lobbyCode != null) {
-            broadcast(username + " disconnected", lobbyCode);
-        }
+
     }
 
 
