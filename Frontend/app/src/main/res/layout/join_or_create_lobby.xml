@@ -62,7 +62,7 @@
             android:id="@+id/backBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Back to Game-Mode Select"
+            android:text="Back"
             android:layout_marginRight="10dp"
             android:backgroundTint="@color/black">
         </Button>

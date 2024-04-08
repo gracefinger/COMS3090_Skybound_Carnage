@@ -71,7 +71,7 @@ public class CreateLobby extends AppCompatActivity{
         lobbyCodeText.setVisibility(View.INVISIBLE);
 
         //Max player spinner
-        String[] methods = new String[]{"1", "2", "3", "4"};
+        String[] methods = new String[]{"2", "3", "4"};
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, methods);
         spMethodPlayers.setAdapter(adapter);
         spMethodPlayers.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()
@@ -79,8 +79,7 @@ public class CreateLobby extends AppCompatActivity{
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 methodPlayers = (String) parent.getItemAtPosition(position);
-                if (methodPlayers.equals("1")) playerCount = 1;
-                else if (methodPlayers.equals("2")) playerCount = 2;
+                if (methodPlayers.equals("2")) playerCount = 2;
                 else if (methodPlayers.equals("3")) playerCount = 3;
                 else if (methodPlayers.equals("4")) playerCount = 4;
             }
@@ -144,6 +143,8 @@ public class CreateLobby extends AppCompatActivity{
                 Intent intent = new Intent(CreateLobby.this, JoinLobby.class);
                 if(!isPublic) {
                     intent.putExtra("LOBBY_CODE", code);
+                    intent.putExtra("PLAYER_COUNT", playerCount);
+                    intent.putExtra("TIME_LIMIT", timeLimit);
                 }
                 startActivity(intent);
             }
@@ -168,12 +169,10 @@ public class CreateLobby extends AppCompatActivity{
         });
     }
 
-
-
-
-
     private void getCodeRequest(){
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.GET,
+                url,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
