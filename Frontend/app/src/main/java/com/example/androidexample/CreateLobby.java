@@ -154,14 +154,13 @@ public class CreateLobby extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 if(!isPublic) {
-                    //getCodeRequest();
-
+                    getCodeRequest();
                     //hard-coded for testing
-                    code = 1234;
-                    privateCodeText.setVisibility(View.VISIBLE);
-                    lobbyCodeText.setText(String.valueOf(code));
-                    lobbyCodeText.setVisibility(View.VISIBLE);
-                    playButton.setVisibility(View.VISIBLE);
+//                    code = 1234;
+//                    privateCodeText.setVisibility(View.VISIBLE);
+//                    lobbyCodeText.setText(String.valueOf(code));
+//                    lobbyCodeText.setVisibility(View.VISIBLE);
+//                    playButton.setVisibility(View.VISIBLE);
                 }else{
                     //TODO: public lobby
                 }
@@ -176,11 +175,15 @@ public class CreateLobby extends AppCompatActivity{
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        code = Integer.parseInt(response);
-                        lobbyCodeText.setText(response);
-                        privateCodeText.setVisibility(View.VISIBLE);
-                        lobbyCodeText.setVisibility(View.VISIBLE);
-                        playButton.setVisibility(View.VISIBLE);
+                        if(response.equals("Lobby not found")){
+                            Log.d("get lobby code error", response);
+                        }else {
+                            code = Integer.parseInt(response);
+                            lobbyCodeText.setText(response);
+                            privateCodeText.setVisibility(View.VISIBLE);
+                            lobbyCodeText.setVisibility(View.VISIBLE);
+                            playButton.setVisibility(View.VISIBLE);
+                        }
                     };
                 },
                 new Response.ErrorListener() {

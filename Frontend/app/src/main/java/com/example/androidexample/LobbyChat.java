@@ -20,6 +20,7 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     private Button backButton;
     private Button connectButton;
     private Button sendButton;
+    private Button readyUpButton;
     //private Button unmuteButton;
     //private Button muteButton;
     //private Button applyButton;
@@ -27,6 +28,7 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     //private EditText username;
     private TextView msgTv;
     //private Boolean isMuted = false;
+    public static int count = 0;
 
     private String base_URL = "ws://10.0.2.2:8080/chat/";
 
@@ -40,6 +42,7 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
         connectButton = findViewById(R.id.connectButton);
         message = findViewById(R.id.messageETX);
         sendButton = findViewById(R.id.sendButton);
+        readyUpButton = findViewById(R.id.ReadyUp);
         msgTv = findViewById(R.id.chatTextBox);
         //muteButton = findViewById(R.id.muteButton);
         //unmuteButton = findViewById(R.id.unmuteButton);
@@ -49,6 +52,8 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
 
         connectButton.setOnClickListener(view -> {
             String serverUrl = base_URL + User.username;
+            Lobby.playerUsernames[count] = User.username;
+            count++;
             // Establish WebSocket connection and set listener
             WebSocketManager.getInstance().connectWebSocket(serverUrl);
             WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
@@ -58,6 +63,15 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
             try {
                 // send message
                 WebSocketManager.getInstance().sendMessage(message.getText().toString());
+            } catch (Exception e) {
+                Log.d("ExceptionSendMessage:", e.getMessage().toString());
+            }
+        });
+
+        readyUpButton.setOnClickListener(v -> {
+            try {
+                // send message
+                WebSocketManager.getInstance().sendMessage("Ready!");
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
