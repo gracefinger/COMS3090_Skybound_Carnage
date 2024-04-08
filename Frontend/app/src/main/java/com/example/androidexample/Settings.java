@@ -103,7 +103,7 @@ public class Settings extends AppCompatActivity {
         //button that applies settings; sending a PUT request to server
         applyBtn = findViewById(R.id.ApplyBtn);
 
-        url += User.id;
+        url += 6;
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();

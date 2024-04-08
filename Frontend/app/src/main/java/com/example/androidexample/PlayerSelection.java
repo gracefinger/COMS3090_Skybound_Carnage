@@ -91,7 +91,7 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/" + User.id;
     //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
     private String deleteUrl = "http://coms-309-020.class.las.iastate.edu:8080/Players";
 
@@ -122,7 +122,7 @@ public class PlayerSelection extends AppCompatActivity{
         thirdFloorsText = findViewById(R.id.player3Floors);
 
         //url += Signup.GlobalAccId;
-        url += User.id;
+        //url += User.id;
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -208,9 +208,11 @@ public class PlayerSelection extends AppCompatActivity{
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
+                        Log.d("Player id", String.valueOf(User.id));
                         textBoxString = "";
                         for (int i = 0; i < response.length(); i++) {
                             textBoxString += response.charAt(i);
+                            Log.d("DARESPONSE", response);
                             if (response.charAt(i) == ';') {
                                 if (playerIterator == 0) {
                                     firstPlayerExists = true;
@@ -232,6 +234,7 @@ public class PlayerSelection extends AppCompatActivity{
                                     } else if (stringIterator == 3) {
                                         firstUserId = textBoxString;
                                         firstUserId = firstUserId.replace(";", "");
+                                        Log.d("FirstuserIdString", firstUserId);
                                         stringClearer();
                                         playerIterator++;
                                         didPlayerIterate = true;
