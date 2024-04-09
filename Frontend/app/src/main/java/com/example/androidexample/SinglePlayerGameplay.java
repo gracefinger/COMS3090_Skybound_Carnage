@@ -26,6 +26,7 @@ public class SinglePlayerGameplay extends AppCompatActivity {
         Log.d("MainActivity.java","onCreate()");
         super.onCreate(savedInstanceState);
 
+
         game = new com.example.androidexample.Game(this);
         setContentView(game);
 

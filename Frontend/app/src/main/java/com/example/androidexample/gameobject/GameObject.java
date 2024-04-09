@@ -51,4 +51,12 @@ public abstract class GameObject {
     protected double getDirectionY() {
         return directionY;
     }
+
+    public void setXVelocity(double velocityX) {
+        this.velocityX = velocityX;
+    }
+
+    public void setYVelocity(double velocityY) {
+        this.velocityY = velocityY;
+    }
 }

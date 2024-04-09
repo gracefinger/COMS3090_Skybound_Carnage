@@ -112,9 +112,8 @@ public class Leaderboard extends AppCompatActivity {
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                //when signup button is pressed, use intent to switch to Signup Activity
                 Intent intent = new Intent(Leaderboard.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", true);
                 startActivity(intent);  // go to SignupActivity
             }
         });
@@ -165,7 +164,8 @@ public class Leaderboard extends AppCompatActivity {
 
 
                 textBox.setText("");
-                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/5";
+                //url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/" + Signup.GlobalAccId;
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/" + User.id;
                 lifetimeGetRequest();
             }
         });

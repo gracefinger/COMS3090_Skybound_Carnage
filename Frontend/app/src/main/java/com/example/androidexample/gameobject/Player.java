@@ -14,20 +14,28 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.GameDisplay;
 import com.example.androidexample.GameLoop;
+import com.example.androidexample.LobbyChat;
 import com.example.androidexample.VolleySingleton;
+import com.example.androidexample.WebSocketListener;
+import com.example.androidexample.WebSocketManager;
 import com.example.androidexample.gamepanel.HealthBar;
 import com.example.androidexample.gamepanel.Joystick;
 import com.example.androidexample.R;
 import com.example.androidexample.Utils;
 
+import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.java_websocket.client.WebSocketClient;
+
+import java.net.URI;
+
 //Main player, extends Circle, which extends GameObject
-public class Player extends Circle{
+public class Player extends Circle {
     public static final int MAX_HEALTH_POINTS = 20;
     private static final double SPEED_PIXELS_PER_SECOND = 40.0;
     //WILL HAVE TO ACCOUNT FOR PLAYER MOVEMENT SPEED VARIABLE
@@ -36,6 +44,7 @@ public class Player extends Circle{
     private HealthBar healthBar;
     private int healthPoints;
     private String url;
+    private String velocityString = "";
 
 
     public static String[] playerIdArray = new String[3];
@@ -57,9 +66,13 @@ public class Player extends Circle{
         velocityX = joystick.getActuatorX() * MAX_SPEED;
         velocityY = joystick.getActuatorY() * MAX_SPEED;
 
+        velocityString = String.valueOf(velocityX) + ":" + String.valueOf(velocityY);
+        WebSocketManager.getInstance().sendMessage(velocityString);
+
         //Update position
         positionX += velocityX;
         positionY += velocityY;
+
 
         //Update direction
         if (velocityX != 0 || velocityY != 0){
@@ -82,6 +95,15 @@ public class Player extends Circle{
     public void setHealthPoints(int healthPoints) {
         this.healthPoints = healthPoints;
     }
+
+    public double getXVelocity() {
+        return velocityX;
+    }
+
+    public double getYVelocity() {
+        return velocityY;
+    }
+
 
 
     private void getRequest() {

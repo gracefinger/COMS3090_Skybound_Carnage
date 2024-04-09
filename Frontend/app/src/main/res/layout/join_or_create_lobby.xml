@@ -32,7 +32,7 @@
             android:layout_height="150dp"
             android:text="Create Lobby"
             android:layout_marginRight="10dp"
-            android:layout_marginLeft="160dp"
+            android:layout_marginLeft="200dp"
             android:backgroundTint="@color/black"
             app:cornerRadius="0dp">
         </Button>

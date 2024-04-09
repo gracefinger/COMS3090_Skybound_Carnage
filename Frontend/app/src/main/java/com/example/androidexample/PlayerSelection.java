@@ -91,7 +91,7 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/3";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/";
     //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
     private String deleteUrl = "http://coms-309-020.class.las.iastate.edu:8080/Players";
 
@@ -121,11 +121,14 @@ public class PlayerSelection extends AppCompatActivity{
         thirdLevelText = findViewById(R.id.player3Level);
         thirdFloorsText = findViewById(R.id.player3Floors);
 
+        //url += Signup.GlobalAccId;
+        url += User.id;
+
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
-                Intent intent = new Intent(PlayerSelection.this, CharacterCustomization.class); //WILL END UP BEING GAMEMODE SELECT INSTEAD OF CHARACTER CUSTOMIZATION
+                Intent intent = new Intent(PlayerSelection.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", true);
                 startActivity(intent);
             }
         });
