@@ -160,6 +160,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         if (player.getHealthPoints() <= 0) {
             gameOver.draw(canvas);
         }
+
     }
 
 

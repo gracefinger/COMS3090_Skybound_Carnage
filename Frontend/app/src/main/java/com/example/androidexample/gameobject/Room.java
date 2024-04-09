@@ -39,6 +39,7 @@ public class Room extends GameObject{
 
     @Override
     public void update() {
-        
+        //if player moves to room boundary, keep them in bounds
+
     }
 }
