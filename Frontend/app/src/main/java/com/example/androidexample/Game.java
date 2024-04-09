@@ -1,30 +1,51 @@
 package com.example.androidexample;
 
+import static androidx.core.content.ContextCompat.startActivity;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
-import static com.example.androidexample.MultiPlayerGameplay.messageResponseCounter;
+import static com.example.androidexample.GameLoop.isRunning;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
 import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.Player;
+import com.example.androidexample.gameobject.Room;
+import com.example.androidexample.gamepanel.ExitButton;
 import com.example.androidexample.gamepanel.GameOver;
 import com.example.androidexample.gamepanel.Joystick;
+import com.example.androidexample.gamepanel.Pause;
+import com.example.androidexample.gamepanel.PauseButton;
 import com.example.androidexample.gamepanel.Performance;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 // Game manages all objects in the game and is responsible for updating states and screen
 
@@ -36,6 +57,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private final Joystick joystick;
     private final Performance performance;
+    private boolean gameIsPaused = false;
     private GameLoop gameLoop;
     private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
@@ -43,10 +65,36 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int joystickPointerId = 0;
     private int numberOfAttacksToCheck = 0;
     private GameOver gameOver;
+    private Pause pause;
+    //private statsUrl =
+    private PauseButton pauseButton;
     private GameDisplay gameDisplay;
+    private ExitButton exitButton;
+    public static boolean isPaused = false;
+
+    private int killCounter = 0;
+    private int levelCounter = 0;
+    private int floorCounter = 0;
+
+    private int userFloor = 0;
+    private double userHealth = 0.0;
+    private int userItems = 0;
+    private int userKills = 0;
+    private int userLevel = 0;
+    private double userTimeLeft = 0;
+    private double userxp = 0;
+    private int playerId = 0; //Might not need
+
+    private JSONObject JObject = new JSONObject();
+
+    private ArrayList<Room> rooms = new ArrayList<>();
+
 
     public Game(Context context) {
         super(context);
+
+        //generate rooms
+        generateRoomsRequest();
 
         //Get surfaceHolder and add callback
         SurfaceHolder surfaceHolder = getHolder();
@@ -58,7 +106,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Initialize game panels
         performance = new Performance(getContext(), gameLoop);
         gameOver = new GameOver(getContext());
-        joystick = new Joystick(275,700,70,40);
+        pause = new Pause(getContext());
+        pauseButton = new PauseButton(getContext());
+        exitButton = new ExitButton(getContext());
+        joystick = new Joystick(275, 700, 70, 40);
 
         // Initialize player
         //player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
@@ -86,32 +137,47 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent event){
+    public boolean onTouchEvent(MotionEvent event) {
         //Handle Touch Event Actions
-        switch(event.getActionMasked()){
+        switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
+                if (PauseButton.contains((int) event.getX(), (int) event.getY())) {
+                    // The text was clicked, perform an action
+                    if (!isPaused) {
+                        isPaused = true;
+                        gameIsPaused = true;
+                    } else {
+                        isPaused = false;
+                        gameIsPaused = false;
+                    }
+                }
+
+                if (isPaused && ExitButton.contains((int) event.getX(), (int) event.getY())) {
+                    Intent intent = new Intent(Game.this.getContext(), Home.class);
+                    getContext().startActivity(intent);
+                }
             case MotionEvent.ACTION_POINTER_DOWN:
-                if (joystick.getIsPressed()){
+                if (joystick.getIsPressed()) {
                     // Joystick was pressed before this event --> attack
                     numberOfAttacksToCheck++;
-                }else if(joystick.isPressed((double)event.getX(), (double)event.getY())) {
+                } else if (joystick.isPressed((double) event.getX(), (double) event.getY())) {
                     // Joystick is pressed in this event --> setispressed(true)
                     joystickPointerId = event.getPointerId(event.getActionIndex());
                     joystick.setIsPressed(true);
-                }else{
+                } else {
                     // Joystick was not pressed before and isn't pressed --> attack
                     numberOfAttacksToCheck++;
                 }
                 return true;
             case MotionEvent.ACTION_MOVE:
-                if(joystick.getIsPressed()) {
+                if (joystick.getIsPressed()) {
                     joystick.setActuator((double) event.getX(), (double) event.getY());
                 }
                 return true;
 
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_POINTER_UP:
-                if(joystickPointerId == event.getPointerId(event.getActionIndex())){
+                if (joystickPointerId == event.getPointerId(event.getActionIndex())) {
                     //joystick was let go of --> pressed false and reset actuator
                     joystick.setIsPressed(false);
                     joystick.resetActuator();
@@ -144,13 +210,19 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         super.draw(canvas);
 
         joystick.draw(canvas);
+        pauseButton.draw(canvas);
         player.draw(canvas, gameDisplay);
 
-        for (Enemy enemy : enemyList){
+        if (isPaused) {
+            Pause.draw(canvas);
+            exitButton.draw(canvas);
+        }
+
+        for (Enemy enemy : enemyList) {
             enemy.draw(canvas, gameDisplay);
         }
 
-        for (Attack attack : attackList){
+        for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
         }
         for (Ally ally : allyArrayList) {
@@ -160,67 +232,248 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         if (player.getHealthPoints() <= 0) {
             gameOver.draw(canvas);
         }
-    }
 
+    }
 
 
     public void update() {
 
-        //If player dead, stop updating
-        if(player.getHealthPoints() <= 0){
-            return;
-        }
-
-        joystick.update();
-        player.update();
-        for (Ally ally : allyArrayList) {
-            ally.update();
-        }
-
-        if (Enemy.readyToSpawn()){
-            enemyList.add(new Enemy(getContext(), player));
-        }
-
-        while (numberOfAttacksToCheck > 0) {
-            attackList.add(new Attack(getContext(), player));
-            numberOfAttacksToCheck--;
-        }
-        for (Enemy enemy : enemyList){
-            enemy.update();
-        }
-
-        for (Attack attack : attackList){
-            attack.update();
-        }
-
-        //Iterate and check if colliding with enemy
-        Iterator<Enemy> iteratorEnemy = enemyList.iterator();
-        while(iteratorEnemy.hasNext()){
-            Circle enemy = iteratorEnemy.next();
-            if (Circle.isColliding(enemy, player)){
-                iteratorEnemy.remove();
-                player.setHealthPoints(player.getHealthPoints() - 1);
-                continue;
+        if (!gameIsPaused) {
+            //If player dead, stop updating
+            if (player.getHealthPoints() <= 0) {
+                return;
             }
 
-            Iterator<Attack> iteratorAttack = attackList.iterator();
-            while (iteratorAttack.hasNext()){
-                Circle attack = iteratorAttack.next();
-                // remove
-                if(Circle.isColliding(attack,enemy)){
-                    iteratorAttack.remove();
+            joystick.update();
+            player.update();
+            for (Ally ally : allyArrayList) {
+                ally.update();
+            }
+
+            if (Enemy.readyToSpawn()) {
+                enemyList.add(new Enemy(getContext(), player));
+            }
+
+            while (numberOfAttacksToCheck > 0) {
+                attackList.add(new Attack(getContext(), player));
+                numberOfAttacksToCheck--;
+            }
+            for (Enemy enemy : enemyList) {
+                enemy.update();
+            }
+
+            for (Attack attack : attackList) {
+                attack.update();
+            }
+
+            //Iterate and check if colliding with enemy
+            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            while (iteratorEnemy.hasNext()) {
+                Circle enemy = iteratorEnemy.next();
+                if (Circle.isColliding(enemy, player)) {
                     iteratorEnemy.remove();
-                    break;
+                    player.setHealthPoints(player.getHealthPoints() - 1);
+                    continue;
+                }
+
+                Iterator<Attack> iteratorAttack = attackList.iterator();
+                while (iteratorAttack.hasNext()) {
+                    Circle attack = iteratorAttack.next();
+                    // remove
+                    if (Circle.isColliding(attack, enemy)) {
+                        iteratorAttack.remove();
+                        iteratorEnemy.remove();
+                        killCounter++;
+                        break;
+                    }
                 }
             }
-        }
 
-        gameDisplay.update();
+            gameDisplay.update();
+        }
 
     }
 
     public void pause() {
         gameLoop.stopLoop();
     }
+
+
+    private void generateRoomsRequest() {
+        JsonArrayRequest request = new JsonArrayRequest(
+                Request.Method.GET,
+                "http://coms-309-020.class.las.iastate.edu:8080/floor/generate",
+                null, //GET request has no request body
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        Log.d("JSONArray response", response.toString());
+                        try {
+                            //j will store the index of the Game.ArrayList<Room> so that there are no nulls
+                            //(j will only increment if it is not null, while i will always increment through the response array)
+                            int j = 0;
+                            // Parse each JSON object in the array
+                            for (int i = 0; i < response.length(); i++) {
+                                        //Log.d("FOR LOOP", response.getJSONObject(i).toString());
+                                if(response.getJSONObject(i) != null) {
+                                    JSONObject jsonObject = response.getJSONObject(i);
+                                        //Log.d("INNER IF", jsonObject.toString());
+                                    /*Extract values from JSON and create Room object*/
+                                    int id = jsonObject.getInt("id");
+                                    int x = jsonObject.getInt("x");
+                                    int y = jsonObject.getInt("y");
+                                    int xLen = jsonObject.getInt("xLen");
+                                    int yLen = jsonObject.getInt("yLen");
+                                    int hallCount = jsonObject.getInt("hallCount");
+                                    boolean isRoom = jsonObject.getBoolean("room");
+                                    Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context);
+                                    rooms.add(room);
+                                    Log.d("parsed in x value data", String.valueOf((int)rooms.get(j).getPositionX()));
+                                    j++;
+                                }
+                            }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.e("Generate Rooms onError", error.toString());
+                    }
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                params.put("param1", "value1");
+                params.put("param2", "value2");
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(context).addToRequestQueue(request);
+    }
+
+
+//    private void exitGameGetRequest() {
+//        StringRequest request = new StringRequest(
+//                Request.Method.GET,
+//                url,
+//                new Response.Listener<String>() {
+//                    @Override
+//                    public void onResponse(String response) {
+//                        JSONObject JObject;
+//                        //firstKillsText.setText(response);
+//                        try {
+//                            JObject = new JSONObject(response);
+//
+//                            userFloor = JObject.getInt("floor");
+//                            userHealth = JObject.getDouble("health");
+//                            userItems = JObject.getInt("items");
+//                            userKills = JObject.getInt("kills");
+//                            userLevel = JObject.getInt("level");
+//                            userTimeLeft = JObject.getDouble("time_left");
+//                            userxp = JObject.getDouble("xp");
+//
+//                            exitGamePutRequest();
+//                            Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
+//                        } catch (JSONException e) {
+//                            throw new RuntimeException(e);
+//                        }
+//
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.d("VolleyDelete", error.toString());
+//                    }
+//                }
+//        ){
+//            @Override
+//            public Map<String, String> getHeaders() throws AuthFailureError {
+//                HashMap<String, String> headers = new HashMap<String, String>();
+//                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                //                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                Map<String, String> params = new HashMap<String, String>();
+//                //                params.put("param1", "value1");
+//                //                params.put("param2", "value2");
+//                return params;
+//            }
+//        };
+//
+//        // Adding request to request queue
+//        VolleySingleton.getInstance(context.getApplicationContext()).addToRequestQueue(request);
+//    }
+
+
+//    private void exitGamePutRequest() {
+//
+//        //firstKillsText.setText(response);
+//        try {
+//            //firstKillsText.setText(response);
+//            JObject.put("floor", userFloor);
+//            JObject.put("health", userHealth);
+//            JObject.put("items", userItems);
+//            JObject.put("kills", killCounter); //The kills are what we are changing
+//            JObject.put("level", userLevel);
+//            JObject.put("time_left", userTimeLeft);
+//            JObject.put("xp", userxp);
+//        } catch (JSONException e) {
+//            throw new RuntimeException(e);
+//        }
+//        JsonObjectRequest request = new JsonObjectRequest(
+//                Request.Method.PUT,
+//                deleteUrl,
+//                JObject,
+//                new Response.Listener<JSONObject>() {
+//                    @Override
+//                    public void onResponse(JSONObject response) {
+//                        Log.d("PutJSon", JObject.toString());
+//                        Log.d("UserTest2", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
+//
+//                    }
+//                },
+//                new Response.ErrorListener() {
+//                    @Override
+//                    public void onErrorResponse(VolleyError error) {
+//                        Log.d("VolleyDelete", error.toString());
+//                    }
+//                }
+//        ){
+//            @Override
+//            public Map<String, String> getHeaders() throws AuthFailureError {
+//                HashMap<String, String> headers = new HashMap<String, String>();
+//                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+//                //                headers.put("Content-Type", "application/json");
+//                return headers;
+//            }
+//
+//            @Override
+//            protected Map<String, String> getParams() {
+//                Map<String, String> params = new HashMap<String, String>();
+//                //                params.put("param1", "value1");
+//                //                params.put("param2", "value2");
+//                return params;
+//            }
+//        };
+//
+//        // Adding request to request queue
+//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+//    }
 }
 
