@@ -49,7 +49,7 @@ public class CreateLobby extends AppCompatActivity{
     private int code;
     private TextView privateCodeText, lobbyCodeText;
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/getLobby";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/getLobby/";
     //private String url = "ws://10.0.2.2:8080/getLobby";
 
     @Override
@@ -171,13 +171,11 @@ public class CreateLobby extends AppCompatActivity{
     private void getCodeRequest(){
         StringRequest stringRequest = new StringRequest(
                 Request.Method.GET,
-                url,
+                url + User.username,
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        if(response.equals("Lobby not found")){
-                            Log.d("get lobby code error", response);
-                        }else {
+                        if(!response.equals("failure")){
                             code = Integer.parseInt(response);
                             lobbyCodeText.setText(response);
                             privateCodeText.setVisibility(View.VISIBLE);
