@@ -9,15 +9,15 @@ import java.io.Serializable;
  */
 public class User implements Serializable {
     public static int id;
-    private Player[] players = new Player[3];
+    public Player[] players = new Player[3];
 //    private enum color {
 //        RED,
 //        GREEN,
 //        BLUE;
 //    }
-    private String username;
-    private String password;
-    private String email;
+    public static String username;
+    public static String password;
+    private static String email;
 
     /**
      * Constructor creates a new User

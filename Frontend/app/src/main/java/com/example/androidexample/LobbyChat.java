@@ -1,7 +1,6 @@
 package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
@@ -14,7 +13,6 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import org.java_websocket.handshake.ServerHandshake;
 import org.w3c.dom.Text;
 
@@ -22,13 +20,15 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
     private Button backButton;
     private Button connectButton;
     private Button sendButton;
-    private Button unmuteButton;
-    private Button muteButton;
-    private Button applyButton;
+    private Button readyUpButton;
+    //private Button unmuteButton;
+    //private Button muteButton;
+    //private Button applyButton;
     private EditText message;
-    private EditText username;
+    //private EditText username;
     private TextView msgTv;
-    private Boolean isMuted = false;
+    //private Boolean isMuted = false;
+    public static int count = 0;
 
     private String base_URL = "ws://10.0.2.2:8080/chat/";
 
@@ -37,21 +37,23 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.lobby_chat);
 
-        username = findViewById(R.id.usernameETX);
-        message = findViewById(R.id.messageETX);
+        //username = findViewById(R.id.usernameETX);
         backButton = findViewById(R.id.backButton);
         connectButton = findViewById(R.id.connectButton);
+        message = findViewById(R.id.messageETX);
         sendButton = findViewById(R.id.sendButton);
+        readyUpButton = findViewById(R.id.ReadyUp);
         msgTv = findViewById(R.id.chatTextBox);
-        muteButton = findViewById(R.id.muteButton);
-        unmuteButton = findViewById(R.id.unmuteButton);
-        applyButton = findViewById(R.id.applyButton);
+        //muteButton = findViewById(R.id.muteButton);
+        //unmuteButton = findViewById(R.id.unmuteButton);
+        //applyButton = findViewById(R.id.applyButton);
 
         msgTv.setMovementMethod(new ScrollingMovementMethod());
 
         connectButton.setOnClickListener(view -> {
-            String serverUrl = base_URL + username.getText().toString();
-
+            String serverUrl = base_URL + User.username;
+            Lobby.playerUsernames[count] = User.username;
+            count++;
             // Establish WebSocket connection and set listener
             WebSocketManager.getInstance().connectWebSocket(serverUrl);
             WebSocketManager.getInstance().setWebSocketListener(LobbyChat.this);
@@ -59,7 +61,6 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
 
         sendButton.setOnClickListener(v -> {
             try {
-
                 // send message
                 WebSocketManager.getInstance().sendMessage(message.getText().toString());
             } catch (Exception e) {
@@ -67,25 +68,33 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
             }
         });
 
-        muteButton.setOnClickListener(v -> {
-            isMuted = true;
-        });
-
-        unmuteButton.setOnClickListener(v -> {
-            isMuted = false;
-        });
-
-        applyButton.setOnClickListener(v -> {
-            if (isMuted) {
-                msgTv.setText("");
+        readyUpButton.setOnClickListener(v -> {
+            try {
+                // send message
+                WebSocketManager.getInstance().sendMessage("Ready!");
+            } catch (Exception e) {
+                Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
         });
+
+//        muteButton.setOnClickListener(v -> {
+//            isMuted = true;
+//        });
+//
+//        unmuteButton.setOnClickListener(v -> {
+//            isMuted = false;
+//        });
+//
+//        applyButton.setOnClickListener(v -> {
+//            if (isMuted) {
+//                msgTv.setText("");
+//            }
+//        });
 
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /* when settings button is pressed, use intent to switch to settings Activity */
                 Intent intent = new Intent(LobbyChat.this, Lobby.class);
                 startActivity(intent);
             }
@@ -102,10 +111,8 @@ public class LobbyChat extends AppCompatActivity implements WebSocketListener{
          * to occur safely from a background or non-UI thread.
          */
         runOnUiThread(() -> {
-            if(isMuted == false) {
-                String s = msgTv.getText().toString();
-                msgTv.setText(s + "\n"+message);
-            }
+            String s = msgTv.getText().toString();
+            msgTv.setText(s + "\n"+message);
         });
     }
 

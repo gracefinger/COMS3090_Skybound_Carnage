@@ -41,8 +41,10 @@ public class Settings extends AppCompatActivity {
     private EditText editMusicVolume; //Variable holding user num input for music volume
     private EditText editSoundEffectVolume; //Variable holding user num input for sound effect volume
 
-    private Button backBtn; //Takes user back to main screen
+    private Button backBtn; //Takes user back to main screen, keeping them logged in
     private Button applyBtn; //sends a put request to server to save user's settings
+
+    private Button logoutBtn; //takes user back to main screen and logs them out
 
 
     private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/5";
@@ -102,6 +104,8 @@ public class Settings extends AppCompatActivity {
         backBtn = findViewById(R.id.backBtn);
         //button that applies settings; sending a PUT request to server
         applyBtn = findViewById(R.id.ApplyBtn);
+        //logout button
+        logoutBtn = findViewById(R.id.LogoutBtn);
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();
@@ -142,6 +146,17 @@ public class Settings extends AppCompatActivity {
                 putRequest();
                 Toast.makeText(getApplicationContext(), "success", Toast.LENGTH_LONG).show();
 
+            }
+        });
+        logoutBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                User.id = -1;
+                User.username = null;
+                User.password = null;
+                Intent intent = new Intent(Settings.this, Home.class);
+                intent.putExtra("IS_LOGGED_IN", false);
+                startActivity(intent);
             }
         });
     }

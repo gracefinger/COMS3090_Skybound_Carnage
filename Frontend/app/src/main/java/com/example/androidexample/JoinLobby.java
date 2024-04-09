@@ -19,8 +19,11 @@ public class JoinLobby extends AppCompatActivity{
     private Button backButton;
     public static Boolean fromJoin; //for keeping track in Lobby class whether the user came from the create lobby or join lobby file
     private Button joinBtn;
-    int code;
     private EditText codeEdtxt;
+    private int code;
+    private int playerCount;
+    private int timeLimit;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +37,8 @@ public class JoinLobby extends AppCompatActivity{
         Bundle extras = getIntent().getExtras();
         if(extras != null) {
             code = extras.getInt("LOBBY_CODE");
+            playerCount = extras.getInt("PLAYER_COUNT");
+            timeLimit = extras.getInt("TIME_LIMIT");
         }
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -50,6 +55,9 @@ public class JoinLobby extends AppCompatActivity{
             public void onClick(View v) {
                 if(codeEdtxt.getText().toString().equals(String.valueOf(code))){
                     Intent intent = new Intent(JoinLobby.this, Lobby.class);
+                    intent.putExtra("LOBBY_CODE", code);
+                    intent.putExtra("PLAYER_COUNT", playerCount);
+                    intent.putExtra("TIME_LIMIT", timeLimit);
                     startActivity(intent);
                 }else{
                     Toast.makeText(getApplicationContext(), "Invalid lobby code.", Toast.LENGTH_LONG).show();

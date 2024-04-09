@@ -8,17 +8,17 @@
     android:background="@color/main_theme_pink"
     android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/Lobby"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
-        android:text="Lobby"
-        android:textColor="@color/white"
-        android:layout_gravity="center"
-        android:textSize="30sp">
-    </TextView>
+        <TextView
+            android:id="@+id/Lobby"
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:text="Lobby"
+            android:textColor="@color/white"
+            android:textSize="30sp">
+        </TextView>
 
     <LinearLayout
         android:layout_width="500dp"
@@ -33,6 +33,7 @@
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="100dp"
             android:text="Player 1"
+            android:visibility="invisible"
             android:textColor="@color/white"
             android:layout_gravity="center"
             android:textSize="20sp">
@@ -50,8 +51,17 @@
             android:textSize="20sp">
         </TextView>
 
-
-
+        <TextView
+            android:id="@+id/Status1"
+            android:layout_marginTop="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:visibility="invisible"
+            android:text="Empty"
+            android:textSize="20sp"
+            android:textColor="@color/white">
+        </TextView>
 
     </LinearLayout>
 
@@ -65,6 +75,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:visibility="invisible"
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="100dp"
             android:text="Player 2"
@@ -85,6 +96,17 @@
             android:textSize="20sp">
         </TextView>
 
+        <TextView
+            android:id="@+id/Status2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:visibility="invisible"
+            android:text="Empty"
+            android:layout_marginTop="10dp"
+            android:textSize="20sp"
+            android:textColor="@color/white">
+        </TextView>
 
     </LinearLayout>
 
@@ -102,6 +124,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="100dp"
+            android:visibility="invisible"
             android:text="Player 3"
             android:textColor="@color/white"
             android:layout_gravity="center"
@@ -120,6 +143,17 @@
             android:textSize="20sp">
         </TextView>
 
+        <TextView
+            android:id="@+id/Status3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:visibility="invisible"
+            android:text="Empty"
+            android:layout_marginTop="10dp"
+            android:textSize="20sp"
+            android:textColor="@color/white">
+        </TextView>
 
     </LinearLayout>
 
@@ -135,6 +169,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="100dp"
+            android:visibility="invisible"
             android:text="Player 4"
             android:textColor="@color/white"
             android:layout_gravity="center"
@@ -153,9 +188,17 @@
             android:textSize="20sp">
         </TextView>
 
-
-
-
+        <TextView
+            android:id="@+id/Status4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="10dp"
+            android:visibility="invisible"
+            android:text="Empty"
+            android:textSize="20sp"
+            android:textColor="@color/white">
+        </TextView>
 
     </LinearLayout>
 
@@ -171,6 +214,7 @@
             android:id="@+id/playBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:visibility="invisible"
             android:text="Play"
             android:layout_marginRight="10dp"
             android:backgroundTint="@color/black">
@@ -180,7 +224,7 @@
             android:id="@+id/backBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Back to Game-Mode Select"
+            android:text="Back"
             android:layout_marginRight="10dp"
             android:backgroundTint="@color/black">
         </Button>
