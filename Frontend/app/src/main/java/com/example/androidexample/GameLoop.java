@@ -1,5 +1,7 @@
 package com.example.androidexample;
 
+import static com.example.androidexample.Game.drawPause;
+
 import android.graphics.Canvas;
 import android.util.Log;
 import android.view.Surface;
@@ -10,11 +12,13 @@ import java.util.zip.Adler32;
 public class GameLoop extends Thread{
     public static final double MAX_UPS = 60.0;
     private static final double UPS_PERIOD = 1E+3/MAX_UPS;
-    private boolean isRunning = false;
+    public static boolean isRunning = false;
     private SurfaceHolder surfaceHolder;
     private com.example.androidexample.Game game;
     private double averageUPS;
     private double averageFPS;
+
+    final Object lock = new Object();
 
     public GameLoop(com.example.androidexample.Game game, SurfaceHolder surfaceHolder) {
         this.surfaceHolder = surfaceHolder;
@@ -31,7 +35,7 @@ public class GameLoop extends Thread{
 
     public void startLoop() {
         Log.d("GameLoop.java", "startLoop()");
-        isRunning = true;
+            isRunning = true;
         start();
     }
 
@@ -64,6 +68,19 @@ public class GameLoop extends Thread{
             catch (IllegalArgumentException e){
                 e.printStackTrace();
             }
+
+           /* while (drawPause) {
+                try {
+                    lock.wait();
+                } catch (InterruptedException e) {
+                    // Handle exception here
+                }
+            }
+
+            synchronized (lock) {
+                drawPause = false;
+                lock.notify();
+            }*/
 
 
 

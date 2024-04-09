@@ -1,7 +1,7 @@
 package com.example.androidexample;
 
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
-import static com.example.androidexample.MultiPlayerGameplay.messageResponseCounter;
+import static com.example.androidexample.GameLoop.isRunning;
 
 import android.app.Activity;
 import android.content.Context;
@@ -20,6 +20,8 @@ import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.Player;
 import com.example.androidexample.gamepanel.GameOver;
 import com.example.androidexample.gamepanel.Joystick;
+import com.example.androidexample.gamepanel.Pause;
+import com.example.androidexample.gamepanel.PauseButton;
 import com.example.androidexample.gamepanel.Performance;
 
 import java.util.ArrayList;
@@ -36,6 +38,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private final Joystick joystick;
     private final Performance performance;
+    private boolean gameIsPaused = false;
     private GameLoop gameLoop;
     private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
@@ -43,8 +46,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int joystickPointerId = 0;
     private int numberOfAttacksToCheck = 0;
     private GameOver gameOver;
-    private Pause pauseButton;
+    private Pause pause;
+    private PauseButton pauseButton;
     private GameDisplay gameDisplay;
+    public static boolean drawPause = false;
 
     public Game(Context context) {
         super(context);
@@ -59,7 +64,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Initialize game panels
         performance = new Performance(getContext(), gameLoop);
         gameOver = new GameOver(getContext());
-        //pauseButton = new Pause(getContext());
+        pause = new Pause(getContext());
+        pauseButton = new PauseButton(getContext());
         joystick = new Joystick(275,700,70,40);
 
         // Initialize player
@@ -92,6 +98,16 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         //Handle Touch Event Actions
         switch(event.getActionMasked()){
             case MotionEvent.ACTION_DOWN:
+                    if (PauseButton.contains((int) event.getX(), (int) event.getY())) {
+                        // The text was clicked, perform an action
+                        if (!drawPause) {
+                            drawPause = true;
+                            gameIsPaused = true;
+                        } else {
+                            drawPause = false;
+                            gameIsPaused = false;
+                        }
+                    }
             case MotionEvent.ACTION_POINTER_DOWN:
                 if (joystick.getIsPressed()){
                     // Joystick was pressed before this event --> attack
@@ -146,7 +162,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         super.draw(canvas);
 
         joystick.draw(canvas);
+        pauseButton.draw(canvas);
         player.draw(canvas, gameDisplay);
+
+        if (drawPause) {
+            Pause.draw(canvas);
+        }
 
         for (Enemy enemy : enemyList){
             enemy.draw(canvas, gameDisplay);
@@ -168,56 +189,58 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     public void update() {
 
-        //If player dead, stop updating
-        if(player.getHealthPoints() <= 0){
-            return;
-        }
-
-        joystick.update();
-        player.update();
-        for (Ally ally : allyArrayList) {
-            ally.update();
-        }
-
-        if (Enemy.readyToSpawn()){
-            enemyList.add(new Enemy(getContext(), player));
-        }
-
-        while (numberOfAttacksToCheck > 0) {
-            attackList.add(new Attack(getContext(), player));
-            numberOfAttacksToCheck--;
-        }
-        for (Enemy enemy : enemyList){
-            enemy.update();
-        }
-
-        for (Attack attack : attackList){
-            attack.update();
-        }
-
-        //Iterate and check if colliding with enemy
-        Iterator<Enemy> iteratorEnemy = enemyList.iterator();
-        while(iteratorEnemy.hasNext()){
-            Circle enemy = iteratorEnemy.next();
-            if (Circle.isColliding(enemy, player)){
-                iteratorEnemy.remove();
-                player.setHealthPoints(player.getHealthPoints() - 1);
-                continue;
+        if (!gameIsPaused) {
+            //If player dead, stop updating
+            if (player.getHealthPoints() <= 0) {
+                return;
             }
 
-            Iterator<Attack> iteratorAttack = attackList.iterator();
-            while (iteratorAttack.hasNext()){
-                Circle attack = iteratorAttack.next();
-                // remove
-                if(Circle.isColliding(attack,enemy)){
-                    iteratorAttack.remove();
+            joystick.update();
+            player.update();
+            for (Ally ally : allyArrayList) {
+                ally.update();
+            }
+
+            if (Enemy.readyToSpawn()) {
+                enemyList.add(new Enemy(getContext(), player));
+            }
+
+            while (numberOfAttacksToCheck > 0) {
+                attackList.add(new Attack(getContext(), player));
+                numberOfAttacksToCheck--;
+            }
+            for (Enemy enemy : enemyList) {
+                enemy.update();
+            }
+
+            for (Attack attack : attackList) {
+                attack.update();
+            }
+
+            //Iterate and check if colliding with enemy
+            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            while (iteratorEnemy.hasNext()) {
+                Circle enemy = iteratorEnemy.next();
+                if (Circle.isColliding(enemy, player)) {
                     iteratorEnemy.remove();
-                    break;
+                    player.setHealthPoints(player.getHealthPoints() - 1);
+                    continue;
+                }
+
+                Iterator<Attack> iteratorAttack = attackList.iterator();
+                while (iteratorAttack.hasNext()) {
+                    Circle attack = iteratorAttack.next();
+                    // remove
+                    if (Circle.isColliding(attack, enemy)) {
+                        iteratorAttack.remove();
+                        iteratorEnemy.remove();
+                        break;
+                    }
                 }
             }
-        }
 
-        gameDisplay.update();
+            gameDisplay.update();
+        }
 
     }
 
