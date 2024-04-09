@@ -155,7 +155,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
                 if (isPaused && ExitButton.contains((int) event.getX(), (int) event.getY())) {
                     exitGameGetRequest();
-                    exitGamePutRequest();
+                    //exitGamePutRequest();
                     Intent intent = new Intent(Game.this.getContext(), Home.class);
                     getContext().startActivity(intent);
                 }
@@ -394,7 +394,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
                             Log.d("GETRESPONSE", response);
 
-                            //exitGamePutRequest();
+                            exitGamePutRequest();
                             Log.d("USERID", String.valueOf(User.id));
                             Log.d("JSONOBJECT", JObject.toString());
                             //Log.d("USERID", String.valueOf(User.id));
