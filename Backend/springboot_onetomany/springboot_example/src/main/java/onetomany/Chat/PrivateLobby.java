@@ -33,7 +33,7 @@ public class PrivateLobby {
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
     private static LobbyRepository lobbyRepository;
-//    private static PlayerRepository playerRepository;
+
     // Maps to store sessions and usernames
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
@@ -62,33 +62,6 @@ public class PrivateLobby {
         lobbyRepository = repo;
     }
 
-    @GetMapping("/getLobby")
-    public String getLobbyCode(@PathParam("lobbyCode") String lobbyCode) {
-        // Retrieve the Lobby object from the repository
-        Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
-        if (lobby == null) {
-            return "Lobby not found";
-        }
-        // Return the lobby code from the Lobby object
-        return "Lobby Code: " + lobby.getLobbyCode();
-    }
-//    @Autowired
-//    public void setPlayerRepository (PlayerRepository repo){
-//        playerRepository =repo;
-//    }
-//    // Method to add a player to a lobby
-//    public void addPlayerToLobby(Player player, Lobby lobby) {
-//        // Ensure the Lobby is persisted
-//        if (lobby.getId() == null) {
-//            lobbyRepository.save(lobby);
-//        }
-//
-//        // Set the Lobby for the Player
-//        player.setLobby(lobby);
-//
-//        // Save the Player
-//        playerRepository.save(player);
-//    }
     // Method called when a new WebSocket connection is opened
     @OnOpen
     public void onOpen(Session session, @PathParam("id") int id, @PathParam("lobbyCode") String lobbyCode) throws IOException {
@@ -222,9 +195,8 @@ public class PrivateLobby {
         }
         return sb.toString();
     }
-    public String generateLobbyCode() {
-        return String.format("%03d", random.nextInt(1000));
-    }
+
 
 }
+
 

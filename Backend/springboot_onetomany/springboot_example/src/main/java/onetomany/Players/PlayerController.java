@@ -1,5 +1,8 @@
 package onetomany.Players;
 
+import onetomany.Chat.ChatSocket;
+import onetomany.Chat.Lobby;
+import onetomany.Chat.LobbyRepository;
 import onetomany.Stats.Stats;
 import onetomany.Stats.StatsRepository;
 import onetomany.Accounts.Account;
@@ -19,6 +22,9 @@ public class PlayerController {
     AccountRepository AccountRepository;
     @Autowired
     StatsRepository StatsRepository;
+    @Autowired
+    LobbyRepository LobbyRepository;
+
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
@@ -45,9 +51,12 @@ public class PlayerController {
             }
 
         }
-
         return PlayersList;
-
+    }
+    public String getLobbyCodeId(int id) {
+        Player player = PlayerRepository.findById(id);
+        Lobby lobby = player.getLobby();
+        return lobby.getLobbyCode();
     }
 
     @PostMapping(path = "/Players")
@@ -98,4 +107,5 @@ public class PlayerController {
 
         return success;
     }
+
 }
