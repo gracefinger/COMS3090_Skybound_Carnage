@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 public class GameModeSelect extends AppCompatActivity{
 
-    private Button mPlayerBtn, sPlayerBtn, changeAvatarBtn, exitGameBtn;
+    private Button mPlayerBtn, sPlayerBtn, exitGameBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,13 +53,13 @@ public class GameModeSelect extends AppCompatActivity{
             }
         });
 
-        changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
+       /* changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameModeSelect.this, CharacterCustomization.class);
                 startActivity(intent);  // go to Character Customization
             }
-        });
+        });*/
 
         exitGameBtn.setOnClickListener(new View.OnClickListener() {
             @Override
