@@ -103,7 +103,7 @@ public class Settings extends AppCompatActivity {
         //button that applies settings; sending a PUT request to server
         applyBtn = findViewById(R.id.ApplyBtn);
 
-        url += 6;
+        url += User.id;
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();
@@ -301,7 +301,7 @@ public class Settings extends AppCompatActivity {
                     new Response.Listener<JSONObject>() {
                         @Override
                         public void onResponse(JSONObject response) {
-                            Log.d("Volley Response", response.toString());
+                            Log.d("Put Response", response.toString());
                             //masterVolume, masterSound, musicVolume, musicSound, sfxVolume, sfxSound, volume is double and sound is boolean
                             /*JSONObject jsonBody = new JSONObject();
                             try {

@@ -210,9 +210,9 @@ public class PlayerSelection extends AppCompatActivity{
                     public void onResponse(String response) {
                         Log.d("Player id", String.valueOf(User.id));
                         textBoxString = "";
+                        Log.d("DARESPONSE", response);
                         for (int i = 0; i < response.length(); i++) {
                             textBoxString += response.charAt(i);
-                            Log.d("DARESPONSE", response);
                             if (response.charAt(i) == ';') {
                                 if (playerIterator == 0) {
                                     firstPlayerExists = true;
@@ -234,7 +234,7 @@ public class PlayerSelection extends AppCompatActivity{
                                     } else if (stringIterator == 3) {
                                         firstUserId = textBoxString;
                                         firstUserId = firstUserId.replace(";", "");
-                                        Log.d("FirstuserIdString", firstUserId);
+                                        //Log.d("FirstuserIdString", firstUserId);
                                         stringClearer();
                                         playerIterator++;
                                         didPlayerIterate = true;
@@ -373,6 +373,7 @@ public class PlayerSelection extends AppCompatActivity{
                             userLevel = JObject.getInt("level");
                             userIsSinglePlayer = JObject.getBoolean("isSingleplayer");
                             userIsActive = JObject.getBoolean("active");
+                            Log.d("JObject", JObject.toString());
                             putRequest();
                             Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
                         } catch (JSONException e) {
@@ -483,6 +484,7 @@ public class PlayerSelection extends AppCompatActivity{
         } else if (buttonText.equals("Delete")) {
             if (firstDeleteButtonPressed) {
                 deleteUrl += "/" + firstUserId;
+                Log.d("THEDELETEURL", deleteUrl);
                 firstDeleteButtonPressed = false;
             } else if (secondDeleteButtonPressed) {
                 deleteUrl += "/" + secondUserId;

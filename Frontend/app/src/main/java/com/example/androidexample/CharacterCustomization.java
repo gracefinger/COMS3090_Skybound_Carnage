@@ -163,9 +163,9 @@ public class CharacterCustomization extends AppCompatActivity{
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
-            putBody.put("saveId", 2);
-            putBody.put("shape", 69);
-            putBody.put("xp", 69);
+            //putBody.put("saveId", 2);
+            putBody.put("shape", 3);
+            putBody.put("xp", 0);
             putBody.put("active", true);
             Log.d("Volley Array", putBody.toString());
         } catch (Exception e){
