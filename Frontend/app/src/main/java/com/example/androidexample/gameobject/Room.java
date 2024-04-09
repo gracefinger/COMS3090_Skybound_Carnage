@@ -15,16 +15,33 @@ public class Room extends GameObject{
     protected Paint paint;
     protected RectF rectF;
     protected float left, top, right, bottom;
+    private int id;
+    private int x;
+    private int y;
+    private int xLen;
+    private int yLen;
+    private boolean isRoom;
+    private int hallCount;
 
-    //positionX and positionY represent the center coordinates of the room
-    public Room(double positionX, double positionY, double xLen, double yLen, Context context) {
+
+    //positionX and positionY represent the left corner coordinates of the room
+    public Room(double positionX, double positionY, double xLen, double yLen, int id, boolean isRoom, int HallCount, Context context) {
         super(positionX, positionY);
+
+        this.id = id;
+        this.x = (int)positionX;
+        this.y = (int)positionY;
+        this.xLen = (int)xLen;
+        this.yLen = (int)yLen;
+        this.isRoom = isRoom;
+        this.hallCount = hallCount;
+
         paint = new Paint();
         paint.setColor(ContextCompat.getColor(context, R.color.gray));
-        left = (float) (positionX - xLen/2);
-        top = (float) (positionY + yLen/2);
-        right = (float) (positionX + xLen/2);
-        bottom = (float) (positionY - yLen/2);
+        left = (float) (positionX);
+        top = (float) (positionY + yLen);
+        right = (float) (positionX + xLen);
+        bottom = (float) (positionY);
         rectF = new RectF(left, top, right, bottom);
     }
 
@@ -40,6 +57,5 @@ public class Room extends GameObject{
     @Override
     public void update() {
         //if player moves to room boundary, keep them in bounds
-
     }
 }
