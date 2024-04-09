@@ -154,13 +154,13 @@ public class CreateLobby extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 if(!isPublic) {
-                    getCodeRequest();
+                    //getCodeRequest();
                     //hard-coded for testing
-//                    code = 1234;
-//                    privateCodeText.setVisibility(View.VISIBLE);
-//                    lobbyCodeText.setText(String.valueOf(code));
-//                    lobbyCodeText.setVisibility(View.VISIBLE);
-//                    playButton.setVisibility(View.VISIBLE);
+                    code = 1234;
+                    privateCodeText.setVisibility(View.VISIBLE);
+                    lobbyCodeText.setText(String.valueOf(code));
+                    lobbyCodeText.setVisibility(View.VISIBLE);
+                    playButton.setVisibility(View.VISIBLE);
                 }else{
                     //TODO: public lobby
                 }
