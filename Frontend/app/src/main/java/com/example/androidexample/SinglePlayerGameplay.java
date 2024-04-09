@@ -28,7 +28,7 @@ public class SinglePlayerGameplay extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        Log.d("MainActivity.java","onCreate()");
+        Log.d("SinglePlayerGameplay.java","onCreate()");
         super.onCreate(savedInstanceState);
 
 
@@ -46,21 +46,21 @@ public class SinglePlayerGameplay extends AppCompatActivity {
 
     @Override
     protected void onStart(){
-        Log.d("MainActivity.java","onStart()");
+        Log.d("SinglePlayerGameplay.java","onStart()");
         super.onStart();
 
     }
 
     @Override
     protected void onResume(){
-        Log.d("MainActivity.java","onResume()");
+        Log.d("SinglePlayerGameplay.java","onResume()");
         super.onResume();
 
     }
 
     @Override
     protected void onPause(){
-        Log.d("MainActivity.java","onPause()");
+        Log.d("SinglePlayerGameplay.java","onPause()");
         game.pause();
         super.onPause();
 
@@ -68,21 +68,21 @@ public class SinglePlayerGameplay extends AppCompatActivity {
 
     @Override
     protected void onStop(){
-        Log.d("MainActivity.java","onStop()");
+        Log.d("SinglePlayerGameplay.java","onStop()");
         super.onStop();
 
     }
 
     @Override
     protected void onDestroy(){
-        Log.d("MainActivity.java","onDestroy()");
+        Log.d("SinglePlayerGameplay.java","onDestroy()");
         super.onDestroy();
 
     }
 
     @Override
     public void onBackPressed() {
-        Log.d("MainActivity.java", "onBackPressed()");
+        Log.d("SinglePlayerGameplay.java", "onBackPressed()");
         // This prevents the back button from doing anything
         // super.onBackPressed();
     }

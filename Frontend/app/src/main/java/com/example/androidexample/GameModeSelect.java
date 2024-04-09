@@ -52,8 +52,7 @@ public class GameModeSelect extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-
-        /*changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
+       /* changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameModeSelect.this, CharacterCustomization.class);
