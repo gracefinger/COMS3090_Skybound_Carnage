@@ -25,14 +25,14 @@ public class Room extends GameObject{
 
 
     //positionX and positionY represent the left corner coordinates of the room
-    public Room(double positionX, double positionY, double xLen, double yLen, int id, boolean isRoom, int HallCount, Context context) {
+    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, Context context) {
         super(positionX, positionY);
 
         this.id = id;
-        this.x = (int)positionX;
-        this.y = (int)positionY;
-        this.xLen = (int)xLen;
-        this.yLen = (int)yLen;
+        this.x = positionX;
+        this.y = positionY;
+        this.xLen = xLen;
+        this.yLen = yLen;
         this.isRoom = isRoom;
         this.hallCount = hallCount;
 

@@ -310,19 +310,28 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         rooms = new ArrayList<>();
                         Log.d("JSONArray response", response.toString());
                         try {
+                            //j will store the index of the Game.ArrayList<Room> so that there are no nulls
+                            //(j will only increment if it is not null, while i will always increment through the response array)
+                            int j = 0;
                             // Parse each JSON object in the array
                             for (int i = 0; i < response.length(); i++) {
-                                JSONObject jsonObject = response.getJSONObject(i);
-                                /*Extract values from JSON and create Room object*/
-                                int id = jsonObject.getInt("id");
-                                int x = jsonObject.getInt("x");
-                                int y = jsonObject.getInt("y");
-                                int xLen = jsonObject.getInt("xLen");
-                                int yLen = jsonObject.getInt("yLen");
-                                boolean isRoom = jsonObject.getBoolean("room");
-                                int hallCount = jsonObject.getInt("hallCount");
-                                Room room = new Room(x, y, xLen, yLen, i, isRoom, hallCount, context);
-                                rooms.add(room);
+                                        //Log.d("FOR LOOP", response.getJSONObject(i).toString());
+                                if(response.getJSONObject(i) != null) {
+                                    JSONObject jsonObject = response.getJSONObject(i);
+                                        //Log.d("INNER IF", jsonObject.toString());
+                                    /*Extract values from JSON and create Room object*/
+                                    int id = jsonObject.getInt("id");
+                                    int x = jsonObject.getInt("x");
+                                    int y = jsonObject.getInt("y");
+                                    int xLen = jsonObject.getInt("xLen");
+                                    int yLen = jsonObject.getInt("yLen");
+                                    int hallCount = jsonObject.getInt("hallCount");
+                                    boolean isRoom = jsonObject.getBoolean("room");
+                                    Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context);
+                                    rooms.add(room);
+                                    Log.d("parsed in x value data", String.valueOf((int)rooms.get(j).getPositionX()));
+                                    j++;
+                                }
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
