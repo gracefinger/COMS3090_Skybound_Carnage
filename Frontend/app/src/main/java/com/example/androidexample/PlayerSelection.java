@@ -208,9 +208,9 @@ public class PlayerSelection extends AppCompatActivity{
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        Log.d("Player id", String.valueOf(User.id));
+                        //Log.d("Player id", String.valueOf(User.id));
                         textBoxString = "";
-                        Log.d("DARESPONSE", response);
+                        //Log.d("DARESPONSE", response);
                         for (int i = 0; i < response.length(); i++) {
                             textBoxString += response.charAt(i);
                             if (response.charAt(i) == ';') {
