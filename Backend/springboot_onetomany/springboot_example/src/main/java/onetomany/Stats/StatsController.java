@@ -67,6 +67,21 @@ public class StatsController {
         return StatsRepository.findById(id);
     }
 
+    @PutMapping(path = "/Stats/Player/{id}")
+    Stats updateStatsByPlayer(@PathVariable int id, @RequestBody Stats request){
+        int sid = PlayerRepository.findById(id).getStats().getId();
+        if(request == null || sid == 0){return null;}
+        StatsRepository.findById(sid).setFloor(request.getFloor());
+        StatsRepository.findById(sid).setHealth(request.getHealth());
+        StatsRepository.findById(sid).setItems(request.getItems());
+        StatsRepository.findById(sid).setKills(request.getKills());
+        StatsRepository.findById(sid).setLevel(request.getLevel());
+        StatsRepository.findById(sid).setTimeLeft(request.getTimeLeft());
+        StatsRepository.findById(sid).setXp(request.getXp());
+        StatsRepository.save(StatsRepository.findById(sid));
+        return StatsRepository.findById(sid);
+    }
+
     @DeleteMapping(path = "/Stats/{id}")
     String deleteStats(@PathVariable int id){
         StatsRepository.deleteById(id);
