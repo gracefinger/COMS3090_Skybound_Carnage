@@ -31,8 +31,8 @@ public class Player {
     @OneToOne(mappedBy = "player", cascade = CascadeType.ALL)
     private Stats stats;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "lobby_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "lobby_id")
     private Lobby lobby;
     public Lobby getLobby() {
         return lobby;

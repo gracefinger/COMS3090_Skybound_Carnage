@@ -20,6 +20,9 @@ public class StatsController {
 
     @Autowired
     StatsRepository StatsRepository;
+
+    @Autowired
+    PlayerRepository PlayerRepository;
     
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -33,6 +36,11 @@ public class StatsController {
     @GetMapping(path = "/Stats/{id}")
     Stats getStatsById(@PathVariable int id){
         return StatsRepository.findById(id);
+    }
+
+    @GetMapping(path = "/Stats/Player/{id}")
+    Stats getStatsByPlayer(@PathVariable int id) {
+        return PlayerRepository.findById(id).getStats();
     }
 
     @PostMapping(path = "/Stats")
@@ -57,6 +65,21 @@ public class StatsController {
         StatsRepository.findById(id).setXp(request.getXp());
         StatsRepository.save(StatsRepository.findById(id));
         return StatsRepository.findById(id);
+    }
+
+    @PutMapping(path = "/Stats/Player/{id}")
+    Stats updateStatsByPlayer(@PathVariable int id, @RequestBody Stats request){
+        int sid = PlayerRepository.findById(id).getStats().getId();
+        if(request == null || sid == 0){return null;}
+        StatsRepository.findById(sid).setFloor(request.getFloor());
+        StatsRepository.findById(sid).setHealth(request.getHealth());
+        StatsRepository.findById(sid).setItems(request.getItems());
+        StatsRepository.findById(sid).setKills(request.getKills());
+        StatsRepository.findById(sid).setLevel(request.getLevel());
+        StatsRepository.findById(sid).setTimeLeft(request.getTimeLeft());
+        StatsRepository.findById(sid).setXp(request.getXp());
+        StatsRepository.save(StatsRepository.findById(sid));
+        return StatsRepository.findById(sid);
     }
 
     @DeleteMapping(path = "/Stats/{id}")

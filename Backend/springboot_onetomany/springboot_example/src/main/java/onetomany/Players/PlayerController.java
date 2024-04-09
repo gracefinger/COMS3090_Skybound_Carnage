@@ -75,7 +75,7 @@ public class PlayerController {
         Stats stats = new Stats();
         stats.setPlayer(PlayerRepository.findById(Player.getId()));
         StatsRepository.save(stats);
-        Player.setStats(stats);
+        Player.setStats(StatsRepository.findById(stats.getId()));
         PlayerRepository.save(Player);
         return String.valueOf(Player.getId());
     }
