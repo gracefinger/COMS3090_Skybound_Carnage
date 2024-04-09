@@ -63,7 +63,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Initialize player
         //player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
         player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
-        WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
+        //WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
         // Initialize enemy
         setFocusable(true);
         // Initialize Allies
