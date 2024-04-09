@@ -16,6 +16,8 @@ import javax.websocket.Session;
 import javax.websocket.server.PathParam;
 import javax.websocket.server.ServerEndpoint;
 
+import onetomany.Players.Player;
+import onetomany.Players.PlayerRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +33,7 @@ public class PrivateLobby {
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
     private static LobbyRepository lobbyRepository;
+
     // Maps to store sessions and usernames
     private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
     private static Map<String, Session> usernameSessionMap = new Hashtable<>();
@@ -57,17 +60,6 @@ public class PrivateLobby {
     @Autowired
     public void setLobbyRepository(LobbyRepository repo) {
         lobbyRepository = repo;
-    }
-
-    @GetMapping("/getLobby")
-    public String getLobbyCode(@PathParam("lobbyCode") String lobbyCode) {
-        // Retrieve the Lobby object from the repository
-        Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
-        if (lobby == null) {
-            return "Lobby not found";
-        }
-        // Return the lobby code from the Lobby object
-        return "Lobby Code: " + lobby.getLobbyCode();
     }
 
     // Method called when a new WebSocket connection is opened
@@ -126,9 +118,12 @@ public class PrivateLobby {
             // Broadcast the message to all users in the same lobby
             broadcast(username + ": " + message, lobbyCode);
         }
-
         // Save the message to the repository
         msgRepo.save(new Message(username, message));
+//        // Broadcast the disconnection message to all users in the lobby
+//        if (lobbyCode != null) {
+//            broadcast(username + " disconnected", lobbyCode);
+//        }
     }
 
     // Method called when a WebSocket connection is closed
@@ -200,9 +195,8 @@ public class PrivateLobby {
         }
         return sb.toString();
     }
-    public String generateLobbyCode() {
-        return String.format("%03d", random.nextInt(1000));
-    }
+
 
 }
+
 

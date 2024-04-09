@@ -33,13 +33,7 @@ public class Lobby {
     @OneToMany(mappedBy = "lobby", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Player> players = new ArrayList<>();
 
-    // add player to lobby
-    public void addPlayer(Player player) {
-        players.add(player);
-        player.setLobby(this);
-        playerRepository.save(player);  // save the player
-        lobbyRepository.save(this);     // save the lobby
-    }
+    // Constructors, getters, and setters
 
 
     public int getId() {
@@ -64,17 +58,6 @@ public class Lobby {
 
     public void setPlayers(List<Player> players) {
         this.players = players;
-    }
-
-    // remove player from lobby
-    public void removePlayer(Player player) {
-        players.remove(player);
-        player.setLobby(null);
-    }
-    private static final Random random = new Random();
-
-    public String generateLobbyCode() {
-        return String.format("%03d", random.nextInt(1000));
     }
 }
 
