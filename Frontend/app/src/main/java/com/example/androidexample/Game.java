@@ -299,6 +299,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     }
 
 
+
+
     private void generateRoomsRequest() {
         JsonArrayRequest request = new JsonArrayRequest(
                 Request.Method.GET,
@@ -419,8 +421,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 //        // Adding request to request queue
 //        VolleySingleton.getInstance(context.getApplicationContext()).addToRequestQueue(request);
 //    }
-
-
 //    private void exitGamePutRequest() {
 //
 //        //firstKillsText.setText(response);

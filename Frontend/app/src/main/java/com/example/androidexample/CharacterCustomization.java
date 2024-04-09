@@ -127,7 +127,8 @@ public class CharacterCustomization extends AppCompatActivity{
 
     private void postRequest() {
 
-        url = "http://coms-309-020.class.las.iastate.edu:8080/3/Players";
+        url = "http://coms-309-020.class.las.iastate.edu:8080/" + User.id + "/Players";
+        Log.d("url", url);
 
         if (userColor.equals("red")) {
             userColorInt = 1;
@@ -162,9 +163,9 @@ public class CharacterCustomization extends AppCompatActivity{
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
-            putBody.put("saveId", 2);
-            putBody.put("shape", 69);
-            putBody.put("xp", 69);
+            //putBody.put("saveId", 2);
+            putBody.put("shape", 3);
+            putBody.put("xp", 0);
             putBody.put("active", true);
             Log.d("Volley Array", putBody.toString());
         } catch (Exception e){

@@ -52,7 +52,6 @@ public class GameModeSelect extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-
        /* changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

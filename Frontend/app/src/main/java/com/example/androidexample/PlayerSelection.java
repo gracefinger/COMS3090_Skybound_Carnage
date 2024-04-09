@@ -91,7 +91,7 @@ public class PlayerSelection extends AppCompatActivity{
 
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Players/Play/" + User.id;
     //private String url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/playerdata";
     private String deleteUrl = "http://coms-309-020.class.las.iastate.edu:8080/Players";
 
@@ -122,7 +122,7 @@ public class PlayerSelection extends AppCompatActivity{
         thirdFloorsText = findViewById(R.id.player3Floors);
 
         //url += Signup.GlobalAccId;
-        url += User.id;
+        //url += User.id;
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -208,7 +208,9 @@ public class PlayerSelection extends AppCompatActivity{
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
+                        //Log.d("Player id", String.valueOf(User.id));
                         textBoxString = "";
+                        //Log.d("DARESPONSE", response);
                         for (int i = 0; i < response.length(); i++) {
                             textBoxString += response.charAt(i);
                             if (response.charAt(i) == ';') {
@@ -232,6 +234,7 @@ public class PlayerSelection extends AppCompatActivity{
                                     } else if (stringIterator == 3) {
                                         firstUserId = textBoxString;
                                         firstUserId = firstUserId.replace(";", "");
+                                        //Log.d("FirstuserIdString", firstUserId);
                                         stringClearer();
                                         playerIterator++;
                                         didPlayerIterate = true;
@@ -370,6 +373,7 @@ public class PlayerSelection extends AppCompatActivity{
                             userLevel = JObject.getInt("level");
                             userIsSinglePlayer = JObject.getBoolean("isSingleplayer");
                             userIsActive = JObject.getBoolean("active");
+                            Log.d("JObject", JObject.toString());
                             putRequest();
                             Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
                         } catch (JSONException e) {
@@ -480,6 +484,7 @@ public class PlayerSelection extends AppCompatActivity{
         } else if (buttonText.equals("Delete")) {
             if (firstDeleteButtonPressed) {
                 deleteUrl += "/" + firstUserId;
+                Log.d("THEDELETEURL", deleteUrl);
                 firstDeleteButtonPressed = false;
             } else if (secondDeleteButtonPressed) {
                 deleteUrl += "/" + secondUserId;

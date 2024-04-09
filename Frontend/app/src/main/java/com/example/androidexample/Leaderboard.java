@@ -146,7 +146,7 @@ public class Leaderboard extends AppCompatActivity {
 
                 textBox.setText("");
                 //url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global";
-                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/local/3";
+                url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/local/" + User.id;
                 globalLocalGetRequest();
             }
         });

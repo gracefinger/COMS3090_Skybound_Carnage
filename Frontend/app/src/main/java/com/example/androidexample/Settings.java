@@ -47,7 +47,7 @@ public class Settings extends AppCompatActivity {
     private Button logoutBtn; //takes user back to main screen and logs them out
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/5";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/" + User.id;
     //"https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Settings"
     //"http://coms-309-020.class.las.iastate.edu:8080/Settings/5"
     private Button sendButton;
@@ -106,6 +106,8 @@ public class Settings extends AppCompatActivity {
         applyBtn = findViewById(R.id.ApplyBtn);
         //logout button
         logoutBtn = findViewById(R.id.LogoutBtn);
+
+        //url += User.id;
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();
@@ -175,18 +177,29 @@ public class Settings extends AppCompatActivity {
                                 masterVolume = response.getString("masterVolume");
                                 musicVolume = response.getString("musicVolume");
                                 effectsVolume = response.getString("sfxVolume");
+
+
+
+
+
                                 editMasterVolume.setText(masterVolume);
                                 editMusicVolume.setText(musicVolume);
                                 editSoundEffectVolume.setText(effectsVolume);
+
+
 
                                 //Following six lines should check JSON object for boolean variables
                                 //and set switches in correct order when user opens up screen
                                 isMasterEnabled = response.getBoolean("masterSound");
                                 isMusicEnabled = response.getBoolean("musicSound");
                                 isEffectsEnabled = response.getBoolean("sfxSound");
+
+
+
                                 masterSwitch.setChecked(isMasterEnabled);
                                 musicSwitch.setChecked(isMusicEnabled);
                                 soundEffectSwitch.setChecked(isEffectsEnabled);
+
 
 
                             } catch (JSONException e) {
@@ -228,7 +241,7 @@ public class Settings extends AppCompatActivity {
         private void putRequest() {
 
             // Convert input to JSONObject
-            JSONObject putBody = null;
+            JSONObject putBody = new JSONObject();
             try {
                 // etRequest should contain a JSON object string as your POST body
                 // similar to what you would have in POSTMAN-body field
@@ -236,13 +249,61 @@ public class Settings extends AppCompatActivity {
 
                // putBody = new JSONObject(url.toString());
 
+                String jsonEditMaster = editMasterVolume.getText().toString();
+                String jsonEditMusic = editMusicVolume.getText().toString();
+                String jsonEditEffects = editSoundEffectVolume.getText().toString();
 
-                putBody = new JSONObject("{\"masterVolume\":\"" + masterVolume + "\",   " +
-                        "\"musicVolume\":\"" + musicVolume + "\",    " +
-                        "\"sfxVolume\":\"" + effectsVolume + "\",    " +
-                        "\"masterSound\":\"" + isMasterEnabled + "\",  " +
-                        "\"musicSound\":\"" + isMusicEnabled + "\",    " +
-                        "\"sfxSound\":\"" + isEffectsEnabled + "\"}");
+                masterVolumeDouble = Double.parseDouble(jsonEditMaster);
+                musicVolumeDouble = Double.parseDouble(jsonEditMusic);
+                effectVolumeDouble = Double.parseDouble(jsonEditEffects);
+
+
+                if(masterVolumeDouble > 100) {
+                    masterVolumeDouble = 100;
+                } else if (masterVolumeDouble < 0){
+                    masterVolumeDouble = 0;
+                }
+
+                if(musicVolumeDouble > 100) {
+                    musicVolumeDouble = 100;
+                } else if (musicVolumeDouble < 0){
+                    musicVolumeDouble = 0;
+                }
+
+                if(effectVolumeDouble > 100) {
+                    effectVolumeDouble = 100;
+                } else if (effectVolumeDouble < 0){
+                    effectVolumeDouble = 0;
+                }
+
+
+                if (masterSwitch.getText().toString().equals("ON")) {
+                    isMasterEnabled = true;
+                } else {
+                    isMasterEnabled = false;
+                }
+
+                if (musicSwitch.getText().toString().equals("ON")) {
+                    isMusicEnabled = true;
+                } else {
+                    isMusicEnabled = false;
+                }
+
+                if (soundEffectSwitch.getText().toString().equals("ON")) {
+                    isEffectsEnabled = true;
+                } else {
+                    isEffectsEnabled = false;
+                }
+
+                //putBody.put("id", User.id);
+                putBody.put("masterVolume", masterVolumeDouble);
+                putBody.put("musicVolume", musicVolumeDouble);
+                putBody.put("sfxVolume", effectVolumeDouble);
+                putBody.put("masterSound", isMasterEnabled);
+                putBody.put("musicSound", isMusicEnabled);
+                putBody.put("sfxSound", isEffectsEnabled);
+
+                Log.d("Json body", putBody.toString());
 
                 /*
                 "{\"masterVolume\":\"" + masterVolume + "\",   " +
@@ -264,9 +325,9 @@ public class Settings extends AppCompatActivity {
                     new Response.Listener<JSONObject>() {
                         @Override
                         public void onResponse(JSONObject response) {
-                            Log.d("Volley Response", response.toString());
+                            Log.d("Put Response", response.toString());
                             //masterVolume, masterSound, musicVolume, musicSound, sfxVolume, sfxSound, volume is double and sound is boolean
-                            JSONObject jsonBody = new JSONObject();
+                            /*JSONObject jsonBody = new JSONObject();
                             try {
                                 String jsonMasterVolume = response.getString("masterVolume");
                                 String jsonMusicVolume = response.getString("musicVolume");
@@ -279,43 +340,8 @@ public class Settings extends AppCompatActivity {
                                 Boolean jsonMusicSound = response.getBoolean("true");
                                 Boolean jsonSfxSound = response.getBoolean("true");
 
-                                if (jsonMasterSound.equals("true")) {
-                                    isMasterEnabled = true;
-                                } else {
-                                    isMasterEnabled = false;
-                                }
-
-                                if (jsonMusicSound.equals("true")) {
-                                    isMusicEnabled = true;
-                                } else {
-                                    isMusicEnabled = false;
-                                }
-
-                                if (jsonSfxSound.equals("true")) {
-                                    isEffectsEnabled = true;
-                                } else {
-                                    isEffectsEnabled = false;
-                                }
 
 
-
-                                if(masterVolumeDouble > 100) {
-                                    masterVolumeDouble = 100;
-                                } else if (masterVolumeDouble < 0){
-                                    masterVolumeDouble = 0;
-                                }
-
-                                if(musicVolumeDouble > 100) {
-                                    musicVolumeDouble = 100;
-                                } else if (musicVolumeDouble < 0){
-                                    musicVolumeDouble = 0;
-                                }
-
-                                if(effectVolumeDouble > 100) {
-                                    effectVolumeDouble = 100;
-                                } else if (effectVolumeDouble < 0){
-                                    effectVolumeDouble = 0;
-                                }
 
 
                                 jsonBody.put("masterSound", isMasterEnabled);
@@ -330,7 +356,7 @@ public class Settings extends AppCompatActivity {
 
                             } catch (JSONException e) {
                                 throw new RuntimeException(e);
-                            }
+                            } */
                         }
                     },
                     new Response.ErrorListener() {

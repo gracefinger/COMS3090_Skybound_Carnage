@@ -1,3 +1,0 @@
-com.example.androidexample.test
-style WhiteBackgroundDialogTheme
-style WhiteBackgroundTheme
