@@ -33,7 +33,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     private com.example.androidexample.Game game;
     public static int messageResponseCounter = 0;
 
-    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/5";
+    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/" + User.id;
     private String messageEcho = "";
     private boolean hasUser = false;
     private boolean xVelocityDone = false;

@@ -3,6 +3,7 @@ package com.example.androidexample;
 import static androidx.core.content.ContextCompat.startActivity;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
 import static com.example.androidexample.GameLoop.isRunning;
+import static com.example.androidexample.PlayerSelection.globalPlayerId;
 
 import android.app.Activity;
 import android.content.Context;
@@ -66,7 +67,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int numberOfAttacksToCheck = 0;
     private GameOver gameOver;
     private Pause pause;
-    //private statsUrl =
+    private String statsUrl = "http://coms-309-020.class.las.iastate.edu:8080/Stats/Player/";
     private PauseButton pauseButton;
     private GameDisplay gameDisplay;
     private ExitButton exitButton;
@@ -83,7 +84,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int userLevel = 0;
     private double userTimeLeft = 0;
     private double userxp = 0;
-    private int playerId = 0; //Might not need
+    private int gameUserId = 0; //Might not need
 
     private JSONObject JObject = new JSONObject();
 
@@ -94,7 +95,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         super(context);
 
         //generate rooms
-        generateRoomsRequest();
+        //generateRoomsRequest();
 
         //Get surfaceHolder and add callback
         SurfaceHolder surfaceHolder = getHolder();
@@ -153,6 +154,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 }
 
                 if (isPaused && ExitButton.contains((int) event.getX(), (int) event.getY())) {
+                    exitGameGetRequest();
+                    exitGamePutRequest();
                     Intent intent = new Intent(Game.this.getContext(), Home.class);
                     getContext().startActivity(intent);
                 }
@@ -366,114 +369,120 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     }
 
 
-//    private void exitGameGetRequest() {
-//        StringRequest request = new StringRequest(
-//                Request.Method.GET,
-//                url,
-//                new Response.Listener<String>() {
-//                    @Override
-//                    public void onResponse(String response) {
-//                        JSONObject JObject;
-//                        //firstKillsText.setText(response);
-//                        try {
-//                            JObject = new JSONObject(response);
-//
-//                            userFloor = JObject.getInt("floor");
-//                            userHealth = JObject.getDouble("health");
-//                            userItems = JObject.getInt("items");
-//                            userKills = JObject.getInt("kills");
-//                            userLevel = JObject.getInt("level");
-//                            userTimeLeft = JObject.getDouble("time_left");
-//                            userxp = JObject.getDouble("xp");
-//
-//                            exitGamePutRequest();
-//                            Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
-//                        } catch (JSONException e) {
-//                            throw new RuntimeException(e);
-//                        }
-//
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        Log.d("VolleyDelete", error.toString());
-//                    }
-//                }
-//        ){
-//            @Override
-//            public Map<String, String> getHeaders() throws AuthFailureError {
-//                HashMap<String, String> headers = new HashMap<String, String>();
-//                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                //                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<String, String>();
-//                //                params.put("param1", "value1");
-//                //                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//
-//        // Adding request to request queue
-//        VolleySingleton.getInstance(context.getApplicationContext()).addToRequestQueue(request);
-//    }
-//    private void exitGamePutRequest() {
-//
-//        //firstKillsText.setText(response);
-//        try {
-//            //firstKillsText.setText(response);
-//            JObject.put("floor", userFloor);
-//            JObject.put("health", userHealth);
-//            JObject.put("items", userItems);
-//            JObject.put("kills", killCounter); //The kills are what we are changing
-//            JObject.put("level", userLevel);
-//            JObject.put("time_left", userTimeLeft);
-//            JObject.put("xp", userxp);
-//        } catch (JSONException e) {
-//            throw new RuntimeException(e);
-//        }
-//        JsonObjectRequest request = new JsonObjectRequest(
-//                Request.Method.PUT,
-//                deleteUrl,
-//                JObject,
-//                new Response.Listener<JSONObject>() {
-//                    @Override
-//                    public void onResponse(JSONObject response) {
-//                        Log.d("PutJSon", JObject.toString());
-//                        Log.d("UserTest2", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
-//
-//                    }
-//                },
-//                new Response.ErrorListener() {
-//                    @Override
-//                    public void onErrorResponse(VolleyError error) {
-//                        Log.d("VolleyDelete", error.toString());
-//                    }
-//                }
-//        ){
-//            @Override
-//            public Map<String, String> getHeaders() throws AuthFailureError {
-//                HashMap<String, String> headers = new HashMap<String, String>();
-//                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-//                //                headers.put("Content-Type", "application/json");
-//                return headers;
-//            }
-//
-//            @Override
-//            protected Map<String, String> getParams() {
-//                Map<String, String> params = new HashMap<String, String>();
-//                //                params.put("param1", "value1");
-//                //                params.put("param2", "value2");
-//                return params;
-//            }
-//        };
-//
-//        // Adding request to request queue
-//        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
-//    }
+    private void exitGameGetRequest() {
+        Log.d("USERID", String.valueOf(User.id));
+        Log.d("GLOBALPLAYERID", String.valueOf(globalPlayerId));
+        StringRequest request = new StringRequest(
+                Request.Method.GET,
+                statsUrl + globalPlayerId,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        JSONObject JObject;
+                        //firstKillsText.setText(response);
+                        try {
+                            JObject = new JSONObject(response);
+
+                            gameUserId = JObject.getInt("id");
+                            userFloor = JObject.getInt("floor");
+                            userHealth = JObject.getDouble("health");
+                            userItems = JObject.getInt("items");
+                            userKills = JObject.getInt("kills");
+                            userLevel = JObject.getInt("level");
+                            userTimeLeft = JObject.getDouble("timeLeft");
+                            userxp = JObject.getDouble("xp");
+
+                            Log.d("GETRESPONSE", response);
+
+                            //exitGamePutRequest();
+                            Log.d("USERID", String.valueOf(User.id));
+                            Log.d("JSONOBJECT", JObject.toString());
+                            //Log.d("USERID", String.valueOf(User.id));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.d("VolleyDelete", error.toString());
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(context).addToRequestQueue(request);
+    }
+    private void exitGamePutRequest() {
+
+        //firstKillsText.setText(response);
+        try {
+            //firstKillsText.setText(response);
+            JObject.put("floor", userFloor);
+            JObject.put("health", userHealth);
+            JObject.put("items", userItems);
+            JObject.put("kills", userKills + killCounter); //The kills are what we are changing
+            JObject.put("level", userLevel);
+            JObject.put("timeLeft", userTimeLeft);
+            JObject.put("xp", userxp);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.PUT,
+                statsUrl + globalPlayerId,
+                JObject,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Log.d("PutJSon", JObject.toString());
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Log.d("VolleyDelete", error.toString());
+                    }
+                }
+        ){
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                //                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<String, String>();
+                //                params.put("param1", "value1");
+                //                params.put("param2", "value2");
+                return params;
+            }
+        };
+
+        // Adding request to request queue
+        VolleySingleton.getInstance(context).addToRequestQueue(request);
+    }
 }
 

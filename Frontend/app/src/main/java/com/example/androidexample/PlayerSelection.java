@@ -31,6 +31,7 @@ import java.util.Map;
 
 public class PlayerSelection extends AppCompatActivity{
     private Button backButton;
+    public static int globalPlayerId = 0;
     private Button firstSelectButton;
     private Button secondSelectButton;
     private Button thirdSelectButton;
@@ -138,6 +139,9 @@ public class PlayerSelection extends AppCompatActivity{
             public void onClick(View v) {
                 firstButtonSelected = true;
                 buttonText = firstSelectButton.getText().toString();
+                if (buttonText.equals("Select")) {
+                    globalPlayerId = Integer.parseInt(firstUserId);
+                }
                 buttonTextHelper(buttonText);
             }
         });
@@ -147,6 +151,9 @@ public class PlayerSelection extends AppCompatActivity{
             public void onClick(View v) {
                 secondButtonSelected = true;
                 buttonText = secondSelectButton.getText().toString();
+                if (buttonText.equals("Select")) {
+                    globalPlayerId = Integer.parseInt(secondUserId);
+                }
                 buttonTextHelper(buttonText);
             }
         });
@@ -156,6 +163,9 @@ public class PlayerSelection extends AppCompatActivity{
             public void onClick(View v) {
                 thirdButtonSelected = true;
                 buttonText = thirdSelectButton.getText().toString();
+                if (buttonText.equals("Select")) {
+                    globalPlayerId = Integer.parseInt(thirdUserId);
+                }
                 buttonTextHelper(buttonText);
             }
         });

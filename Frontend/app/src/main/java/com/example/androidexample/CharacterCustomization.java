@@ -127,6 +127,8 @@ public class CharacterCustomization extends AppCompatActivity{
 
     private void postRequest() {
 
+        Log.d("USERID", String.valueOf(User.id));
+
         url = "http://coms-309-020.class.las.iastate.edu:8080/" + User.id + "/Players";
         Log.d("url", url);
 
