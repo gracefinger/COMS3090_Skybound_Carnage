@@ -20,6 +20,9 @@ public class StatsController {
 
     @Autowired
     StatsRepository StatsRepository;
+
+    @Autowired
+    PlayerRepository PlayerRepository;
     
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -33,6 +36,11 @@ public class StatsController {
     @GetMapping(path = "/Stats/{id}")
     Stats getStatsById(@PathVariable int id){
         return StatsRepository.findById(id);
+    }
+
+    @GetMapping(path = "/Stats/Player/{id}")
+    Stats getStatsByPlayer(@PathVariable int id) {
+        return PlayerRepository.findById(id).getStats();
     }
 
     @PostMapping(path = "/Stats")
