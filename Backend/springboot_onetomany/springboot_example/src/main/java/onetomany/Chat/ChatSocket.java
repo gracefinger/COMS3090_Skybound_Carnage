@@ -1,15 +1,9 @@
 package onetomany.Chat;
 
 import onetomany.Accounts.AccountRepository;
-import onetomany.Chat.Message;
-import onetomany.Chat.MessageRepository;
-import onetomany.Chat.Lobby;
-import onetomany.Chat.LobbyRepository;
-import onetomany.Players.Player;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import javax.websocket.*;
 import javax.websocket.server.PathParam;
@@ -31,6 +25,7 @@ public class ChatSocket {
     private static AccountRepository AccRepo;
     private static MessageRepository msgRepo;
     private static LobbyRepository lobbyRepository;
+
     private static Map<Session, String> sessionUsernameMap = new ConcurrentHashMap<>();
     private static Map<String, Session> usernameSessionMap = new ConcurrentHashMap<>();
     private static Map<String, Set<Session>> lobbySessionMap = new ConcurrentHashMap<>();
@@ -52,17 +47,7 @@ public class ChatSocket {
     public void setLobbyRepository (LobbyRepository repo){
         lobbyRepository =repo;
     }
-
-    @GetMapping("/getLobby")
-    public String getLobbyCode(@PathParam("lobbyCode") String lobbyCode) {
-        // Retrieve the Lobby object from the repository
-        Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
-        if (lobby == null) {
-            return "Lobby not found";
-        }
-        // Return the lobby code from the Lobby object
-        return lobby.getLobbyCode();
-    }
+    public static String code;
 
 
     @OnOpen
@@ -79,6 +64,7 @@ public class ChatSocket {
 
             // Generate a new lobby code
             String lobbyCode = generateLobbyCode();
+            code = lobbyCode;
             // Create a new lobby and save it to the database
             Lobby lobby = new Lobby();
             lobby.setLobbyCode(lobbyCode);
@@ -97,6 +83,7 @@ public class ChatSocket {
             sendMessageToPArticularUser(username, getChatHistory());
             broadcast("User: " + username + " has Joined the Chat", lobbyCode);
         }
+
     }
 
 
@@ -142,11 +129,7 @@ public class ChatSocket {
                 }
             }
         }
-        // Broadcast the disconnection message to all users in the lobby
-         lobbyCode = sessionLobbyCodeMap.get(session);
-        if (lobbyCode != null) {
-            broadcast(username + " disconnected", lobbyCode);
-        }
+
     }
 
 
@@ -190,5 +173,8 @@ public class ChatSocket {
     }
     public String generateLobbyCode() {
         return String.format("%03d", random.nextInt(1000));
+    }
+    public static String getLobbyCode(){
+        return code;
     }
 }
