@@ -87,7 +87,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private JSONObject JObject = new JSONObject();
 
-    private List<Room> rooms;
+    private ArrayList<Room> rooms = new ArrayList<>();
 
 
     public Game(Context context) {
@@ -307,7 +307,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        rooms = new ArrayList<>();
                         Log.d("JSONArray response", response.toString());
                         try {
                             //j will store the index of the Game.ArrayList<Room> so that there are no nulls
