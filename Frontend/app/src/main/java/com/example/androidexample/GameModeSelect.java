@@ -22,14 +22,10 @@ import java.util.Map;
 
 public class GameModeSelect extends AppCompatActivity{
 
-<<<<<<< HEAD
     private Button mPlayerBtn;
     private Button sPlayerBtn;
     //private Button changeAvatarBtn;
     private Button exitGameBtn;
-=======
-    private Button mPlayerBtn, sPlayerBtn, exitGameBtn;
->>>>>>> main
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,7 +52,7 @@ public class GameModeSelect extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-        
+
        /* changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
