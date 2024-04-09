@@ -33,7 +33,7 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
     private com.example.androidexample.Game game;
     public static int messageResponseCounter = 0;
 
-    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/2";
+    private String url = "ws://coms-309-020.class.las.iastate.edu:8080/multi/5";
     private String messageEcho = "";
     private boolean hasUser = false;
     private boolean xVelocityDone = false;
@@ -124,12 +124,16 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
 
         }
 
-            if (allyArrayList.contains(username)) {
+        for (Ally ally : allyArrayList) {
+            if(ally.getAllyUsername().equals(username) ){
                 usernameExists = true;
+                break;
             } else {
                 usernameExists = false;
             }
-    if(usernameExists) {
+        }
+
+    if(!usernameExists || usernameExists) {
         for (i = i + 1; i < message.length(); i++) {
             if (message.charAt(i) == ':') {break;}
                 colorTextString += message.charAt(i);
@@ -145,36 +149,37 @@ public class MultiPlayerGameplay extends AppCompatActivity implements WebSocketL
                 Log.d("yVelo", allyYVelocity);
 
         }
-    }else{
-        for (i = i + 1; i < message.length(); i++) {
-                colorString += message.charAt(i);
-                Log.d("COLOUR", colorString);
     }
-
-
-
-        }
+//    else{
+//        for (i = i + 1; i < message.length(); i++) {
+//                colorString += message.charAt(i);
+//                Log.d("COLOUR", colorString);
+//    }
+//
+//
+//
+//        }
 
         double xVelDouble = Double.parseDouble(allyXVelocity);
         double yVelDouble = Double.parseDouble(allyYVelocity);
 
 
-        runOnUiThread(() -> {
             //messageResponseCounter++;
             //username:message //color
             if (usernameExists) {
                 for (int j = 0; j < allyArrayList.size(); j++) {
-                    if (allyArrayList.get(j).allyUsername.equals(username)) {
+                    if (allyArrayList.get(j).getAllyUsername().equals(username)) {
                         allyArrayList.get(j).setXVelocity(xVelDouble);
                         allyArrayList.get(j).setYVelocity(yVelDouble);
                     }
                 }
             } else {
                 allyArrayList.add(new Ally(1000, 500, this, 30, username));
-
+                usernameExists = true;
             }
             //WebSocketManager.getInstance().sendMessage(messageEcho);
-        });
+
+        Log.d("ArrayAlly", "Hello" + allyArrayList.toString());
     }
 
     @Override

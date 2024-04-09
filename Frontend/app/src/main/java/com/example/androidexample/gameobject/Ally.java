@@ -9,7 +9,7 @@ import com.example.androidexample.R;
 
 public class Ally extends Circle{
     //private final Player player;
-    public String allyUsername;
+    private String allyUsername;
 
     private static final double SPEED_PIXELS_PER_SECOND = 20.0;
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
@@ -32,5 +32,13 @@ public class Ally extends Circle{
 
         positionX += velocityX;
         positionY += velocityY;
+    }
+
+    public String getAllyUsername() {
+        return allyUsername;
+    }
+
+    public void setAllyUsername(String allyUsername) {
+        this.allyUsername = allyUsername;
     }
 }

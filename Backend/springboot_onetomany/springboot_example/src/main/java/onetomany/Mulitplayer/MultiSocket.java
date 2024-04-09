@@ -1,162 +1,162 @@
 package onetomany.Mulitplayer;
 
-import onetomany.Chat.*;
-
 import java.io.IOException;
 import java.util.Hashtable;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
-import java.util.Random;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import javax.websocket.OnClose;
-import javax.websocket.OnError;
-import javax.websocket.OnMessage;
-import javax.websocket.OnOpen;
-import javax.websocket.Session;
+
+import javax.websocket.*;
 import javax.websocket.server.PathParam;
 import javax.websocket.server.ServerEndpoint;
 
+import onetomany.Accounts.AccountRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import onetomany.Accounts.*;
 import org.springframework.stereotype.Component;
 
-@ServerEndpoint("/multi/{id}/{session}")
+/**
+ * Represents a WebSocket chat server for handling real-time communication
+ * between users. Each user connects to the server using their unique
+ * username.
+ *
+ * This class is annotated with Spring's `@ServerEndpoint` and `@Component`
+ * annotations, making it a WebSocket endpoint that can handle WebSocket
+ * connections at the "/chat/{username}" endpoint.
+ *
+ * Example URL: ws://localhost:8080/chat/username
+ *
+ * The server provides functionality for broadcasting messages to all connected
+ * users and sending messages to specific users.
+ */
+@ServerEndpoint("/multi/{id}")
 @Component
 public class MultiSocket {
-    // Repositories for account and message data
+
+    // Store all socket session and their corresponding username
+    // Two maps for the ease of retrieval by key
+
     private static AccountRepository AccRepo;
-    private static MessageRepository msgRepo;
-    private static LobbyRepository lobbyRepository;
-    // Maps to store sessions and usernames
-    private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
-    private static Map<String, Session> usernameSessionMap = new Hashtable<>();
+    private static Map < Session, String > sessionUsernameMap = new Hashtable < > ();
+    private static Map < String, Session > usernameSessionMap = new Hashtable < > ();
 
-    // Map to store lobbies and their associated sessions
-    private static Map<String, Set<Session>> lobbySessionMap = new Hashtable<>();
-
-    // Random number generator
-    private static Random random = new Random();
-
-    // Logger for logging events
-    private final Logger logger = LoggerFactory.getLogger(PrivateLobby.class);
-
-    // Autowired setters for repositories
+    // server side logger
+    private final Logger logger = LoggerFactory.getLogger(MultiSocket.class);
     @Autowired
     public void setAccountRepository(AccountRepository repo) {
         AccRepo = repo;
     }
-
-    @Autowired
-    public void setMessageRepository(MessageRepository repo) {
-        msgRepo = repo;
-    }
-    @Autowired
-    public void setLobbyRepository(LobbyRepository repo) {
-        lobbyRepository = repo;
-    }
-
-    // Method called when a new WebSocket connection is opened
+    /**
+     * This method is called when a new WebSocket connection is established.
+     *
+     * @param session represents the WebSocket session for the connected user.
+     * @param id username specified in path parameter.
+     */
     @OnOpen
-    public void onOpen(Session session, @PathParam("id") int id, @PathParam("session") String lobbyCode) throws IOException {
+    public void onOpen(Session session, @PathParam("id") int id) throws IOException {
         String username = AccRepo.findById(id).getUsername();
+        // server side log
         logger.info("[onOpen] " + username);
 
+        // Handle the case of a duplicate username
         if (usernameSessionMap.containsKey(username)) {
             session.getBasicRemote().sendText("Username already exists");
             session.close();
-        } else {
+        }
+        else {
+            // map current session with username
             sessionUsernameMap.put(session, username);
+
+            // map current username with session
             usernameSessionMap.put(username, session);
 
-            Lobby lobby = lobbyRepository.findByLobbyCode(lobbyCode);
-            if (lobby != null) {
-                // Add the session to the lobby
-                lobbySessionMap.computeIfAbsent(lobbyCode, k -> ConcurrentHashMap.newKeySet()).add(session);
-                //session.getBasicRemote().sendText("Joined Lobby Code: " + lobbyCode);
-            } else {
-                session.getBasicRemote().sendText("Invalid lobby code");
-                session.close();
-                return;
-            }
+            // send to the user joining in
+            //sendMessageToPArticularUser(username, "Welcome to the chat server, "+username);
 
-            //sendMessageToPArticularUser(username, getChatHistory());
-            //broadcast("User: " + username + " has Joined the Chat", lobbyCode);
+            // send to everyone in the chat
+           // broadcast("User: " + username + " has Joined the Chat");
         }
     }
 
-    // Method called when a message is received from a client
+    /**
+     * Handles incoming WebSocket messages from a client.
+     *
+     * @param session The WebSocket session representing the client's connection.
+     * @param message The message received from the client.
+     */
     @OnMessage
-    public void onMessage(Session session, String message, @PathParam("lobbyCode") String lobbyCode) throws IOException {
-        // Get the username associated with the session
+    public void onMessage(Session session, String message) throws IOException {
+
+        // get the username by session
         String username = sessionUsernameMap.get(session);
+
+        // server side log
         logger.info("[onMessage] " + username + ": " + message);
 
-        // Check if the message is a direct message
+        // Direct message to a user using the format "@username <message>"
         if (message.startsWith("@")) {
-            // Split the message into words
-            String[] split_msg = message.split("\\s+");
+
+            // split by space
+            String[] split_msg =  message.split("\\s+");
+
+            // Combine the rest of message
             StringBuilder actualMessageBuilder = new StringBuilder();
             for (int i = 1; i < split_msg.length; i++) {
                 actualMessageBuilder.append(split_msg[i]).append(" ");
             }
-
-            // Get the destination username and the actual message
-            String destUserName = split_msg[0].substring(1);
+            String destUserName = split_msg[0].substring(1);    //@username and get rid of @
             String actualMessage = actualMessageBuilder.toString();
-
-            // Send the direct message to the destination user and the sender
             sendMessageToPArticularUser(destUserName, "[DM from " + username + "]: " + actualMessage);
             sendMessageToPArticularUser(username, "[DM from " + username + "]: " + actualMessage);
-        } else {
-            // Broadcast the message to all users in the same lobby
-            broadcast(username + ": " + message, lobbyCode);
         }
-
-        // Save the message to the repository
-        //msgRepo.save(new Message(username, message));
+        else { // Message to whole chat
+            broadcast(username + ": " + message);
+        }
     }
 
-    // Method called when a WebSocket connection is closed
+    /**
+     * Handles the closure of a WebSocket connection.
+     *
+     * @param session The WebSocket session that is being closed.
+     */
     @OnClose
-    public void onClose(Session session, @PathParam("lobbyCode") String lobbyCode) throws IOException {
-        // Get the username associated with the session
+    public void onClose(Session session) throws IOException {
+
+        // get the username from session-username mapping
         String username = sessionUsernameMap.get(session);
-        if (username != null) {
-            logger.info("[onClose] " + username);
 
-            // Remove the session and username from the maps
-            sessionUsernameMap.remove(session);
-            usernameSessionMap.remove(username);
+        // server side log
+        logger.info("[onClose] " + username);
 
-            // Check if the lobby code is valid before trying to remove the session
-            if (lobbyCode != null && lobbyCode.length() == 3 && lobbyCode.matches("\\d{3}")) {
-                Set<Session> sessions = lobbySessionMap.get(lobbyCode);
-                if (sessions != null) {
-                    sessions.remove(session);
-                    if (sessions.isEmpty()) {
-                        lobbySessionMap.remove(lobbyCode);
-                    }
-                }
-            }
-            //broadcast(username + " disconnected", lobbyCode);
-        } else {
-            logger.error("[onClose] Session not found in sessionUsernameMap");
-        }
+        // remove user from memory mappings
+        sessionUsernameMap.remove(session);
+        usernameSessionMap.remove(username);
+
+        // send the message to chat
+       // broadcast(username + " disconnected");
     }
 
-    // Method called when an error occurs
+    /**
+     * Handles WebSocket errors that occur during the connection.
+     *
+     * @param session   The WebSocket session where the error occurred.
+     * @param throwable The Throwable representing the error condition.
+     */
     @OnError
     public void onError(Session session, Throwable throwable) {
-        // Get the username associated with the session
+
+        // get the username from session-username mapping
         String username = sessionUsernameMap.get(session);
+
+        // do error handling here
         logger.info("[onError]" + username + ": " + throwable.getMessage());
     }
 
-    // Method to send a message to a particular user
+    /**
+     * Sends a message to a specific user in the chat (DM).
+     *
+     * @param username The username of the recipient.
+     * @param message  The message to be sent.
+     */
     private void sendMessageToPArticularUser(String username, String message) {
         try {
             usernameSessionMap.get(username).getBasicRemote().sendText(message);
@@ -165,29 +165,18 @@ public class MultiSocket {
         }
     }
 
-    // Method to broadcast a message to all users in a lobby
-    private void broadcast(String message, String lobbyCode) {
-        if (lobbySessionMap.containsKey(lobbyCode)) {
-            lobbySessionMap.get(lobbyCode).forEach(session -> {
-                try {
-                    session.getBasicRemote().sendText(message);
-                } catch (IOException e) {
-                    logger.info("[Broadcast Exception] " + e.getMessage());
-                }
-            });
-        }
-    }
-
-    // Method to get the chat history
-    private String getChatHistory() {
-        List<Message> messages = msgRepo.findAll();
-        StringBuilder sb = new StringBuilder();
-        if (messages != null && messages.size() != 0) {
-            for (Message message : messages) {
-                sb.append(message.getUsername() + ": " + message.getContent() + "\n");
+    /**
+     * Broadcasts a message to all users in the chat.
+     *
+     * @param message The message to be broadcasted to all users.
+     */
+    private void broadcast(String message) {
+        sessionUsernameMap.forEach((session, username) -> {
+            try {
+                session.getBasicRemote().sendText(message);
+            } catch (IOException e) {
+                logger.info("[Broadcast Exception] " + e.getMessage());
             }
-        }
-        return sb.toString();
+        });
     }
 }
-

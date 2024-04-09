@@ -59,11 +59,11 @@ public class Player {
 
 
     public int getId() {
-        return Math.toIntExact(id);
+        return id;
     }
 
     public void setId(int id) {
-        this.id =  id;
+        this.id = id;
     }
 
     public int getShape() {

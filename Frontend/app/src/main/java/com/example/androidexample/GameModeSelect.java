@@ -22,10 +22,14 @@ import java.util.Map;
 
 public class GameModeSelect extends AppCompatActivity{
 
+<<<<<<< HEAD
     private Button mPlayerBtn;
     private Button sPlayerBtn;
     //private Button changeAvatarBtn;
     private Button exitGameBtn;
+=======
+    private Button mPlayerBtn, sPlayerBtn, exitGameBtn;
+>>>>>>> main
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,14 +56,14 @@ public class GameModeSelect extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-
-//        changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                Intent intent = new Intent(GameModeSelect.this, CharacterCustomization.class);
-//                startActivity(intent);  // go to Character Customization
-//            }
-//        });
+        
+       /* changeAvatarBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameModeSelect.this, CharacterCustomization.class);
+                startActivity(intent);  // go to Character Customization
+            }
+        });*/
 
         exitGameBtn.setOnClickListener(new View.OnClickListener() {
             @Override
