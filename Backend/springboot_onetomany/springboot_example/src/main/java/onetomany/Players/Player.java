@@ -32,7 +32,7 @@ public class Player {
     private Stats stats;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "lobby_id", nullable = false)
+    @JoinColumn(name = "lobby_id", nullable = true)
     private Lobby lobby;
     public Lobby getLobby() {
         return lobby;
