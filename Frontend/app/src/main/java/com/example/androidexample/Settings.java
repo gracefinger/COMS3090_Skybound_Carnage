@@ -45,7 +45,7 @@ public class Settings extends AppCompatActivity {
     private Button applyBtn; //sends a put request to server to save user's settings
 
 
-    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/";
+    private String url = "http://coms-309-020.class.las.iastate.edu:8080/Settings/" + User.id;
     //"https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Settings"
     //"http://coms-309-020.class.las.iastate.edu:8080/Settings/5"
     private Button sendButton;
@@ -103,7 +103,7 @@ public class Settings extends AppCompatActivity {
         //button that applies settings; sending a PUT request to server
         applyBtn = findViewById(R.id.ApplyBtn);
 
-        url += User.id;
+        //url += User.id;
 
         //GET REQUEST USED TO GET INFORMATION FROM BACKEND TO PUT ONTO SCREEN
         getRequest();
@@ -226,13 +226,21 @@ public class Settings extends AppCompatActivity {
         private void putRequest() {
 
             // Convert input to JSONObject
-            JSONObject putBody = null;
+            JSONObject putBody = new JSONObject();
             try {
                 // etRequest should contain a JSON object string as your POST body
                 // similar to what you would have in POSTMAN-body field
                 // and the fields should match with the object structure of @RequestBody on sb
 
                // putBody = new JSONObject(url.toString());
+
+                String jsonEditMaster = editMasterVolume.getText().toString();
+                String jsonEditMusic = editMusicVolume.getText().toString();
+                String jsonEditEffects = editSoundEffectVolume.getText().toString();
+
+                masterVolumeDouble = Double.parseDouble(jsonEditMaster);
+                musicVolumeDouble = Double.parseDouble(jsonEditMusic);
+                effectVolumeDouble = Double.parseDouble(jsonEditEffects);
 
 
                 if(masterVolumeDouble > 100) {
@@ -253,19 +261,20 @@ public class Settings extends AppCompatActivity {
                     effectVolumeDouble = 0;
                 }
 
-                if (masterSwitch.getText().toString().equals("true")) {
+
+                if (masterSwitch.getText().toString().equals("ON")) {
                     isMasterEnabled = true;
                 } else {
                     isMasterEnabled = false;
                 }
 
-                if (musicSwitch.getText().toString().equals("true")) {
+                if (musicSwitch.getText().toString().equals("ON")) {
                     isMusicEnabled = true;
                 } else {
                     isMusicEnabled = false;
                 }
 
-                if (soundEffectSwitch.getText().toString().equals("true")) {
+                if (soundEffectSwitch.getText().toString().equals("ON")) {
                     isEffectsEnabled = true;
                 } else {
                     isEffectsEnabled = false;

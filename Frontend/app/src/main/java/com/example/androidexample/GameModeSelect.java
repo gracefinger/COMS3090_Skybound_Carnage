@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 public class GameModeSelect extends AppCompatActivity{
 
-    private Button mPlayerBtn, sPlayerBtn, changeAvatarBtn, exitGameBtn;
+    private Button mPlayerBtn, sPlayerBtn, exitGameBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

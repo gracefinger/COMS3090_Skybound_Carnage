@@ -313,7 +313,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                             userxp = JObject.getDouble("xp");
 
                             exitGamePutRequest();
-                            Log.d("UserTest1", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
                         } catch (JSONException e) {
                             throw new RuntimeException(e);
                         }
@@ -374,7 +373,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     @Override
                     public void onResponse(JSONObject response) {
                         Log.d("PutJSon", JObject.toString());
-                        Log.d("UserTest2", "" + userColor + " " + userShape + " " + userHealth + " " + userXp + " " + userDifficulty + " " + userLevel + " " + userIsSinglePlayer + " " + userIsActive);
 
                     }
                 },
@@ -403,7 +401,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         };
 
         // Adding request to request queue
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+        VolleySingleton.getInstance(context.getApplicationContext()).addToRequestQueue(request);
     }*/
 }
 
