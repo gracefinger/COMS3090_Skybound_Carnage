@@ -14,21 +14,31 @@ public class Room extends GameObject{
 
     protected Paint paint;
     protected RectF rectF;
+    protected float left, top, right, bottom;
 
+    //positionX and positionY represent the center coordinates of the room
     public Room(double positionX, double positionY, double xLen, double yLen, Context context) {
         super(positionX, positionY);
         paint = new Paint();
         paint.setColor(ContextCompat.getColor(context, R.color.gray));
-        rectF = new RectF((float)positionX, (float)(positionY + yLen), (float)(positionX + xLen), (float)positionY);
+        left = (float) (positionX - xLen/2);
+        top = (float) (positionY + yLen/2);
+        right = (float) (positionX + xLen/2);
+        bottom = (float) (positionY - yLen/2);
+        rectF = new RectF(left, top, right, bottom);
     }
 
     @Override
     public void draw(Canvas canvas, GameDisplay gameDisplay) {
+        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
+                (float)gameDisplay.gameToDisplayCoordinatesY(top),
+                (float)gameDisplay.gameToDisplayCoordinatesX(right),
+                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
         canvas.drawRect(rectF, paint);
     }
 
     @Override
     public void update() {
-
+        
     }
 }
