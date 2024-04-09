@@ -20,7 +20,28 @@ public class Pause {
     }
 
     public static void draw(Canvas canvas) {
-        String text = "Pause";
+        String pauseText = "Pause";
+
+        float pauseX = 900;
+        float pauseY = 200;
+        float textSize = 150;
+
+
+        int color = ContextCompat.getColor(context, R.color.white);
+
+
+
+        Paint paint = new Paint();
+        paint.setColor(color);
+        paint.setTextSize(textSize);
+
+        canvas.drawText(pauseText, pauseX, pauseY, paint);
+    }
+}
+
+/*
+    public static void draw(Canvas canvas) {
+        String pauseText = "Pause";
 
         float x = 800;
         float y = 200;
@@ -36,4 +57,4 @@ public class Pause {
 
         canvas.drawText(text, x, y, paint);
     }
-}
+*/

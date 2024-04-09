@@ -3,6 +3,7 @@ package com.example.androidexample.gamepanel;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 
@@ -15,7 +16,7 @@ import com.example.androidexample.R;
 public class PauseButton {
     private Context context;
 
-    private static RectF buttonBounds = new RectF(1600, 0, 2400, 600);
+    private static Rect buttonBounds = new Rect(1900, 0, 2100, 200);
 
     public PauseButton(Context context){
         this.context = context;

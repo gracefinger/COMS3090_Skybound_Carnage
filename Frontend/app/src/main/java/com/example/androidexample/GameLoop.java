@@ -1,6 +1,6 @@
 package com.example.androidexample;
 
-import static com.example.androidexample.Game.drawPause;
+import static com.example.androidexample.Game.isPaused;
 
 import android.graphics.Canvas;
 import android.util.Log;
