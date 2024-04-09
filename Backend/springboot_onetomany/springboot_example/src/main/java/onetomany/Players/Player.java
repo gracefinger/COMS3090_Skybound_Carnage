@@ -31,10 +31,16 @@ public class Player {
     @OneToOne(mappedBy = "player", cascade = CascadeType.ALL)
     private Stats stats;
 
-    @ManyToOne
-    @JoinColumn(name = "lobby_id")
-    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "lobby_id", nullable = false)
     private Lobby lobby;
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobby) {
+        this.lobby = lobby;
+    }
 
     public Player() {
     }
@@ -57,7 +63,7 @@ public class Player {
     }
 
     public void setId(int id) {
-        this.id = id;
+        this.id =  id;
     }
 
     public int getShape() {
@@ -149,11 +155,4 @@ public class Player {
         isActive = active;
     }
 
-    public Lobby getLobby() {
-        return lobby;
-    }
-
-    public void setLobby(Lobby lobby) {
-        this.lobby = lobby;
-    }
 }

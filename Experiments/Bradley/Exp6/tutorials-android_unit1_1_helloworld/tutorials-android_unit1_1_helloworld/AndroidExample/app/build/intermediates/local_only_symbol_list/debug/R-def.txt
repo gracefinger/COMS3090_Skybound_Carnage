@@ -1,0 +1,21 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color gameover
+color gray
+color magenta
+color orange
+color red
+color white
+color yellow
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+id main_msg_txt
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style Base.Theme.AndroidExample
+style Theme.AndroidExample
+xml backup_rules
+xml data_extraction_rules
