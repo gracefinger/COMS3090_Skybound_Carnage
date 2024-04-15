@@ -50,11 +50,11 @@
             android:exported="false"
             android:screenOrientation="landscape">
         </activity>
-        <activity
-            android:name=".gamepanel.Pause"
-            android:exported="false"
-            android:screenOrientation="landscape">
-        </activity>
+<!--        <activity-->
+<!--            android:name=".gamepanel.Pause"-->
+<!--            android:exported="false"-->
+<!--            android:screenOrientation="landscape">-->
+<!--        </activity>-->
         <activity
             android:name=".JoinOrCreateLobby"
             android:exported="false"

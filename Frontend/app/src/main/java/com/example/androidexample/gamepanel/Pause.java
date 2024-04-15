@@ -15,6 +15,8 @@ public class Pause {
     @SuppressLint("StaticFieldLeak")
     private static Context context;
 
+    public Pause(){}
+
     public Pause(Context context){
         Pause.context = context;
     }
