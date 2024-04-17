@@ -96,6 +96,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         //generate rooms
         //generateRoomsRequest();
+        rooms.add(new Room(20, 20, 100, 100, 0, true, 0, context));
 
         //Get surfaceHolder and add callback
         SurfaceHolder surfaceHolder = getHolder();
@@ -216,6 +217,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         pauseButton.draw(canvas);
         player.draw(canvas, gameDisplay);
 
+        //draw each room in the list
+        for (Room room : rooms){
+            room.draw(canvas, gameDisplay);
+        }
+
         if (isPaused) {
             Pause.draw(canvas);
             exitButton.draw(canvas);
@@ -235,7 +241,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         if (player.getHealthPoints() <= 0) {
             gameOver.draw(canvas);
         }
-
     }
 
 
@@ -319,10 +324,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                             int j = 0;
                             // Parse each JSON object in the array
                             for (int i = 0; i < response.length(); i++) {
-                                        //Log.d("FOR LOOP", response.getJSONObject(i).toString());
                                 if(response.getJSONObject(i) != null) {
                                     JSONObject jsonObject = response.getJSONObject(i);
-                                        //Log.d("INNER IF", jsonObject.toString());
                                     /*Extract values from JSON and create Room object*/
                                     int id = jsonObject.getInt("id");
                                     int x = jsonObject.getInt("x");

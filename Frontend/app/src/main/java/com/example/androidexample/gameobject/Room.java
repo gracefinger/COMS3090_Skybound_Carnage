@@ -47,10 +47,10 @@ public class Room extends GameObject{
 
     @Override
     public void draw(Canvas canvas, GameDisplay gameDisplay) {
-        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
-                (float)gameDisplay.gameToDisplayCoordinatesY(top),
-                (float)gameDisplay.gameToDisplayCoordinatesX(right),
-                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
+//        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
+//                (float)gameDisplay.gameToDisplayCoordinatesY(top),
+//                (float)gameDisplay.gameToDisplayCoordinatesX(right),
+//                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
         canvas.drawRect(rectF, paint);
     }
 
