@@ -3,6 +3,7 @@ package onetomany.Players;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.Accounts.Account;
 import onetomany.Chat.Lobby;
+import onetomany.Saves.Save;
 import onetomany.Stats.Stats;
 
 import javax.persistence.*;
@@ -21,7 +22,6 @@ public class Player {
     private int level;
     private Boolean isActive;
     private Boolean isSingleplayer;
-    private int saveId;
 
     @ManyToOne
     @JoinColumn(name = "account_id")
@@ -30,6 +30,11 @@ public class Player {
 
     @OneToOne(mappedBy = "player", cascade = CascadeType.ALL)
     private Stats stats;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "save_id") // This column should exist in your Players table
+    @JsonIgnore
+    private Save save;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "lobby_id")
@@ -45,7 +50,7 @@ public class Player {
     public Player() {
     }
 
-    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer, int saveId) {
+    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer) {
         this.shape = shape;
         this.health = health;
         this.xp = xp;
@@ -54,7 +59,6 @@ public class Player {
         this.level = level;
         this.isActive = isActive;
         this.isSingleplayer = isSingleplayer;
-        this.saveId = saveId;
     }
 
 
@@ -137,14 +141,6 @@ public class Player {
 
     public void setIsSingleplayer(Boolean isSingleplayer) {
         this.isSingleplayer = isSingleplayer;
-    }
-
-    public int getSaveId() {
-        return saveId;
-    }
-
-    public void setSaveId(int saveId) {
-        this.saveId = saveId;
     }
 
     public Boolean getActive() {
