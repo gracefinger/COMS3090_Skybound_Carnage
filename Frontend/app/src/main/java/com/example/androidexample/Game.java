@@ -257,15 +257,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             while (numberOfAttacksToCheck > 0) {
                 /*if (userClassGlobal == 1) {
-                    attackList.add(new RangedAttack(getContext(), player));
+                    attackList.add(new Attack(getContext(), player, 0, 0));
                     numberOfAttacksToCheck--;
                 } else if (userClassGlobal == 2) {
-                    attackList.add(new MagicAttack(getContext(), player, 0, 0));
-                    attackList.add(new MagicAttack(getContext(), player, 20, 0));
-                    attackList.add(new MagicAttack(getContext(), player, 20, 0));
-                    numberOfAttacksToCheck = numberOfAttacksToCheck - 3;
+                    attackList.add(new Attack(getContext(), player, 0, 0));
+                    attackList.add(new Attack(getContext(), player, 5, 0));
+                    attackList.add(new Attack(getContext(), player, 0, 5));
+                    numberOfAttacksToCheck--;
                 } else if (userClassGlobal == 3) {
-
+                    attackList.add(new Attack(getContext(), player, 0, 0));
+                    attackList.add(new Attack(getContext(), player, 5, 0));
+                    attackList.add(new Attack(getContext(), player, 0, 5)); //STILL DON'T KNOW WHAT TO DO HERE
                 }*/
                 attackList.add(new Attack(getContext(), player, 0, 0));
                 attackList.add(new Attack(getContext(), player, 5, 0));

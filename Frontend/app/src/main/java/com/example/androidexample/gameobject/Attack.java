@@ -17,8 +17,8 @@ public class Attack extends Circle{
     public Attack(Context context, Player attacker, double velocityX, double velocityY) {
         super(attacker.positionX, attacker.positionY, context, ContextCompat.getColor(context, R.color.white), 10);
 
-        this.velocityX = velocityX + attacker.getDirectionX() * MAX_SPEED;
-        this.velocityY = velocityY + attacker.getDirectionY() * MAX_SPEED;
+        this.velocityX = velocityX + (attacker.getDirectionX() * MAX_SPEED);
+        this.velocityY = velocityY + (attacker.getDirectionY() * MAX_SPEED);
     }
 
 
