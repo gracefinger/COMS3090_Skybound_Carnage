@@ -1,8 +1,7 @@
 package com.example.androidexample;
 
-import static androidx.core.content.ContextCompat.startActivity;
+import static com.example.androidexample.CharacterCustomization.userClassGlobal;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
-import static com.example.androidexample.GameLoop.isRunning;
 import static com.example.androidexample.PlayerSelection.globalPlayerId;
 
 import android.app.Activity;
@@ -14,7 +13,6 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -114,7 +112,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         // Initialize player
         //player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
-        player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal);
+        player = new Player(1000, 500, 30, getContext(), joystick, userColorGlobal, userClassGlobal);
         //WebSocketManager.getInstance().sendMessage(String.valueOf(userColorGlobal));
         // Initialize enemy
         setFocusable(true);
@@ -258,7 +256,20 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             while (numberOfAttacksToCheck > 0) {
-                attackList.add(new Attack(getContext(), player));
+                /*if (userClassGlobal == 1) {
+                    attackList.add(new RangedAttack(getContext(), player));
+                    numberOfAttacksToCheck--;
+                } else if (userClassGlobal == 2) {
+                    attackList.add(new MagicAttack(getContext(), player, 0, 0));
+                    attackList.add(new MagicAttack(getContext(), player, 20, 0));
+                    attackList.add(new MagicAttack(getContext(), player, 20, 0));
+                    numberOfAttacksToCheck = numberOfAttacksToCheck - 3;
+                } else if (userClassGlobal == 3) {
+
+                }*/
+                attackList.add(new Attack(getContext(), player, 0, 0));
+                attackList.add(new Attack(getContext(), player, 5, 0));
+                attackList.add(new Attack(getContext(), player, 0, 5));
                 numberOfAttacksToCheck--;
             }
             for (Enemy enemy : enemyList) {
