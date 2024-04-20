@@ -16,6 +16,8 @@ public class Player {
     private int id;
     private int color;
     private int shape;
+
+    private int Class;
     private double health;
     private double xp;
     private int difficulty;
@@ -50,8 +52,9 @@ public class Player {
     public Player() {
     }
 
-    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer) {
+    public Player(int shape, int Class, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer) {
         this.shape = shape;
+        this.Class = Class;
         this.health = health;
         this.xp = xp;
         this.color = color;
@@ -151,4 +154,12 @@ public class Player {
         isActive = active;
     }
 
+
+    public int getClassSel() {
+        return Class;
+    }
+
+    public void setClass(int aClass) {
+        Class = aClass;
+    }
 }

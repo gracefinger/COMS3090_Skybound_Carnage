@@ -1,5 +1,6 @@
 package onetomany.Rooms;
 
+import onetomany.Saves.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,7 @@ public class RoomController {
     @GetMapping(path = "/floor/generate")
     ArrayList<Room> floorGen() {
         Random rand = new Random();
+        Save save = new Save();
 
         // Set amount of rooms on this floor between 7 and 15
         Room[] floor = new Room[7 + rand.nextInt(8)];
@@ -105,6 +107,9 @@ public class RoomController {
                         floorHalls.add(hall);
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
+                    }else{
+                        j--;
+                        break;
                     }
                 }
 
@@ -145,6 +150,9 @@ public class RoomController {
                         floorHalls.add(hall);
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
+                    }else{
+                        j--;
+                        break;
                     }
                 }
             }

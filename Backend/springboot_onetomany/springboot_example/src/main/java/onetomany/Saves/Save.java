@@ -21,4 +21,7 @@ public class Save {
     @OneToMany(mappedBy = "save", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Room> rooms = new ArrayList<>();
 
+    public Save(){
+    }
+
 }
