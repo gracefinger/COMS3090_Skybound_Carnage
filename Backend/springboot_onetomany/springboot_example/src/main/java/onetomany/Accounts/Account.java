@@ -22,6 +22,8 @@ public class Account {
     private String username;
     private String emailId;
     private String password;
+    private int question;
+    private String answer;
     @JsonIgnore
     private boolean ifActive;
 
@@ -47,11 +49,13 @@ public class Account {
      // =============================== Constructors ================================== //
 
 
-    public Account(String username, String emailId, String password) {
+    public Account(String username, String emailId, String password, int question, String answer) {
         this.username = username;
         this.emailId = emailId;
         this.password = password;
         this.ifActive = true;
+        this.question = question;
+        this.answer = answer;
         players = new ArrayList<>();
     }
 
@@ -126,5 +130,12 @@ public class Account {
     public void addPlayers(Player player){
         this.players.add(player);
     }
-    
+    public int getQuestion(){
+        return question;
+    }
+    public void setQuestion (int question){ this.question = question;}
+    public String getAnswer(){
+        return answer;
+    }
+    public void setAnswer (String answer){ this.answer = answer;}
 }

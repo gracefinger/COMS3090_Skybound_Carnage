@@ -17,26 +17,25 @@ import java.util.List;
 
 @RestController
 public class AccountController {
-
     @Autowired
     AccountRepository AccountRepository;
-
     @Autowired
     SettingsRepository settingsRepository;
-
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
-
     @GetMapping(path = "/Accounts")
     List<Account> getAllAccounts(){
         return AccountRepository.findAll();
     }
-
     @GetMapping(path = "/Accounts/{id}")
-    Account getAccountById(@PathVariable int id){
-        return AccountRepository.findById(id);
+    Account getAccountById(@PathVariable int id, @PathVariable int question, @PathVariable String answer){
+        Account account = AccountRepository.findById(id);
+        if (account != null){
+            account.setQuestion(question);
+            account.setAnswer(answer);
+        }
+        return account;
     }
-
     @GetMapping(path = "/Accounts/{username}/{password}")
     String getAccountByUser(@PathVariable String username, @PathVariable String password) {
         Account user = AccountRepository.findByUsername(username);
@@ -48,7 +47,6 @@ public class AccountController {
         
         return failure;
     }
-
     @GetMapping(path="/Accounts/Email/{emailId}")
     String getEmailCheck(@PathVariable String emailId){
         if(AccountRepository.findByEmailId(emailId) == null){
@@ -56,7 +54,6 @@ public class AccountController {
         }
         return "{\"message\":\"" + AccountRepository.findByEmailId(emailId).getId() +"\"}";
     }
-
     @GetMapping(path = "/Accounts/User/{username}")
     String getUserCheck(@PathVariable String username){
         Account user = AccountRepository.findByUsername(username);
@@ -65,7 +62,6 @@ public class AccountController {
         }
         return success;
     }
-
     @PostMapping(path = "/Accounts")
     String createAccount(@RequestBody Account Account){
         if (Account == null)
@@ -79,12 +75,12 @@ public class AccountController {
         Settings setting = new Settings();
         settingsRepository.save(setting);
         Account.setSettings(setting);
+
         AccountRepository.save(Account);
         setting.setAccount(Account);
         settingsRepository.save(setting);
         return "" + Account.getId();
     }
-
     @PutMapping("/Accounts/{id}")
     Account updateAccount(@PathVariable int id, @RequestBody Account request){
         Account Account = AccountRepository.findById(id);
@@ -96,11 +92,12 @@ public class AccountController {
         //AccountRepository.findById(id).setSettings(request.getSettings());
         AccountRepository.findById(id).setPlayers(request.getPlayers());
         AccountRepository.findById(id).setIfActive(request.getIsActive());
+        AccountRepository.findById(id).setQuestion(request.getQuestion());
+        AccountRepository.findById(id).setAnswer(request.getAnswer());
         AccountRepository.save(AccountRepository.findById(id));
 
         return AccountRepository.findById(id);
-    }   
-    
+    }
     @PutMapping("/Accounts/{AccountId}/settings/{settingsId}")
     String assignSettingsToAccount(@PathVariable int AccountId,@PathVariable int settingsId){
         Account Account = AccountRepository.findById(AccountId);
@@ -112,14 +109,11 @@ public class AccountController {
         AccountRepository.save(Account);
         return success;
     }
-
     @GetMapping("/Accounts/{AccountId}/settings")
     Settings getSettingsOfAccount(@PathVariable int AccountId){
         int SettingsId = AccountRepository.findById(AccountId).getSettings().getId();
         return settingsRepository.findById(SettingsId);
     }
-
-
     @DeleteMapping(path = "/Accounts/{id}")
     String deleteSettings(@PathVariable int id){
         AccountRepository.deleteById(id);
