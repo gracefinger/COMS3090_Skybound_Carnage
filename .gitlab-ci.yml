@@ -15,7 +15,6 @@ maven-build:
     changes:
       - Backend/**/*
 
-
 maven-test:             
   stage: maventest
   tags:
