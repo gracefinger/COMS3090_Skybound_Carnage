@@ -27,10 +27,13 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
+import com.example.androidexample.gameobject.BigEnemy;
 import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.Enemy;
+import com.example.androidexample.gameobject.NormalEnemy;
 import com.example.androidexample.gameobject.Player;
 import com.example.androidexample.gameobject.Room;
+import com.example.androidexample.gameobject.SmallEnemy;
 import com.example.androidexample.gamepanel.ExitButton;
 import com.example.androidexample.gamepanel.GameOver;
 import com.example.androidexample.gamepanel.Joystick;
@@ -60,7 +63,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Performance performance;
     private boolean gameIsPaused = false;
     private GameLoop gameLoop;
-    private List<Enemy> enemyList = new ArrayList<Enemy>();
+    //private List<Enemy> enemyList = new ArrayList<Enemy>();
+    private List<NormalEnemy> normalEnemyList = new ArrayList<NormalEnemy>();
+    private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
+    private List<SmallEnemy> smallEnemyList = new ArrayList<SmallEnemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
     private Context context;
     private int joystickPointerId = 0;
@@ -221,7 +227,15 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             exitButton.draw(canvas);
         }
 
-        for (Enemy enemy : enemyList) {
+        for (NormalEnemy enemy : normalEnemyList) {
+            enemy.draw(canvas, gameDisplay);
+        }
+
+        for (SmallEnemy enemy : smallEnemyList) {
+            enemy.draw(canvas, gameDisplay);
+        }
+
+        for (BigEnemy enemy : bigEnemyList) {
             enemy.draw(canvas, gameDisplay);
         }
 
@@ -254,14 +268,28 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             if (Enemy.readyToSpawn()) {
-                enemyList.add(new Enemy(getContext(), player));
+                normalEnemyList.add(new NormalEnemy(getContext(), player));
+                bigEnemyList.add(new BigEnemy(getContext(), player));
+                smallEnemyList.add(new SmallEnemy(getContext(), player));
             }
 
             while (numberOfAttacksToCheck > 0) {
                 attackList.add(new Attack(getContext(), player));
                 numberOfAttacksToCheck--;
             }
-            for (Enemy enemy : enemyList) {
+            /* for (Enemy enemy : enemyList) {
+                enemy.update();
+            } */
+
+            for (NormalEnemy enemy : normalEnemyList) {
+                enemy.update();
+            }
+
+            for (BigEnemy enemy : bigEnemyList) {
+                enemy.update();
+            }
+
+            for (SmallEnemy enemy : smallEnemyList) {
                 enemy.update();
             }
 
@@ -270,7 +298,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             //Iterate and check if colliding with enemy
-            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            /*Iterator<Enemy> iteratorEnemy = enemyList.iterator();
             while (iteratorEnemy.hasNext()) {
                 Circle enemy = iteratorEnemy.next();
                 if (Circle.isColliding(enemy, player)) {
@@ -290,7 +318,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         break;
                     }
                 }
-            }
+            } */
 
             gameDisplay.update();
         }
