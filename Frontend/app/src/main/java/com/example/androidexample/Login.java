@@ -1,14 +1,16 @@
 package com.example.androidexample;
 
-import static java.lang.String.format;
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
@@ -17,6 +19,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,11 +29,12 @@ public class Login extends AppCompatActivity {
     private String GET_ACCOUNT = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/";
 
     //UI elements
-    private EditText usernameEditText;
-    private EditText passwordEditText;
+    public EditText usernameEditText;
+    public EditText passwordEditText;
     private Button loginButton;
     private Button backButton;
     private Button forgotPasswordButton;
+    public TextView successfulText;
 
     //Data
     private boolean isLoggedIn = false;
@@ -44,6 +48,7 @@ public class Login extends AppCompatActivity {
         loginButton = findViewById(R.id.login_login_btn);
         backButton = findViewById(R.id.login_back_btn);
         forgotPasswordButton = findViewById(R.id.forgot_password_btn);
+        successfulText = findViewById(R.id.successfulText);
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -89,6 +94,7 @@ public class Login extends AppCompatActivity {
                                 Toast.makeText(getApplicationContext(), "Account with given credentials does not exist.", Toast.LENGTH_LONG).show();
                             }else{
                                 isLoggedIn = true;
+                                successfulText.setVisibility(View.VISIBLE);
                                 //save user information to global variables
                                 User.id = Integer.parseInt(jsonResponse);
                                 User.username = usernameEntered;

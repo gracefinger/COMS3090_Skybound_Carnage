@@ -20,12 +20,11 @@ import org.junit.runner.RunWith;
 public class GracieSystemTest {
     private static final int SIMULATED_DELAY_MS = 500;
 
-//    @Rule
-//    public ActivityScenarioRule<Login> LoginActivityScenarioRule = new ActivityScenarioRule<>(Login.class);
-
     @Rule
     public ActivityScenarioRule<Signup> SignupActivityScenarioRule = new ActivityScenarioRule<>(Signup.class);
+    public ActivityScenarioRule<Login> LoginActivityScenarioRule = new ActivityScenarioRule<>(Login.class);
 
+    //this tests that the verify username functionality works as expected
     @Test
     public void verifyUsername(){
         String testUsername = "randomUser";
@@ -40,5 +39,24 @@ public class GracieSystemTest {
         } catch (InterruptedException e) {}
 
         onView(withId(R.id.verifiedText)).check(matches(withText("verified!")));
+    }
+
+    //this tests that the login functionality works as expected
+    @Test
+    public void loginTest(){
+        String testUsername = "stinky_sofi";
+        String testPassword = "daddy";
+
+        LoginActivityScenarioRule.getScenario().onActivity(activity -> {
+            activity.usernameEditText.setText(testUsername);
+            activity.passwordEditText.setText(testPassword);
+        });
+
+        onView(withId(R.id.login_login_btn)).perform(click());
+        try {
+            Thread.sleep(SIMULATED_DELAY_MS);
+        } catch (InterruptedException e) {}
+
+        onView(withId(R.id.successfulText)).check(matches(withText("successful!")));
     }
 }
