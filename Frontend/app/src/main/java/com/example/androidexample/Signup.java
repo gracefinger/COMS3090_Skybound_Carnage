@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -40,6 +41,7 @@ public class Signup extends AppCompatActivity {
     private Button backButton;
     private Button verifyButton;
     private EditText securityQAnswer;
+    public TextView verifiedText;
 
     //Data
     public boolean isUniqueUsername;
@@ -67,6 +69,7 @@ public class Signup extends AppCompatActivity {
         backButton = findViewById(R.id.signup_back_btn);
         verifyButton = findViewById(R.id.verifyBtn);
         securityQAnswer = findViewById(R.id.question_answer);
+        verifiedText = findViewById(R.id.verifiedText);
 
         Spinner spQuestion = findViewById(R.id.question_spinner);
         String[] classSelect = new String[]{"What was the name of your first pet?", "What is your mother's maiden name?", "How old were you when you became self-aware?"};
@@ -154,7 +157,8 @@ public class Signup extends AppCompatActivity {
                             String jsonResponse = response.getString("message");
                             if(jsonResponse.equals("success")){
                                 isUniqueUsername = true;
-                                Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
+                                verifiedText.setVisibility(View.VISIBLE);
+                                //Toast.makeText(getApplicationContext(), "Username verified.", Toast.LENGTH_LONG).show();
                             }else{
                                 isUniqueUsername = false;
                                 Toast.makeText(getApplicationContext(), "Username is unavailable. Please choose another.", Toast.LENGTH_LONG).show();
