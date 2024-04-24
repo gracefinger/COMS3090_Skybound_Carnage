@@ -2,6 +2,12 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
+      <entry key="GracieLoginTest">
+        <State />
+      </entry>
+      <entry key="GracieSignupTest">
+        <State />
+      </entry>
       <entry key="Tests in 'com.example.androidexample'">
         <State />
       </entry>

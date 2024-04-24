@@ -32,7 +32,7 @@ public class Signup extends AppCompatActivity {
     private String GET_URL = "http://coms-309-020.class.las.iastate.edu:8080/Accounts/User/";
 
     //UI elements
-    private EditText usernameEditText;
+    public EditText usernameEditText;
     private EditText emailEditText;
     private EditText passwordEditText;
     private EditText confirmEditText;
@@ -44,8 +44,8 @@ public class Signup extends AppCompatActivity {
     public TextView verifiedText;
 
     //Data
-    public boolean isUniqueUsername;
-    public String username;
+    private boolean isUniqueUsername;
+    private String username;
     private String email;
     private String password;
     private String confirm;
