@@ -41,7 +41,7 @@ public class AccountController {
         return account;
     }
     @GetMapping(path = "/Accounts/{username}/{password}")
-    String getAccountByUser(@PathVariable String username, @PathVariable String password) {
+    public String getAccountByUser(@PathVariable String username, @PathVariable String password) {
         Account user = AccountRepository.findByUsername(username);
         Account pass = AccountRepository.findByPassword(password);
         if(user.equals(pass) && (user.getUsername() != null)){
@@ -67,7 +67,7 @@ public class AccountController {
         return success;
     }
     @PostMapping(path = "/Accounts")
-    String createAccount(@RequestBody Account Account){
+    public String createAccount(@RequestBody Account Account){
         if (Account == null)
             return failure;
         if (AccountRepository.findByUsername(Account.getUsername()) != null){
@@ -86,7 +86,7 @@ public class AccountController {
         return "" + Account.getId();
     }
     @PutMapping("/Accounts/{id}")
-    Account updateAccount(@PathVariable int id, @RequestBody Account request){
+    public Account updateAccount(@PathVariable int id, @RequestBody Account request){
         Account Account = AccountRepository.findById(id);
         if(Account == null)
             return null;
