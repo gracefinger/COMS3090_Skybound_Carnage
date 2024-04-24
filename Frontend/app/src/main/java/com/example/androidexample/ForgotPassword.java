@@ -1,9 +1,5 @@
 package com.example.androidexample;
 
-import static java.lang.String.format;
-
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,6 +8,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -209,13 +207,13 @@ public class ForgotPassword extends AppCompatActivity{
                             isActive = response.getBoolean("isActive");
 
                             switch (question){
-                                case 1: questionString = "What was the name of your first pet?";
+                                case 0: questionString = "What was the name of your first pet?";
                                         break;
-                                case 2: questionString = "What is your mother's maiden name?";
+                                case 1: questionString = "What is your mother's maiden name?";
                                         break;
-                                case 3: questionString = "How old were you when you became self-aware?";
+                                case 2: questionString = "How old were you when you became self-aware?";
                                         break;
-                                default: questionString = "Uh oh...";
+                                default: questionString = "No question selected";
                             }
 
                             questionFromData.setText(questionString);
