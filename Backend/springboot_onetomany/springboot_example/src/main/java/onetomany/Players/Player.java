@@ -3,6 +3,7 @@ package onetomany.Players;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import onetomany.Accounts.Account;
 import onetomany.Chat.Lobby;
+import onetomany.Saves.Save;
 import onetomany.Stats.Stats;
 
 import javax.persistence.*;
@@ -15,13 +16,14 @@ public class Player {
     private int id;
     private int color;
     private int shape;
+
+    private int Class;
     private double health;
     private double xp;
     private int difficulty;
     private int level;
     private Boolean isActive;
     private Boolean isSingleplayer;
-    private int saveId;
 
     @ManyToOne
     @JoinColumn(name = "account_id")
@@ -30,6 +32,11 @@ public class Player {
 
     @OneToOne(mappedBy = "player", cascade = CascadeType.ALL)
     private Stats stats;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "save_id") // This column should exist in your Players table
+    @JsonIgnore
+    private Save save;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "lobby_id")
@@ -45,8 +52,9 @@ public class Player {
     public Player() {
     }
 
-    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer, int saveId) {
+    public Player(int shape, int Class, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer) {
         this.shape = shape;
+        this.Class = Class;
         this.health = health;
         this.xp = xp;
         this.color = color;
@@ -54,7 +62,6 @@ public class Player {
         this.level = level;
         this.isActive = isActive;
         this.isSingleplayer = isSingleplayer;
-        this.saveId = saveId;
     }
 
 
@@ -139,14 +146,6 @@ public class Player {
         this.isSingleplayer = isSingleplayer;
     }
 
-    public int getSaveId() {
-        return saveId;
-    }
-
-    public void setSaveId(int saveId) {
-        this.saveId = saveId;
-    }
-
     public Boolean getActive() {
         return isActive;
     }
@@ -155,4 +154,20 @@ public class Player {
         isActive = active;
     }
 
+
+    public int getClassSel() {
+        return Class;
+    }
+
+    public void setClass(int aClass) {
+        Class = aClass;
+    }
+
+    public Save getSave() {
+        return save;
+    }
+
+    public void setSave(Save save) {
+        this.save = save;
+    }
 }

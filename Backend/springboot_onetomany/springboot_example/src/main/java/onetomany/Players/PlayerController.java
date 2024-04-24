@@ -5,6 +5,8 @@ import onetomany.Chat.Lobby;
 import onetomany.Chat.LobbyRepository;
 import onetomany.Stats.Stats;
 import onetomany.Stats.StatsRepository;
+import onetomany.Saves.Save;
+import onetomany.Saves.SaveRepository;
 import onetomany.Accounts.Account;
 import onetomany.Accounts.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,8 @@ public class PlayerController {
 
     @Autowired
     PlayerRepository PlayerRepository;
+    @Autowired
+    SaveRepository SaveRepository;
     @Autowired
     AccountRepository AccountRepository;
     @Autowired
@@ -73,8 +77,12 @@ public class PlayerController {
         Player.setAccount(AccountRepository.findById(id));
         PlayerRepository.save(Player);
         Stats stats = new Stats();
+        Save saves = new Save();
+        saves.setPlayer(PlayerRepository.findById(Player.getId()));
         stats.setPlayer(PlayerRepository.findById(Player.getId()));
+        SaveRepository.save(saves);
         StatsRepository.save(stats);
+        Player.setSave(SaveRepository.findById(saves.getId()));
         Player.setStats(StatsRepository.findById(stats.getId()));
         PlayerRepository.save(Player);
         return String.valueOf(Player.getId());

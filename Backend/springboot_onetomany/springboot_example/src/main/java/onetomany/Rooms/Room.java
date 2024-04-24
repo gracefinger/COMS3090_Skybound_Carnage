@@ -1,5 +1,8 @@
 package onetomany.Rooms;
 
+import onetomany.Chat.Lobby;
+import onetomany.Saves.Save;
+
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,6 +21,10 @@ public class Room {
     private boolean isRoom;
 
     private int hallCount;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "save_id")
+    private Save save;
 
 
     public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount){
