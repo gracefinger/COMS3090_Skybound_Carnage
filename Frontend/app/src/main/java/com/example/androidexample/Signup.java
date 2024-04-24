@@ -45,12 +45,12 @@ public class Signup extends AppCompatActivity {
 
     //Data
     private boolean isUniqueUsername;
-    private String username;
-    private String email;
-    private String password;
-    private String confirm;
-    private int question = -1;
-    private String answer;
+    public String username;
+    public String email;
+    public String password;
+    public String confirm;
+    public int question = -1;
+    public String answer;
     private JSONObject body = new JSONObject();
     private String method;
 

@@ -40,4 +40,34 @@ public class GracieSignupTest {
 
         onView(withId(R.id.verifiedText)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)));
     }
+
+    //this tests to see if the signup functionality works as expected
+    @Test
+    public void createAccount(){
+        //set test values
+        String testUsername = "randomUser";
+        String testEmail = "randomUser@gmail.com";
+        String testPassword = "password";
+        int testQuestion = 0; //What was the name of your first pet?
+        String testAnswer = "Rex";
+
+        //set scenario activity constants
+        SignupActivityScenarioRule.getScenario().onActivity(activity -> {
+            activity.username = testUsername;
+            activity.email = testEmail;
+            activity.password = testPassword;
+            activity.question = testQuestion;
+            activity.answer = testAnswer;
+        });
+
+        //put thread to sleep
+        onView(withId(R.id.signup_signup_btn)).perform(click());
+        try {
+            Thread.sleep(SIMULATED_DELAY_MS);
+        } catch (InterruptedException e) {}
+
+        //check that login button is displayed
+        onView(withId(R.id.signup_login_btn)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)));
+
+    }
 }
