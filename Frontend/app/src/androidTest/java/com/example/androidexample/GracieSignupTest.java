@@ -68,6 +68,5 @@ public class GracieSignupTest {
 
         //check that login button is displayed
         onView(withId(R.id.signup_login_btn)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)));
-
     }
 }
