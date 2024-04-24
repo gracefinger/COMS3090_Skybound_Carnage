@@ -162,4 +162,12 @@ public class Player {
     public void setClass(int aClass) {
         Class = aClass;
     }
+
+    public Save getSave() {
+        return save;
+    }
+
+    public void setSave(Save save) {
+        this.save = save;
+    }
 }

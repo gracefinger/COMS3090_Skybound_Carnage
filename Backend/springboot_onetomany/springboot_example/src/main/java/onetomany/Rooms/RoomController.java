@@ -107,9 +107,6 @@ public class RoomController {
                         floorHalls.add(hall);
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
-                    }else{
-                        j--;
-                        break;
                     }
                 }
 
@@ -150,9 +147,6 @@ public class RoomController {
                         floorHalls.add(hall);
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
-                    }else{
-                        j--;
-                        break;
                     }
                 }
             }
@@ -286,11 +280,13 @@ public class RoomController {
                 }
 
                 //Add halls and increment Hall Counts
-                floorHalls.add(HallX);
-                floorHalls.add(HallY);
-                floor[i].setHallCount(floor[i].getHallCount() + 1);
-                floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
-            }
+                if((HallX != null) && (HallY != null)) {
+                    floorHalls.add(HallX);
+                    floorHalls.add(HallY);
+                    floor[i].setHallCount(floor[i].getHallCount() + 1);
+                    floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
+                    }
+                }
 
 
         }
