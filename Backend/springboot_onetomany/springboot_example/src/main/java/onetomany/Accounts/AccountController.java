@@ -3,8 +3,10 @@ package onetomany.Accounts;
 import com.fasterxml.jackson.databind.util.JSONPObject;
 import onetomany.AccSettings.Settings;
 import onetomany.AccSettings.SettingsRepository;
+import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
 
 import javax.transaction.Transactional;
 import java.util.List;
@@ -23,10 +25,12 @@ public class AccountController {
     SettingsRepository settingsRepository;
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
+
     @GetMapping(path = "/Accounts")
-    List<Account> getAllAccounts(){
+    public List<Account> getAllAccounts(){
         return AccountRepository.findAll();
     }
+
     @GetMapping(path = "/Accounts/{id}")
     Account getAccountById(@PathVariable int id, @PathVariable int question, @PathVariable String answer){
         Account account = AccountRepository.findById(id);
