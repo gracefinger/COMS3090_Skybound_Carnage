@@ -79,7 +79,7 @@ public class AccountController {
         AccountRepository.save(Account);
         setting.setAccount(Account);
         settingsRepository.save(setting);
-        return "" + Account.getId();
+        return "{\"message\":\"" + Account.getId() +"\"}";
     }
     @PutMapping("/Accounts/{id}")
     Account updateAccount(@PathVariable int id, @RequestBody Account request){
