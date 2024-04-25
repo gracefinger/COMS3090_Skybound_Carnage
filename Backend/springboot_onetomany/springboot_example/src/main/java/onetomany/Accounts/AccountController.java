@@ -28,13 +28,9 @@ public class AccountController {
         return AccountRepository.findAll();
     }
     @GetMapping(path = "/Accounts/{id}")
-    Account getAccountById(@PathVariable int id, @PathVariable int question, @PathVariable String answer){
-        Account account = AccountRepository.findById(id);
-        if (account != null){
-            account.setQuestion(question);
-            account.setAnswer(answer);
-        }
-        return account;
+    Account getAccountById(@PathVariable int id){
+
+        return AccountRepository.findById(id);
     }
     @GetMapping(path = "/Accounts/{username}/{password}")
     String getAccountByUser(@PathVariable String username, @PathVariable String password) {
