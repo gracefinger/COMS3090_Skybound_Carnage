@@ -28,14 +28,10 @@ import java.util.Map;
 
 public class Leaderboard extends AppCompatActivity {
 
-    /*
-    ONLY PROBLEM
-    IS THAT I CANT GET
-    FROM LIFETIME TO LOCAL OR
-    LIFETIME TO GLOBAL WITHOUT
-    HAVING TO PRESS GLOBAL OR LOCAL AGAIN
-    TO GET CORRECT FORMAT
-     */
+    //STRICTLY USED FOR LINCOLN'S LEADERBOARD TESTING
+    public static boolean lifetimeGetInitiated = false;
+    public static boolean globalLocalGetInitiated = false;
+
 
 
     private TextView rank; //variable holding player's rank
@@ -167,6 +163,7 @@ public class Leaderboard extends AppCompatActivity {
                 //url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/" + Signup.GlobalAccId;
                 url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/lifetime/" + User.id;
                 lifetimeGetRequest();
+                lifetimeGetInitiated = true;
             }
         });
     }
@@ -181,6 +178,7 @@ public class Leaderboard extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         try {
+                            globalLocalGetInitiated = true;
                             rankCounter = 1;
                             semiColonCounter = 0;
                             textBoxString = "     " + rankCounter + "     ";
@@ -326,6 +324,7 @@ public class Leaderboard extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         try {
+                            lifetimeGetInitiated = true;
                             semiColonCounter = 0;
                             rankCounter = 1;
                             textBoxString = "    ";
