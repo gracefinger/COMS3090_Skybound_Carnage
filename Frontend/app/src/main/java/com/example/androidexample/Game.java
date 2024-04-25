@@ -1,8 +1,6 @@
 package com.example.androidexample;
 
-import static androidx.core.content.ContextCompat.startActivity;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
-import static com.example.androidexample.GameLoop.isRunning;
 import static com.example.androidexample.PlayerSelection.globalPlayerId;
 
 import android.app.Activity;
@@ -14,7 +12,6 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
@@ -94,10 +91,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     public Game(Context context) {
         super(context);
 
-        //generate rooms
-        //generateRoomsRequest();
-        rooms.add(new Room(20, 20, 100, 100, 0, true, 0, context));
-
         //Get surfaceHolder and add callback
         SurfaceHolder surfaceHolder = getHolder();
         surfaceHolder.addCallback(this);
@@ -136,6 +129,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
+
+        //generate rooms
+        //generateRoomsRequest();
+        rooms.add(new Room(20, 20, 500, 500, 0, true, 0, context, player));
     }
 
     @Override
@@ -334,7 +331,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                     int yLen = jsonObject.getInt("yLen");
                                     int hallCount = jsonObject.getInt("hallCount");
                                     boolean isRoom = jsonObject.getBoolean("room");
-                                    Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context);
+                                    Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context, player);
                                     rooms.add(room);
                                     Log.d("parsed in x value data", String.valueOf((int)rooms.get(j).getPositionX()));
                                     j++;

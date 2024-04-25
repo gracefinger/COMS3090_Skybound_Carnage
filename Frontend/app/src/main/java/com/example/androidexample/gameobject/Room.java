@@ -22,10 +22,11 @@ public class Room extends GameObject{
     private int yLen;
     private boolean isRoom;
     private int hallCount;
+    private Player player;
 
 
     //positionX and positionY represent the left corner coordinates of the room
-    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, Context context) {
+    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, Context context, Player player) {
         super(positionX, positionY);
 
         this.id = id;
@@ -35,6 +36,7 @@ public class Room extends GameObject{
         this.yLen = yLen;
         this.isRoom = isRoom;
         this.hallCount = hallCount;
+        this.player = player;
 
         paint = new Paint();
         paint.setColor(ContextCompat.getColor(context, R.color.gray));
@@ -47,15 +49,16 @@ public class Room extends GameObject{
 
     @Override
     public void draw(Canvas canvas, GameDisplay gameDisplay) {
-//        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
-//                (float)gameDisplay.gameToDisplayCoordinatesY(top),
-//                (float)gameDisplay.gameToDisplayCoordinatesX(right),
-//                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
+        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
+                (float)gameDisplay.gameToDisplayCoordinatesY(top),
+                (float)gameDisplay.gameToDisplayCoordinatesX(right),
+                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
         canvas.drawRect(rectF, paint);
     }
 
     @Override
     public void update() {
         //if player moves to room boundary, keep them in bounds
+
     }
 }
