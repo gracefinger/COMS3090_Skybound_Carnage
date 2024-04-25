@@ -28,10 +28,12 @@ import static org.hamcrest.core.StringEndsWith.endsWith;
 import static androidx.test.espresso.Espresso.onData;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
 import static com.example.androidexample.Settings.testingMasterVolume;
+import static com.example.androidexample.User.username;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 import android.content.Context;
 
@@ -105,6 +107,29 @@ public class LincolnSettingsTest {
 
         //Testing to make sure the PUT request works for putting edited volume into the database.
         assertEquals(testingMasterVolume, 50,0.01);
+    }
+
+
+
+    @Test
+    public void userLogsOut() {
+
+        settingsActivityScenario.getScenario().onActivity(activity -> {
+            activity.testUser.setUsername("link");
+        });
+
+        //Ensuring that the username is link before we change it to null
+        assertEquals(username, "link");
+
+
+        onView(withId(R.id.LogoutBtn)).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATED_DELAY_MS);
+        } catch (InterruptedException e) {}
+
+        //Checking to make sure that we set username to null when the user is logged out.
+        assertNull(username);
     }
 
 

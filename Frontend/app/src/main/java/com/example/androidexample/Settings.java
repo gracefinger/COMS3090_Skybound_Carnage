@@ -27,6 +27,8 @@ import java.util.Map;
 
 public class Settings extends AppCompatActivity {
 
+    //USED FOR LINCOLN TESTING
+    User testUser= new User(55555, "test", "linkpassword");
     private TextView settings; //variable holding text in Settings header
     private TextView masterEnable; //variable holding master enable text
     private TextView musicEnable; //variable holding music enable text
