@@ -37,7 +37,7 @@ import android.content.Context;
 public class LincolnCharCustomizationTest {
 
     private static final int SIMULATED_DELAY_MS = 1000;
-    
+
     private static int blue = R.color.blue;
 
     @Rule
@@ -78,20 +78,13 @@ public class LincolnCharCustomizationTest {
 
     @Test
     public void pressBlueText() {
-        /* characterCustomizationActivityScenario.getScenario().onActivity(activity -> {
-            onView(withId(R.id.spColor)).perform(click());
-            onData(allOf(is(instanceOf(String.class)), is("blue"))).perform(click());
-            //onView(withText("blue")).perform(click());
-            onView(withId(R.id.spColor)).check(matches(withSpinnerText(containsString("blue"))));
 
-        });*/
+        //Following two blocks just make sure that text clicked by user matches up with text in spinner object.
         onView(withId(R.id.spColor)).perform(click());
-        //onData(allOf(is(instanceOf(String.class)), is("blue"))).perform(click());
         onView(withText("blue")).perform(click());
         onView(withId(R.id.spColor)).check(matches(withSpinnerText(containsString("blue"))));
 
         onView(withId(R.id.spClass)).perform(click());
-        //onData(allOf(is(instanceOf(String.class)), is("blue"))).perform(click());
         onView(withText("magic")).perform(click());
         onView(withId(R.id.spClass)).check(matches(withSpinnerText(containsString("magic"))));
 
@@ -102,6 +95,7 @@ public class LincolnCharCustomizationTest {
         } catch (InterruptedException e) {}
 
 
+        //Testing to make sure the POST request worked for setting global user color to blue
         assertEquals(userColorGlobal, blue);
 
     }

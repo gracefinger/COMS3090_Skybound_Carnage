@@ -41,6 +41,8 @@ public class Settings extends AppCompatActivity {
     private EditText editMusicVolume; //Variable holding user num input for music volume
     private EditText editSoundEffectVolume; //Variable holding user num input for sound effect volume
 
+    public static double testingMasterVolume = 0.0;
+
     private Button backBtn; //Takes user back to main screen, keeping them logged in
     private Button applyBtn; //sends a put request to server to save user's settings
 
@@ -256,6 +258,8 @@ public class Settings extends AppCompatActivity {
                 masterVolumeDouble = Double.parseDouble(jsonEditMaster);
                 musicVolumeDouble = Double.parseDouble(jsonEditMusic);
                 effectVolumeDouble = Double.parseDouble(jsonEditEffects);
+
+                testingMasterVolume = masterVolumeDouble;
 
 
                 if(masterVolumeDouble > 100) {
