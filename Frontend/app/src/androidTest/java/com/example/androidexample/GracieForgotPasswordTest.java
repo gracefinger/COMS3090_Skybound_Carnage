@@ -40,7 +40,7 @@ public class GracieForgotPasswordTest {
             Thread.sleep(SIMULATED_DELAY_MS);
         } catch (InterruptedException e) {}
 
-        //check that set as new password button is displayed
-        onView(withId(R.id.set_new_password_btn)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)));
+        //check that new element is displayed
+        onView(withId(R.id.new_password_text)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.VISIBLE)));
     }
 }

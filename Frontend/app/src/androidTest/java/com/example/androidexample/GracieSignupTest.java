@@ -27,7 +27,7 @@ public class GracieSignupTest {
     //this tests that the verify username functionality works as expected
     @Test
     public void verifyUsername(){
-        String testUsername = "randomUser";
+        String testUsername = "cnsaibv";
 
         SignupActivityScenarioRule.getScenario().onActivity(activity -> {
             activity.usernameEditText.setText(testUsername);
@@ -45,19 +45,21 @@ public class GracieSignupTest {
     @Test
     public void createAccount(){
         //set test values
-        String testUsername = "randomUser";
-        String testEmail = "randomUser@gmail.com";
+        String testUsername = "cslidbvei";
+        String testEmail = "alsvblsablds@gmail.com";
         String testPassword = "password";
-        int testQuestion = 0; //What was the name of your first pet?
-        String testAnswer = "Rex";
+        int testQuestion = 1; //What is your mother's maiden name?
+        String testAnswer = "LastName";
 
         //set scenario activity constants
         SignupActivityScenarioRule.getScenario().onActivity(activity -> {
-            activity.username = testUsername;
-            activity.email = testEmail;
-            activity.password = testPassword;
+            activity.isUniqueUsername = true;
+            activity.usernameEditText.setText(testUsername);
+            activity.emailEditText.setText(testEmail);
+            activity.passwordEditText.setText(testPassword);
+            activity.confirmEditText.setText(testPassword);
             activity.question = testQuestion;
-            activity.answer = testAnswer;
+            activity.securityQAnswer.setText(testAnswer);
         });
 
         //put thread to sleep

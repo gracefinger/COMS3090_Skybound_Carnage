@@ -33,24 +33,24 @@ public class Signup extends AppCompatActivity {
 
     //UI elements
     public EditText usernameEditText;
-    private EditText emailEditText;
-    private EditText passwordEditText;
-    private EditText confirmEditText;
+    public EditText emailEditText;
+    public EditText passwordEditText;
+    public EditText confirmEditText;
     private Button loginButton;
     private Button signupButton;
     private Button backButton;
     private Button verifyButton;
-    private EditText securityQAnswer;
+    public EditText securityQAnswer;
     public TextView verifiedText;
 
     //Data
-    private boolean isUniqueUsername;
-    public String username;
-    public String email;
-    public String password;
-    public String confirm;
+    public boolean isUniqueUsername;
+    private String username;
+    private String email;
+    private String password;
+    private String confirm;
     public int question = -1;
-    public String answer;
+    private String answer;
     private JSONObject body = new JSONObject();
     private String method;
 
