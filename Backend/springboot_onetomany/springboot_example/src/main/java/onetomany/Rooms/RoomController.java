@@ -20,10 +20,11 @@ public class RoomController {
         Room[] floor = new Room[7 + rand.nextInt(8)];
 
         //Room 0 should always be in the same to hold the exit
-        floor[0] = new Room(-2, -2, 4, 4, true, 0);
+        floor[0] = new Room(-2, -2, 4, 4, true, 0, false,true);
+
 
         for(int i = 1; i <= floor.length - 1; i++){
-            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0);
+            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0, false, false);
             for(int j = i - 1; j >= 0; j--){
                 // Coordinate stats of new room
                 int xStart1 = floor[i].getX();
@@ -45,7 +46,8 @@ public class RoomController {
                 }
             }
         }
-
+        int startRoomIndex = rand.nextInt(floor.length);
+        floor[startRoomIndex].setStart(true);
         //Rooms are generated, time to make the hallways
         ArrayList<Room> floorHalls = new ArrayList<>();
 
@@ -82,7 +84,7 @@ public class RoomController {
                     else{start = floor[j]; stop = floor[i];}
 
                     //Prime the X values
-                    Room hall = new Room( hallX, 0, hallXLen, 0, false, 0);
+                    Room hall = new Room( hallX, 0, hallXLen, 0, false, 0, false, false);
 
                     int y = 0;
                     int yLen = 0;
@@ -122,7 +124,7 @@ public class RoomController {
                     else{start = floor[j]; stop = floor[i];}
 
                     //Prime the Y values
-                    Room hall = new Room( 0, hallY, 0, hallYLen, false, 0);
+                    Room hall = new Room( 0, hallY, 0, hallYLen, false, 0, false,false);
 
                     int x = 0;
                     int xLen = 0;
@@ -199,7 +201,7 @@ public class RoomController {
                     HallXy = floor[i].getY() + 1;
                     HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0, false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = HallEnd.getX() + 1;
@@ -208,7 +210,7 @@ public class RoomController {
                     HallYy = floor[i].getY() + 1;
                     HallYyLen = HallEnd.getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0, false, false);
                 }
 
                 //Quadrant 2 where the second room is -x and +y from initial room
@@ -221,7 +223,7 @@ public class RoomController {
                     HallXy = floor[i].getY() + 1;
                     HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0, false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = HallEnd.getX() + 1;
@@ -230,7 +232,7 @@ public class RoomController {
                     HallYy = floor[i].getY() + 1;
                     HallYyLen = HallEnd.getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0,false, false);
                 }
 
                 //Quadrant 3 where the second room is -x and -y from initial room
@@ -243,7 +245,7 @@ public class RoomController {
                     HallXy = HallEnd.getY() + 1;
                     HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0,false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = floor[i].getX() + 1;
@@ -252,7 +254,7 @@ public class RoomController {
                     HallYy = HallEnd.getY() + 1;
                     HallYyLen = floor[i].getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0, false, false);
                 }
 
                 //Quadrant 4 where the second room is +x and -y from initial room
@@ -265,7 +267,7 @@ public class RoomController {
                     HallXy = HallEnd.getY() + 1;
                     HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);
+                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0,false,false);
 
                     //Generate the hall on the y-axis
                     HallYx = floor[i].getX() + 1;
@@ -274,7 +276,7 @@ public class RoomController {
                     HallYy = HallEnd.getY() + 1;
                     HallYyLen = floor[i].getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);
+                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0,false, false);
                 }
 
                 //Add halls and increment Hall Counts
