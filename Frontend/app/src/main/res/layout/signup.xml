@@ -8,24 +8,26 @@
     android:background="@color/main_theme_pink"
     android:orientation="vertical">
 
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
         <TextView
             android:id="@+id/signup_top_message"
             android:text="Signup"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:textStyle="bold"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
+            android:layout_marginRight="100dp"
             android:textSize="20dp"
             android:textColor="#ffffff">
         </TextView>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginBottom="5dp"
-        android:orientation="horizontal">
 
         <TextView
             android:layout_width="wrap_content"
@@ -46,10 +48,11 @@
 
         <Button
             android:id="@+id/verifyBtn"
-            android:layout_marginLeft="10dp"
+            android:layout_marginLeft="20dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Verify"
+            android:layout_marginRight="100dp"
             android:backgroundTint="@color/black">
         </Button>
 
@@ -132,6 +135,47 @@
             tools:ignore="TouchTargetSizeCheck">
         </EditText>
 
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Security Question:   "
+            android:textColor="@color/white"
+            android:textSize="15dp"
+            tools:ignore="TextSizeCheck"></TextView>
+
+        <Spinner
+            android:id="@+id/question_spinner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/btn_dropdown"
+            android:spinnerMode="dropdown"
+            android:layout_marginRight="20dp">
+        </Spinner>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Answer:   "
+            android:textSize="15sp"
+            android:textColor="@color/white">
+        </TextView>
+
+        <EditText
+            android:id="@+id/question_answer"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="5dp"
+            android:hint="Type Answer Here">
+        </EditText>
     </LinearLayout>
 
     <LinearLayout

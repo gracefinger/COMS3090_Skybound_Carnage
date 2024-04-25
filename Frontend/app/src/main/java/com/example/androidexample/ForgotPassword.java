@@ -1,9 +1,5 @@
 package com.example.androidexample;
 
-import static java.lang.String.format;
-
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,6 +8,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -40,12 +38,19 @@ public class ForgotPassword extends AppCompatActivity{
     private TextView ConfirmPasswordText;
     private EditText confirmEntered;
     private Button setNewPasswordBtn;
+    private TextView securityQuestionText;
+    private TextView questionFromData;
+    private TextView answerText;
+    private EditText answerEntered;
 
     //Data
     private int id;
     private String username;
     private String emailId;
     private String password;
+    private int question = -1;
+    private String questionString;
+    private String answer;
     private boolean isActive;
     private JSONObject PUTobject = new JSONObject();
 
@@ -62,6 +67,20 @@ public class ForgotPassword extends AppCompatActivity{
         ConfirmPasswordText = findViewById(R.id.confirm_pass_text);
         confirmEntered = findViewById(R.id.confirm_password_editTxt);
         setNewPasswordBtn = findViewById(R.id.set_new_password_btn);
+        securityQuestionText = findViewById(R.id.security_Q_text);
+        questionFromData = findViewById(R.id.question_from_data);
+        answerText = findViewById(R.id.answer_text);
+        answerEntered = findViewById(R.id.entered_answer);
+
+        NewPasswordText.setVisibility(View.INVISIBLE);
+        passwordEntered.setVisibility(View.INVISIBLE);
+        ConfirmPasswordText.setVisibility(View.INVISIBLE);
+        confirmEntered.setVisibility(View.INVISIBLE);
+        setNewPasswordBtn.setVisibility(View.INVISIBLE);
+        securityQuestionText.setVisibility(View.INVISIBLE);
+        questionFromData.setVisibility(View.INVISIBLE);
+        answerText.setVisibility(View.INVISIBLE);
+        answerEntered.setVisibility(View.INVISIBLE);
 
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,23 +103,30 @@ public class ForgotPassword extends AppCompatActivity{
                 //check if new password and confirm are equal
                 String newPassword = passwordEntered.getText().toString();
                 String confirm = confirmEntered.getText().toString();
-                if(newPassword.equals(confirm)) {
-                    if (!newPassword.equals(password)) {
-                        try {
-                            PUTobject.put("id", id);
-                            PUTobject.put("username", username);
-                            PUTobject.put("emailId", emailId);
-                            PUTobject.put("password", newPassword);
-                            PUTobject.put("isActive", isActive);
-                            makePUTJsonObjReq();
-                        } catch (JSONException e) {
-                            throw new RuntimeException(e);
+                String enteredAnswer = answerEntered.getText().toString();
+                if(enteredAnswer.equals(answer)) {
+                    if (newPassword.equals(confirm)) {
+                        if (!newPassword.equals(password)) {
+                            try {
+                                PUTobject.put("id", id);
+                                PUTobject.put("username", username);
+                                PUTobject.put("emailId", emailId);
+                                PUTobject.put("password", newPassword);
+                                PUTobject.put("question", question);
+                                PUTobject.put("answer", answer);
+                                PUTobject.put("isActive", isActive);
+                                makePUTJsonObjReq();
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+                        } else {
+                            Toast.makeText(getApplicationContext(), "New password cannot be same as old password.", Toast.LENGTH_LONG).show();
                         }
                     } else {
-                        Toast.makeText(getApplicationContext(), "New password cannot be same as old password.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(), "Confirm does not match entered password.", Toast.LENGTH_LONG).show();
                     }
                 }else{
-                    Toast.makeText(getApplicationContext(), "Confirm does not match entered password.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getApplicationContext(), "Answer to security question is incorrect.", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -176,12 +202,31 @@ public class ForgotPassword extends AppCompatActivity{
                             username = response.getString("username");
                             emailId = response.getString("emailId");
                             password = response.getString("password");
+                            question = response.getInt("question");
+                            answer = response.getString("answer");
                             isActive = response.getBoolean("isActive");
+
+                            switch (question){
+                                case 0: questionString = "What was the name of your first pet?";
+                                        break;
+                                case 1: questionString = "What is your mother's maiden name?";
+                                        break;
+                                case 2: questionString = "How old were you when you became self-aware?";
+                                        break;
+                                default: questionString = "No question selected";
+                            }
+
+                            questionFromData.setText(questionString);
+
                             NewPasswordText.setVisibility(View.VISIBLE);
                             passwordEntered.setVisibility(View.VISIBLE);
                             ConfirmPasswordText.setVisibility(View.VISIBLE);
                             confirmEntered.setVisibility(View.VISIBLE);
                             setNewPasswordBtn.setVisibility(View.VISIBLE);
+                            securityQuestionText.setVisibility(View.VISIBLE);
+                            questionFromData.setVisibility(View.VISIBLE);
+                            answerText.setVisibility(View.VISIBLE);
+                            answerEntered.setVisibility(View.VISIBLE);
                         } catch (JSONException e) {
                             e.printStackTrace();
                             Log.d("GET Data onResponse Catch Block", e.toString());
