@@ -2,6 +2,12 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
+      <entry key="LincolnSystemTest">
+        <State />
+      </entry>
+      <entry key="Tests in 'com.example.androidexample'">
+        <State />
+      </entry>
       <entry key="app">
         <State />
       </entry>
