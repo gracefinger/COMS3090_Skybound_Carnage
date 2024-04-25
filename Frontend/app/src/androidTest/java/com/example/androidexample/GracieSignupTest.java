@@ -27,7 +27,7 @@ public class GracieSignupTest {
     //this tests that the verify username functionality works as expected
     @Test
     public void verifyUsername(){
-        String testUsername = "cnsaibv";
+        String testUsername = "cccccccccccc";
 
         SignupActivityScenarioRule.getScenario().onActivity(activity -> {
             activity.usernameEditText.setText(testUsername);
@@ -45,8 +45,8 @@ public class GracieSignupTest {
     @Test
     public void createAccount(){
         //set test values
-        String testUsername = "cslidbvei";
-        String testEmail = "alsvblsablds@gmail.com";
+        String testUsername = "cccccccccc";
+        String testEmail = "cccccccccc@gmail.com";
         String testPassword = "password";
         int testQuestion = 1; //What is your mother's maiden name?
         String testAnswer = "LastName";
