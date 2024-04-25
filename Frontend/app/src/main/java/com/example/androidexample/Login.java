@@ -93,9 +93,6 @@ public class Login extends AppCompatActivity {
                                 User.id = Integer.parseInt(jsonResponse);
                                 User.username = usernameEntered;
                                 User.password = passwordEntered;
-                                //Log.d("User ID", String.valueOf(User.id));
-                                //Log.d("User username", User.username);
-                                //Log.d("User password", User.password);
                                 Intent intent = new Intent(Login.this, Home.class);
                                 //adding this Extra to the bundle changes the Home screen to be what a logged in user should see
                                 intent.putExtra("IS_LOGGED_IN", isLoggedIn);
