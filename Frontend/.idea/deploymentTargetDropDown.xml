@@ -2,6 +2,9 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
+      <entry key="GracieForgotPasswordTest">
+        <State />
+      </entry>
       <entry key="GracieLoginTest">
         <State />
       </entry>

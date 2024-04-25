@@ -27,10 +27,11 @@ public class GracieForgotPasswordTest {
     @Test
     public void verifyEmail(){
         //set test values
+        String testEmail = "linkypoo@gmail.com";
 
         //set scenario activity constants
         ForgotPasswordActivityScenarioRule.getScenario().onActivity(activity -> {
-
+            activity.emailEntered.setText(testEmail);
         });
 
         //put thread to sleep on create password button click

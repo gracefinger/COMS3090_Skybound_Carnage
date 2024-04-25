@@ -32,7 +32,7 @@ public class ForgotPassword extends AppCompatActivity{
     //UI elements
     private Button backBtn;
     private Button createNewPasswordBtn;
-    private EditText emailEntered;
+    public EditText emailEntered;
     private TextView NewPasswordText;
     private EditText passwordEntered;
     private TextView ConfirmPasswordText;
