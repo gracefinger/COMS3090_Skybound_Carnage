@@ -2,7 +2,6 @@ package onetomany.Rooms;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -46,7 +45,7 @@ public class RoomController {
                 }
             }
         }
-        int startRoomIndex = rand.nextInt(floor.length);
+        int startRoomIndex = rand.nextInt(floor.length-1 )+1 ;
         floor[startRoomIndex].setStart(true);
         //Rooms are generated, time to make the hallways
         ArrayList<Room> floorHalls = new ArrayList<>();
@@ -78,7 +77,6 @@ public class RoomController {
                     int hallX = Math.max(xStart1, xStart2) + 1;
                     int hallXLen = Math.min(xEnd1, xEnd2) - 1 - hallX;
 
-
                     //Start with the smaller of the two rooms on the X axis
                     if((xEnd1 - xStart1) < (xEnd2 - xStart2)){ start = floor[i]; stop = floor[j];}
                     else{start = floor[j]; stop = floor[i];}
@@ -100,14 +98,19 @@ public class RoomController {
                     hall.setY(y);
                     hall.setyLen(yLen);
 
-
-
                     //Stop us from making very slim hallways
                     if(hallXLen >= 3) {
                         floorHalls.add(hall);
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
                     }
+                    // Check if hall is not null before adding
+                    if (hall != null) {
+                        floorHalls.add(hall);
+                        floor[i].setHallCount(floor[i].getHallCount() + 1);
+                        floor[j].setHallCount(floor[j].getHallCount() + 1);
+                    }
+
                 }
 
                 //Check for overlapping Y
@@ -117,7 +120,6 @@ public class RoomController {
 
                     int hallY = Math.max(yStart1, yStart2) + 1;
                     int hallYLen = Math.min(yEnd1, yEnd2) - 1 - hallY;
-
 
                     //Start with the smaller of the two rooms on the Y axis
                     if((yEnd1 - yStart1) < (yEnd2 - yStart2)){ start = floor[i]; stop = floor[j];}
@@ -140,8 +142,6 @@ public class RoomController {
                     hall.setX(x);
                     hall.setxLen(xLen);
 
-
-
                     //Stop us from making very slim hallways
                     if(hallYLen >= 3) {
                         floorHalls.add(hall);
@@ -150,10 +150,7 @@ public class RoomController {
                     }
                 }
             }
-
-
         }
-
         // "Complex" Hallways
         // Rooms that don't overlap on the x-axis or y-axis with another room still need a corridor,
         // This is done by finding one of the nearest rooms and then drawing 2 hallways one on each axis
@@ -278,15 +275,12 @@ public class RoomController {
 
                     HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0,false, false);
                 }
-
                 //Add halls and increment Hall Counts
                 floorHalls.add(HallX);
                 floorHalls.add(HallY);
                 floor[i].setHallCount(floor[i].getHallCount() + 1);
                 floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
             }
-
-
         }
 
         for(int i = 0; i <= floor.length - 1; i++){
@@ -294,5 +288,39 @@ public class RoomController {
         }
 
         return floorHalls;
+    }
+    public boolean isExitConnectedWithStart(ArrayList<Room> roomsAndHalls) {
+        Room startRoom = null;
+        Room exitRoom = null;
+
+        // Find the start and exit rooms
+        for (Room room : roomsAndHalls) {
+            if (room.isStart()) {
+                startRoom = room;
+            }
+            if (room.isExit()) {
+                exitRoom = room;
+            }
+        }
+
+        // If either the start or exit room is not found, return false
+        if (startRoom == null || exitRoom == null) {
+            return false;
+        }
+
+        // Check for direct or indirect connection
+        for (Room room : roomsAndHalls) {
+            if (room.isRoom() && room != startRoom && room != exitRoom) {
+                // Check if the room is connected to the start room
+                if (room.isConnectedTo(startRoom, roomsAndHalls)) {
+                    // Check if the room is connected to the exit room
+                    if (room.isConnectedTo(exitRoom, roomsAndHalls)) {
+                        return true; // Indirect connection found
+                    }
+                }
+            }
+        }
+        // If no path is found, return false
+        return false;
     }
 }
