@@ -30,7 +30,10 @@ public class Leaderboard extends AppCompatActivity {
 
     //STRICTLY USED FOR LINCOLN'S LEADERBOARD TESTING
     public static boolean lifetimeGetInitiated = false;
-    public static boolean globalLocalGetInitiated = false;
+    public static boolean globalGetInitiated = false;
+    public static boolean localGetInitiated = false;
+    public static boolean isLeaderboardTest = false;
+
 
 
 
@@ -96,7 +99,13 @@ public class Leaderboard extends AppCompatActivity {
 
         textBox.setMovementMethod(new ScrollingMovementMethod());
 
-        //textBox.setText("hello");
+        //FOR LINCOLN TESTING PURPOSES
+        if (isLeaderboardTest) {
+            User testUser = new User(56765, "tempUser", "tempUser");
+            User.id = testUser.getId();
+            isLeaderboardTest = false;
+        }
+
 
 
         //globalLocalGetRequest();
@@ -127,6 +136,7 @@ public class Leaderboard extends AppCompatActivity {
                 textBox.setText("");
                 url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/global";
                 globalLocalGetRequest();
+                globalGetInitiated = true;
             }
         });
 
@@ -144,6 +154,7 @@ public class Leaderboard extends AppCompatActivity {
                 //url = "https://5351d551-1e3e-4908-ae9b-4c15882c75a0.mock.pstmn.io/Stats/global";
                 url = "http://coms-309-020.class.las.iastate.edu:8080/Stats/local/" + User.id;
                 globalLocalGetRequest();
+                localGetInitiated = true;
             }
         });
 
@@ -178,7 +189,6 @@ public class Leaderboard extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         try {
-                            globalLocalGetInitiated = true;
                             rankCounter = 1;
                             semiColonCounter = 0;
                             textBoxString = "     " + rankCounter + "     ";
@@ -324,7 +334,7 @@ public class Leaderboard extends AppCompatActivity {
                     @Override
                     public void onResponse(String response) {
                         try {
-                            lifetimeGetInitiated = true;
+                            //lifetimeGetInitiated = true;
                             semiColonCounter = 0;
                             rankCounter = 1;
                             textBoxString = "    ";

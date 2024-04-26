@@ -42,63 +42,30 @@ public class LincolnSettingsTest {
 
     private static final int SIMULATED_DELAY_MS = 1000;
 
-    private static int blue = R.color.blue;
-
-
-    //@Rule
-    //public ActivityScenarioRule<Leaderboard> leaderboardActivityScenario = new ActivityScenarioRule<>(Leaderboard.class);
-
-    /**
-     * Start the server and run this test
-     *
-     * This test uses the default string value specified within the activity
-     * instead of the input string from edittext
-     *
-     * the default string value is set by activityScenarioRule upon activity creation
-     * meanwhile the switch is set to reading the default value
-     */
-    //@Test
-    /*public void reverseDefaultString(){
-        String testString = "defaultstring";
-        String resultString = "gnirtstluafed";
-
-        activityScenarioRule.getScenario().onActivity(activity -> {
-            activity.defaultString = testString;
-            activity.aSwitch.setChecked(true);
-        });
-
-        onView(withId(R.id.submit)).perform(click());
-        // Put thread to sleep to allow volley to handle the request
-        try {
-            Thread.sleep(SIMULATED_DELAY_MS);
-        } catch (InterruptedException e) {}
-
-        // Verify that volley returned the correct value
-        onView(withId(R.id.myTextView)).check(matches(withText(endsWith(resultString))));
-    }*/
-
 
    @Rule
     public ActivityScenarioRule<Settings> settingsActivityScenario = new ActivityScenarioRule<>(Settings.class);
     @Test
     public void editSettingsText() {
 
+        //Following four blocks puts numbers into edit text boxes and checks to make sure that the text is correct.
         onView(withId(R.id.editMasterVolume)).perform(click());
         onView(withId(R.id.editMasterVolume)).perform(replaceText("50"));
         onView(withId(R.id.editMasterVolume)).perform(closeSoftKeyboard());
 
         onView(withId(R.id.editMusicVolume)).perform(click());
         onView(withId(R.id.editMusicVolume)).perform(replaceText("63"));
-        onView(withId(R.id.editMasterVolume)).perform(closeSoftKeyboard());
+        onView(withId(R.id.editMusicVolume)).perform(closeSoftKeyboard());
 
         onView(withId(R.id.editEffectsVolume)).perform(click());
         onView(withId(R.id.editEffectsVolume)).perform(replaceText("74"));
-        onView(withId(R.id.editMasterVolume)).perform(closeSoftKeyboard());
+        onView(withId(R.id.editEffectsVolume)).perform(closeSoftKeyboard());
 
         onView(withId(R.id.editMasterVolume)).check(matches(withText("50")));
         onView(withId(R.id.editMusicVolume)).check(matches(withText("63")));
         onView(withId(R.id.editEffectsVolume)).check(matches(withText("74")));
 
+        //Hits the apply button which will sent the PUT request.
         onView(withId(R.id.ApplyBtn)).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -106,6 +73,7 @@ public class LincolnSettingsTest {
         } catch (InterruptedException e) {}
 
         //Testing to make sure the PUT request works for putting edited volume into the database.
+        //If it works for master volume, then it worked for all three.
         assertEquals(testingMasterVolume, 50,0.01);
     }
 
@@ -114,6 +82,7 @@ public class LincolnSettingsTest {
     @Test
     public void userLogsOut() {
 
+        //Sets the username as "link" when the activity first opens.
         settingsActivityScenario.getScenario().onActivity(activity -> {
             activity.testUser.setUsername("link");
         });
@@ -121,7 +90,7 @@ public class LincolnSettingsTest {
         //Ensuring that the username is link before we change it to null
         assertEquals(username, "link");
 
-
+        //Clicks logout button
         onView(withId(R.id.LogoutBtn)).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {

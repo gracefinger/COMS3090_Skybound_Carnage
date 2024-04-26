@@ -6,6 +6,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import androidx.core.content.ContextCompat;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
@@ -26,8 +27,10 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.StringEndsWith.endsWith;
 import static androidx.test.espresso.Espresso.onData;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
-import static com.example.androidexample.Leaderboard.globalLocalGetInitiated;
+import static com.example.androidexample.Leaderboard.globalGetInitiated;
+import static com.example.androidexample.Leaderboard.isLeaderboardTest;
 import static com.example.androidexample.Leaderboard.lifetimeGetInitiated;
+import static com.example.androidexample.Leaderboard.localGetInitiated;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.instanceOf;
@@ -36,65 +39,31 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
 
 
 public class LincolnLeaderboardTest {
 
-    private static final int SIMULATED_DELAY_MS = 1000;
+    private static final int SIMULATED_DELAY_MS = 2000;
 
-    private static int blue = R.color.blue;
 
     @Rule
     public ActivityScenarioRule<Leaderboard> LeaderboardActivityScenario = new ActivityScenarioRule<>(Leaderboard.class);
 
 
-    //@Rule
-    //public ActivityScenarioRule<Leaderboard> leaderboardActivityScenario = new ActivityScenarioRule<>(Leaderboard.class);
-
-    /**
-     * Start the server and run this test
-     *
-     * This test uses the default string value specified within the activity
-     * instead of the input string from edittext
-     *
-     * the default string value is set by activityScenarioRule upon activity creation
-     * meanwhile the switch is set to reading the default value
-     */
-    //@Test
-    /*public void reverseDefaultString(){
-        String testString = "defaultstring";
-        String resultString = "gnirtstluafed";
-
-        activityScenarioRule.getScenario().onActivity(activity -> {
-            activity.defaultString = testString;
-            activity.aSwitch.setChecked(true);
-        });
-
-        onView(withId(R.id.submit)).perform(click());
-        // Put thread to sleep to allow volley to handle the request
-        try {
-            Thread.sleep(SIMULATED_DELAY_MS);
-        } catch (InterruptedException e) {}
-
-        // Verify that volley returned the correct value
-        onView(withId(R.id.myTextView)).check(matches(withText(endsWith(resultString))));
-    }*/
 
     @Test
     public void LeaderboardGetRequestTest() {
 
-        //Making sure the lifetime get request has not started yet.
+        isLeaderboardTest = true;
+
+
+
+        //Making sure the get requests for lifetime, global, and local haven't started yet.
         assertFalse(lifetimeGetInitiated);
-        assertFalse(globalLocalGetInitiated);
-
-        // Put thread to sleep to allow volley to handle the request
-        //Click lifetime button to get the user stats
-        onView(withId(R.id.globalBtn)).perform(click());
-        try {
-            Thread.sleep(SIMULATED_DELAY_MS);
-        } catch (InterruptedException e) {}
-
-        assertTrue(globalLocalGetInitiated);
+        assertFalse(localGetInitiated);
+        assertFalse(globalGetInitiated);
 
         // Put thread to sleep to allow volley to handle the request
         //Click lifetime button to get the user stats
@@ -103,33 +72,30 @@ public class LincolnLeaderboardTest {
             Thread.sleep(SIMULATED_DELAY_MS);
         } catch (InterruptedException e) {}
 
+        //Makes sure that the get request for lifetime was completed.
         assertTrue(lifetimeGetInitiated);
 
+       // Put thread to sleep to allow volley to handle the request
+        //Click global button to get the user stats
+        onView(withId(R.id.globalBtn)).perform(click());
+        try {
+            Thread.sleep(SIMULATED_DELAY_MS);
+        } catch (InterruptedException e) {}
+
+        //Makes sure that the get request for global was completed.
+        assertTrue(globalGetInitiated);
+
+        // Put thread to sleep to allow volley to handle the request
+        //Click local button to get the user stats
+        onView(withId(R.id.localBtn)).perform(click());
+        try {
+            Thread.sleep(SIMULATED_DELAY_MS);
+        } catch (InterruptedException e) {}
+
+        //Makes sure that the get request for local was completed.
+        assertTrue(localGetInitiated);
+
+        isLeaderboardTest = false;
 
     }
-
-
-   /* @Rule
-    public ActivityScenarioRule<Settings> settingsActivityScenario = new ActivityScenarioRule<>(Settings.class);
-    @Test
-    public void editSettingsText() {
-
-        onView(withId(R.id.editMasterVolume)).perform(click(),typeText("50"));
-        onView(withId(R.id.editMasterVolume)).check(matches(withText("50")));
-
-        onView(withId(R.id.editMusicVolume)).perform(click(), typeText("63"));
-        onView(withId(R.id.editMusicVolume)).check(matches(withText("63")));
-
-        onView(withId(R.id.editEffectsVolume)).perform(click(), typeText("74"));
-        onView(withId(R.id.editEffectsVolume)).check(matches(withText("74")));
-
-
-       onView(withId(R.id.editMasterVolume)).perform(typeText("50"));
-        onView(withId(R.id.editMusicVolume)).perform(typeText("63"));
-        onView(withId(R.id.editEffectsVolume)).perform(typeText("74"));
-    }*/
-
-
-
-
 }

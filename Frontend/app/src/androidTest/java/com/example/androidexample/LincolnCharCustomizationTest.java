@@ -44,38 +44,6 @@ public class LincolnCharCustomizationTest {
     public ActivityScenarioRule<CharacterCustomization> characterCustomizationActivityScenario = new ActivityScenarioRule<>(CharacterCustomization.class);
 
 
-    //@Rule
-    //public ActivityScenarioRule<Leaderboard> leaderboardActivityScenario = new ActivityScenarioRule<>(Leaderboard.class);
-
-    /**
-     * Start the server and run this test
-     *
-     * This test uses the default string value specified within the activity
-     * instead of the input string from edittext
-     *
-     * the default string value is set by activityScenarioRule upon activity creation
-     * meanwhile the switch is set to reading the default value
-     */
-    //@Test
-    /*public void reverseDefaultString(){
-        String testString = "defaultstring";
-        String resultString = "gnirtstluafed";
-
-        activityScenarioRule.getScenario().onActivity(activity -> {
-            activity.defaultString = testString;
-            activity.aSwitch.setChecked(true);
-        });
-
-        onView(withId(R.id.submit)).perform(click());
-        // Put thread to sleep to allow volley to handle the request
-        try {
-            Thread.sleep(SIMULATED_DELAY_MS);
-        } catch (InterruptedException e) {}
-
-        // Verify that volley returned the correct value
-        onView(withId(R.id.myTextView)).check(matches(withText(endsWith(resultString))));
-    }*/
-
     @Test
     public void pressBlueText() {
 
@@ -96,32 +64,10 @@ public class LincolnCharCustomizationTest {
 
 
         //Testing to make sure the POST request worked for setting global user color to blue
+        //Our userColorGlobal variable proves that the blue was correctly assigned.
         assertEquals(userColorGlobal, blue);
 
     }
-
-
-   /* @Rule
-    public ActivityScenarioRule<Settings> settingsActivityScenario = new ActivityScenarioRule<>(Settings.class);
-    @Test
-    public void editSettingsText() {
-
-        onView(withId(R.id.editMasterVolume)).perform(click(),typeText("50"));
-        onView(withId(R.id.editMasterVolume)).check(matches(withText("50")));
-
-        onView(withId(R.id.editMusicVolume)).perform(click(), typeText("63"));
-        onView(withId(R.id.editMusicVolume)).check(matches(withText("63")));
-
-        onView(withId(R.id.editEffectsVolume)).perform(click(), typeText("74"));
-        onView(withId(R.id.editEffectsVolume)).check(matches(withText("74")));
-
-
-       onView(withId(R.id.editMasterVolume)).perform(typeText("50"));
-        onView(withId(R.id.editMusicVolume)).perform(typeText("63"));
-        onView(withId(R.id.editEffectsVolume)).perform(typeText("74"));
-    }*/
-
-
 
 
 }
