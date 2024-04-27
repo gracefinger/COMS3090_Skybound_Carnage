@@ -1,0 +1,262 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > Player</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">onetomany.Players</a>
+</div>
+
+<h1>Coverage Summary for Class: Player (onetomany.Players)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Player</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    82.1%
+  </span>
+  <span class="absValue">
+    (23/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.2%
+  </span>
+  <span class="absValue">
+    (23/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package onetomany.Players;
+&nbsp;
+&nbsp;import com.fasterxml.jackson.annotation.JsonIgnore;
+&nbsp;import onetomany.Accounts.Account;
+&nbsp;import onetomany.Chat.Lobby;
+&nbsp;import onetomany.Stats.Stats;
+&nbsp;
+&nbsp;import javax.persistence.*;
+&nbsp;
+&nbsp;@Entity
+&nbsp;public class Player {
+&nbsp;
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    private int id;
+&nbsp;    private int color;
+&nbsp;    private int shape;
+&nbsp;    private double health;
+&nbsp;    private double xp;
+&nbsp;    private int difficulty;
+&nbsp;    private int level;
+&nbsp;    private Boolean isActive;
+&nbsp;    private Boolean isSingleplayer;
+&nbsp;    private int saveId;
+&nbsp;
+&nbsp;    @ManyToOne
+&nbsp;    @JoinColumn(name = &quot;account_id&quot;)
+&nbsp;    @JsonIgnore
+&nbsp;    private Account account;
+&nbsp;
+&nbsp;    @OneToOne(mappedBy = &quot;player&quot;, cascade = CascadeType.ALL)
+&nbsp;    private Stats stats;
+&nbsp;
+&nbsp;    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+&nbsp;    @JoinColumn(name = &quot;lobby_id&quot;)
+&nbsp;    private Lobby lobby;
+&nbsp;    public Lobby getLobby() {
+<b class="nc">&nbsp;        return lobby;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLobby(Lobby lobby) {
+<b class="fc">&nbsp;        this.lobby = lobby;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public Player() {</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public Player(int shape, double health, double xp, int color, int difficulty, int level, Boolean isActive, Boolean isSingleplayer, int saveId) {</b>
+<b class="nc">&nbsp;        this.shape = shape;</b>
+<b class="nc">&nbsp;        this.health = health;</b>
+<b class="nc">&nbsp;        this.xp = xp;</b>
+<b class="nc">&nbsp;        this.color = color;</b>
+<b class="nc">&nbsp;        this.difficulty = difficulty;</b>
+<b class="nc">&nbsp;        this.level = level;</b>
+<b class="nc">&nbsp;        this.isActive = isActive;</b>
+<b class="nc">&nbsp;        this.isSingleplayer = isSingleplayer;</b>
+<b class="nc">&nbsp;        this.saveId = saveId;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public int getId() {
+<b class="nc">&nbsp;        return id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setId(int id) {
+<b class="fc">&nbsp;        this.id = id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getShape() {
+<b class="fc">&nbsp;        return shape;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setShape(int shape) {
+<b class="fc">&nbsp;        this.shape = shape;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getHealth() {
+<b class="fc">&nbsp;        return health;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setHealth(double health) {
+<b class="fc">&nbsp;        this.health = health;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public double getXp() {
+<b class="fc">&nbsp;        return xp;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setXp(double xp) {
+<b class="fc">&nbsp;        this.xp = xp;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @JsonIgnore
+&nbsp;    public Account getAccount() {
+<b class="nc">&nbsp;        return account;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setAccount(Account account) {
+<b class="fc">&nbsp;        this.account = account;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Stats getStats() {
+<b class="fc">&nbsp;        return stats;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setStats(Stats stats) {
+<b class="fc">&nbsp;        this.stats = stats;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getDifficulty() {
+<b class="fc">&nbsp;        return difficulty;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setDifficulty(int difficulty) {
+<b class="fc">&nbsp;        this.difficulty = difficulty;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getColor() {
+<b class="fc">&nbsp;        return color;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setColor(int color) {
+<b class="fc">&nbsp;        this.color = color;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getLevel() {
+<b class="fc">&nbsp;        return level;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setLevel(int level) {
+<b class="fc">&nbsp;        this.level = level;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Boolean getIsSingleplayer() {
+<b class="fc">&nbsp;        return isSingleplayer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setIsSingleplayer(Boolean isSingleplayer) {
+<b class="fc">&nbsp;        this.isSingleplayer = isSingleplayer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getSaveId() {
+<b class="nc">&nbsp;        return saveId;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setSaveId(int saveId) {
+<b class="fc">&nbsp;        this.saveId = saveId;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Boolean getActive() {
+<b class="fc">&nbsp;        return isActive;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setActive(Boolean active) {
+<b class="fc">&nbsp;        isActive = active;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-26 22:26</div>
+</div>
+</body>
+</html>
