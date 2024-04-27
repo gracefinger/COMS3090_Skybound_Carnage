@@ -1,4 +1,7 @@
 
+import onetomany.Accounts.Account;
+import onetomany.Accounts.*;
+import onetomany.Chat.*;
 import onetomany.Stats.*;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -29,6 +32,16 @@ public class TestingPlayers {
         @Bean
         PlayerRepository getPlayerRepository() {
             return mock(PlayerRepository.class);
+        }
+
+        @Bean
+        AccountRepository getAccountRepository() {
+            return mock(AccountRepository.class);
+        }
+
+        @Bean
+        LobbyRepository getLobbyRepository() {
+            return mock(LobbyRepository.class);
         }
 
         @Bean
@@ -113,14 +126,16 @@ public class TestingPlayers {
 
         // Verify that the result is not null and the username has been updated
         assertNotNull(result);
-        assertEquals(75.34, result.getHealth());
+        assertEquals(75.34, result.getHealth(), 0.1);
         // Optionally, verify other aspects of the updated account
     }
     @Test
-    public void testGetActivePlayersById() {
+    public void testGetStatsByPlayer() {
         // Mock the AccountRepository to return a specific account when searching by username and password
         Player expectedPlayer = new Player();
         Stats testStats = new Stats();
+        Account testaccount = new Account();
+        Lobby testlobby = new Lobby();
         
         testStats.setId(1);
         
@@ -135,6 +150,13 @@ public class TestingPlayers {
         expectedPlayer.setIsSingleplayer(true);
         expectedPlayer.setSaveId(75);
         expectedPlayer.setStats(testStats);
+        expectedPlayer.setAccount(testaccount);
+        expectedPlayer.setLobby(testlobby);
+        testStats.setPlayer(expectedPlayer);
+
+
+        statsRepository.save(testStats);
+        playerRepository.save(expectedPlayer);
 
         // Call the getAccountByUser method with the test username and password
         Stats resultStats = statsController.getStatsByPlayer(1);
