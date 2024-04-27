@@ -1,0 +1,324 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > StatsController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">onetomany.Stats</a>
+</div>
+
+<h1>Coverage Summary for Class: StatsController (onetomany.Stats)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">StatsController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    18.2%
+  </span>
+  <span class="absValue">
+    (2/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    3.3%
+  </span>
+  <span class="absValue">
+    (4/121)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package onetomany.Stats;
+&nbsp;
+&nbsp;import onetomany.Players.PlayerRepository;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.lang.reflect.Array;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;/**
+&nbsp; * 
+&nbsp; * @author Vivek Bengre
+&nbsp; * 
+&nbsp; */ 
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class StatsController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    StatsRepository StatsRepository;
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    PlayerRepository PlayerRepository;
+&nbsp;    
+<b class="fc">&nbsp;    private String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="fc">&nbsp;    private String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats&quot;)
+&nbsp;    List&lt;Stats&gt; getAllStats(){
+<b class="nc">&nbsp;        return StatsRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats/{id}&quot;)
+&nbsp;    Stats getStatsById(@PathVariable int id){
+<b class="nc">&nbsp;        return StatsRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats/Player/{id}&quot;)
+&nbsp;    public Stats getStatsByPlayer(@PathVariable int id) {
+<b class="fc">&nbsp;        return PlayerRepository.findById(id).getStats();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping(path = &quot;/Stats&quot;)
+&nbsp;    String createStats(@RequestBody Stats Stats){
+<b class="nc">&nbsp;        if (Stats == null)</b>
+<b class="nc">&nbsp;            return failure;</b>
+<b class="nc">&nbsp;        StatsRepository.save(Stats);</b>
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(path = &quot;/Stats/{id}&quot;)
+&nbsp;    Stats updateStats(@PathVariable int id, @RequestBody Stats request){
+<b class="nc">&nbsp;        Stats Stats = StatsRepository.findById(id);</b>
+<b class="nc">&nbsp;        if(Stats == null)</b>
+<b class="nc">&nbsp;            return null;</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setFloor(request.getFloor());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setHealth(request.getHealth());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setItems(request.getItems());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setKills(request.getKills());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setLevel(request.getLevel());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setTimeLeft(request.getTimeLeft());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(id).setXp(request.getXp());</b>
+<b class="nc">&nbsp;        StatsRepository.save(StatsRepository.findById(id));</b>
+<b class="nc">&nbsp;        return StatsRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(path = &quot;/Stats/Player/{id}&quot;)
+&nbsp;    Stats updateStatsByPlayer(@PathVariable int id, @RequestBody Stats request){
+<b class="nc">&nbsp;        int sid = PlayerRepository.findById(id).getStats().getId();</b>
+<b class="nc">&nbsp;        if(request == null || sid == 0){return null;}</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setFloor(request.getFloor());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setHealth(request.getHealth());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setItems(request.getItems());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setKills(request.getKills());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setLevel(request.getLevel());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setTimeLeft(request.getTimeLeft());</b>
+<b class="nc">&nbsp;        StatsRepository.findById(sid).setXp(request.getXp());</b>
+<b class="nc">&nbsp;        StatsRepository.save(StatsRepository.findById(sid));</b>
+<b class="nc">&nbsp;        return StatsRepository.findById(sid);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @DeleteMapping(path = &quot;/Stats/{id}&quot;)
+&nbsp;    String deleteStats(@PathVariable int id){
+<b class="nc">&nbsp;        StatsRepository.deleteById(id);</b>
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats/global&quot;)
+&nbsp;    String[] leaderboard(){
+<b class="nc">&nbsp;        List&lt;Stats&gt; statsList = StatsRepository.findAll();</b>
+<b class="nc">&nbsp;        Stats[] leaderboard = new Stats[statsList.size()];</b>
+<b class="nc">&nbsp;        String[] leaderboardN = new String[statsList.size()];</b>
+<b class="nc">&nbsp;        int elements = 0;</b>
+<b class="nc">&nbsp;        for (Stats stats : statsList){</b>
+<b class="nc">&nbsp;            for (int i = 0; i &lt; leaderboard.length - 1; i++){</b>
+&nbsp;                //Case one, empty spot in leaderboard so fill it
+<b class="nc">&nbsp;                if(leaderboard[i] == null){</b>
+<b class="nc">&nbsp;                    leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                    break;</b>
+&nbsp;                }
+&nbsp;                //Case two, replace spot and leaderboard but shift everything down first
+<b class="nc">&nbsp;                if(stats.getFloor() &gt; leaderboard[i].getFloor()){</b>
+<b class="nc">&nbsp;                    for(int j = leaderboard.length - 1; j &gt; i; j--){</b>
+<b class="nc">&nbsp;                        leaderboard[j] = leaderboard[j - 1];</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                    break;</b>
+&nbsp;                }
+&nbsp;                //Case three, we tie on getFloor so we check on time left for hierarchy
+<b class="nc">&nbsp;                if(stats.getFloor() == leaderboard[i].getFloor()){</b>
+<b class="nc">&nbsp;                    if(stats.getTimeLeft() &gt; leaderboard[i].getTimeLeft()){</b>
+<b class="nc">&nbsp;                        for(int j = leaderboard.length - 1; j &gt; i; j--){</b>
+<b class="nc">&nbsp;                            leaderboard[j] = leaderboard[j - 1];</b>
+&nbsp;                        }
+<b class="nc">&nbsp;                        leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                        break;</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        for(int i = 0; i &lt; leaderboard.length - 1; i++){</b>
+<b class="nc">&nbsp;            if(leaderboard[i] == null){</b>
+<b class="nc">&nbsp;                break;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            String entry = &quot;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getPlayer().getAccount().getUsername() +&quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getFloor() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getTimeLeft() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getKills() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getLevel() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            leaderboardN[i] = entry;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        for(int i = 0; i &lt; leaderboardN.length - 1; i++){</b>
+<b class="nc">&nbsp;            if(leaderboardN[i] != null){</b>
+<b class="nc">&nbsp;                elements++;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        String[] leaderboardF = new String[elements];</b>
+<b class="nc">&nbsp;        for(int i = 0; i &lt; elements; i++){</b>
+<b class="nc">&nbsp;            leaderboardF[i] = leaderboardN[i];</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return leaderboardF;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats/local/{id}&quot;)
+&nbsp;    String[] localLeaderboard(@PathVariable int id){
+<b class="nc">&nbsp;        List&lt;Stats&gt; statsList = StatsRepository.findAll();</b>
+<b class="nc">&nbsp;        Stats[] leaderboard = new Stats[statsList.size()];</b>
+<b class="nc">&nbsp;        String[] leaderboardN = new String[statsList.size()];</b>
+<b class="nc">&nbsp;        int elements = 0;</b>
+<b class="nc">&nbsp;        for (Stats stats : statsList) {</b>
+<b class="nc">&nbsp;            if (stats.getPlayer().getAccount().getId() == id) {</b>
+<b class="nc">&nbsp;                for (int i = 0; i &lt; leaderboard.length - 1; i++) {</b>
+&nbsp;                    //Case one, empty spot in leaderboard so fill it
+<b class="nc">&nbsp;                    if (leaderboard[i] == null) {</b>
+<b class="nc">&nbsp;                        leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                        break;</b>
+&nbsp;                    }
+&nbsp;                    //Case two, replace spot and leaderboard but shift everything down first
+<b class="nc">&nbsp;                    if (stats.getFloor() &gt; leaderboard[i].getFloor()) {</b>
+<b class="nc">&nbsp;                        for (int j = leaderboard.length - 1; j &gt; i; j--) {</b>
+<b class="nc">&nbsp;                            leaderboard[j] = leaderboard[j - 1];</b>
+&nbsp;                        }
+<b class="nc">&nbsp;                        leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                        break;</b>
+&nbsp;                    }
+&nbsp;                    //Case three, we tie on getFloor so we check on time left for hierarchy
+<b class="nc">&nbsp;                    if (stats.getFloor() == leaderboard[i].getFloor()) {</b>
+<b class="nc">&nbsp;                        if (stats.getTimeLeft() &gt; leaderboard[i].getTimeLeft()) {</b>
+<b class="nc">&nbsp;                            for (int j = leaderboard.length - 1; j &gt; i; j--) {</b>
+<b class="nc">&nbsp;                                leaderboard[j] = leaderboard[j - 1];</b>
+&nbsp;                            }
+<b class="nc">&nbsp;                            leaderboard[i] = stats;</b>
+<b class="nc">&nbsp;                            break;</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        for(int i = 0; i &lt; leaderboard.length - 1; i++){</b>
+<b class="nc">&nbsp;            if(leaderboard[i] == null){</b>
+<b class="nc">&nbsp;                break;</b>
+&nbsp;            }
+<b class="nc">&nbsp;            String entry = &quot;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getPlayer().getAccount().getUsername() +&quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getFloor() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getTimeLeft() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getKills() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            entry += leaderboard[i].getLevel() + &quot;;&quot;;</b>
+<b class="nc">&nbsp;            leaderboardN[i] = entry;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        for(int i = 0; i &lt; leaderboardN.length - 1; i++){</b>
+<b class="nc">&nbsp;            if(leaderboardN[i] != null){</b>
+<b class="nc">&nbsp;                elements++;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        String[] leaderboardF = new String[elements];</b>
+<b class="nc">&nbsp;        for(int i = 0; i &lt; elements; i++){</b>
+<b class="nc">&nbsp;            leaderboardF[i] = leaderboardN[i];</b>
+&nbsp;        }
+<b class="nc">&nbsp;            return leaderboardF;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Stats/lifetime/{id}&quot;)
+&nbsp;    String lifetimeLeaderboard(@PathVariable int id){
+<b class="nc">&nbsp;        List&lt;Stats&gt; statsList = StatsRepository.findAll();</b>
+<b class="nc">&nbsp;        int allKills = 0, allLevels = 0, allFloors = 0;</b>
+<b class="nc">&nbsp;        for (Stats stats : statsList) {</b>
+<b class="nc">&nbsp;            if (stats.getPlayer().getAccount().getId() == id) {</b>
+<b class="nc">&nbsp;                allKills += stats.getKills();</b>
+<b class="nc">&nbsp;                allLevels += stats.getLevel();</b>
+<b class="nc">&nbsp;                allFloors += stats.getFloor();</b>
+&nbsp;            }
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;        return &quot;&quot; + allKills + &quot;;&quot; + allLevels + &quot;;&quot; + allFloors + &quot;;&quot;;</b>
+&nbsp;    }
+&nbsp;    }
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-26 22:26</div>
+</div>
+</body>
+</html>
