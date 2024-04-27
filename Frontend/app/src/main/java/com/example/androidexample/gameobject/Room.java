@@ -3,7 +3,7 @@ package com.example.androidexample.gameobject;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Rect;
 
 import androidx.core.content.ContextCompat;
 
@@ -13,8 +13,8 @@ import com.example.androidexample.R;
 public class Room extends GameObject{
 
     protected Paint paint;
-    protected RectF rectF;
-    protected float left, top, right, bottom;
+    protected Rect rect;
+    protected int left, top, right, bottom;
     private int id;
     private int x;
     private int y;
@@ -22,11 +22,12 @@ public class Room extends GameObject{
     private int yLen;
     private boolean isRoom;
     private int hallCount;
+    private boolean isStart;
+    private boolean isExit;
     private Player player;
 
-
     //positionX and positionY represent the left corner coordinates of the room
-    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, Context context, Player player) {
+    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, boolean isStart, boolean isExit, Context context, Player player) {
         super(positionX, positionY);
 
         this.id = id;
@@ -36,29 +37,79 @@ public class Room extends GameObject{
         this.yLen = yLen;
         this.isRoom = isRoom;
         this.hallCount = hallCount;
+        this.isStart = isStart;
+        this.isExit = isExit;
         this.player = player;
 
         paint = new Paint();
         paint.setColor(ContextCompat.getColor(context, R.color.gray));
-        left = (float) (positionX);
-        top = (float) (positionY + yLen);
-        right = (float) (positionX + xLen);
-        bottom = (float) (positionY);
-        rectF = new RectF(left, top, right, bottom);
+        left = positionX;
+        top = positionY + yLen;
+        right = positionX + xLen;
+        bottom = positionY;
+        rect = new Rect(left, top, right, bottom);
     }
 
     @Override
     public void draw(Canvas canvas, GameDisplay gameDisplay) {
-        rectF.set((float)gameDisplay.gameToDisplayCoordinatesX(left),
-                (float)gameDisplay.gameToDisplayCoordinatesY(top),
-                (float)gameDisplay.gameToDisplayCoordinatesX(right),
-                (float)gameDisplay.gameToDisplayCoordinatesY(bottom));
-        canvas.drawRect(rectF, paint);
+        rect.set((int) gameDisplay.gameToDisplayCoordinatesX(left),
+                (int) gameDisplay.gameToDisplayCoordinatesY(top),
+                (int) gameDisplay.gameToDisplayCoordinatesX(right),
+                (int) gameDisplay.gameToDisplayCoordinatesY(bottom));
+        canvas.drawRect(rect, paint);
     }
 
     @Override
     public void update() {
         //if player moves to room boundary, keep them in bounds
 
+    }
+
+    public int getX(){
+        return x;
+    }
+
+    public int getY(){
+        return y;
+    }
+
+    public void setX(int offset) {
+        x+= offset;
+        left+= offset;
+        right+= offset;
+    }
+
+    public void setY(int offset) {
+        y+= offset;
+        bottom+= offset;
+        top+= offset;
+    }
+
+    public int getxLen(){
+        return xLen;
+    }
+
+    public int getyLen(){
+        return yLen;
+    }
+
+    public boolean isStart() {
+        return isStart;
+    }
+
+    public int getLeft() {
+        return left;
+    }
+
+    public int getRight() {
+        return right;
+    }
+
+    public int getTop() {
+        return top;
+    }
+
+    public int getBottom() {
+        return bottom;
     }
 }
