@@ -16,19 +16,21 @@ public class Room {
     private int xLen;
     private int yLen;
     private boolean isRoom;
-
     private int hallCount;
+    private boolean isStart;
+    private boolean isExit;
 
-
-    public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount){
+    public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit){
         this.x = x;
         this.y = y;
         this.xLen = xLen;
         this.yLen = yLen;
         this.isRoom = isRoom;
         this.hallCount = hallCount;
-    }
+        this.isStart = isStart;
+        this.isExit = isExit;
 
+    }
 
     public int getId() {
         return id;
@@ -85,6 +87,28 @@ public class Room {
     public void setHallCount(int hallCount) {
         this.hallCount = hallCount;
     }
+    public boolean isStart() {
+        return isStart;
+    }
+    public void setStart(boolean start) {
+        isStart = start;
+    }
+    public boolean isExit() {
+        return isExit;
+    }
+//    public void setExit(boolean exit) {
+//        isExit = exit;
+//    }
+// Method to check if this room is connected to another room
+public boolean isConnectedTo(Room otherRoom, ArrayList<Room> roomsAndHalls) {
+    for (Room room : roomsAndHalls) {
+        if (!room.isRoom() && (room.getX() >= this.getX() && room.getX() <= this.getX() + this.getxLen() && room.getY() >= this.getY() && room.getY() <= this.getY() + this.getyLen()) &&
+                (room.getX() >= otherRoom.getX() && room.getX() <= otherRoom.getX() + otherRoom.getxLen() && room.getY() >= otherRoom.getY() && room.getY() <= otherRoom.getY() + otherRoom.getyLen())) {
+            return true;
+        }
+    }
+    return false;
+}
 }
 
 
