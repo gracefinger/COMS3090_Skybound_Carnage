@@ -128,4 +128,3 @@ public class TestingAccounts {
         assertEquals("{\"message\":\"1\"}", result);
     }
 }
-
