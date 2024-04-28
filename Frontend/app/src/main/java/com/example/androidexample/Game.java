@@ -3,6 +3,7 @@ package com.example.androidexample;
 import static com.example.androidexample.CharacterCustomization.userClassGlobal;
 import static com.example.androidexample.CharacterCustomization.userColorGlobal;
 import static com.example.androidexample.PlayerSelection.globalPlayerId;
+import static com.example.androidexample.gameobject.Attack.MAX_SPEED;
 
 import android.app.Activity;
 import android.content.Context;
@@ -53,6 +54,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     //private final Ally ally;
 
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
+
+    private int attackUpdateCounter = 0;
 
     private final Joystick joystick;
     private final Performance performance;
@@ -226,6 +229,15 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
         }
+
+        /*for (Attack attack : attackList) {
+            if (attackUpdateCounter != 3) {
+                attack.draw(canvas, gameDisplay);
+            } else {
+                attackUpdateCounter = 0;
+                attack.draw(canvas, gameDisplay);
+            }
+        }*/
         for (Ally ally : allyArrayList) {
             ally.draw(canvas, gameDisplay);
         }
@@ -238,6 +250,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
     public void update() {
+        attackUpdateCounter++;
 
         if (!gameIsPaused) {
             //If player dead, stop updating
@@ -256,22 +269,29 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             while (numberOfAttacksToCheck > 0) {
+                double directionX = player.getDirectionX() * MAX_SPEED;
+                double directionY = player.getDirectionY() * MAX_SPEED;
+
+                //ranged
                 /*if (userClassGlobal == 1) {
-                    attackList.add(new Attack(getContext(), player, 0, 0));
+                    attackList.add(new Attack(getContext(), player, directionX, directionY));
                     numberOfAttacksToCheck--;
+                //magic
                 } else if (userClassGlobal == 2) {
-                    attackList.add(new Attack(getContext(), player, 0, 0));
-                    attackList.add(new Attack(getContext(), player, 5, 0));
-                    attackList.add(new Attack(getContext(), player, 0, 5));
+                    attackList.add(new Attack(getContext(), player, directionX, directionY));
+                    attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0));
+                    attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0));
                     numberOfAttacksToCheck--;
+                //Melee
                 } else if (userClassGlobal == 3) {
                     attackList.add(new Attack(getContext(), player, 0, 0));
                     attackList.add(new Attack(getContext(), player, 5, 0));
                     attackList.add(new Attack(getContext(), player, 0, 5)); //STILL DON'T KNOW WHAT TO DO HERE
                 }*/
-                attackList.add(new Attack(getContext(), player, 0, 0));
-                attackList.add(new Attack(getContext(), player, 5, 0));
-                attackList.add(new Attack(getContext(), player, 0, 5));
+
+                attackList.add(new Attack(getContext(), player, directionX, directionY));
+                attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0));
+                attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0));
                 numberOfAttacksToCheck--;
             }
             for (Enemy enemy : enemyList) {
@@ -279,7 +299,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             for (Attack attack : attackList) {
-                attack.update();
+                if (attackUpdateCounter != 30) {
+                    attack.update();
+                } else {
+                    attackUpdateCounter = 0;
+                }
             }
 
             //Iterate and check if colliding with enemy
@@ -301,6 +325,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         iteratorEnemy.remove();
                         killCounter++;
                         break;
+                    } else if (attackUpdateCounter == 2) {
+                        iteratorAttack.remove();
+                        iteratorAttack.remove();
+                        iteratorAttack.remove();
+                        attackUpdateCounter = 0;
                     }
                 }
             }

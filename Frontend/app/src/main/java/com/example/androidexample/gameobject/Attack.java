@@ -11,8 +11,8 @@ import com.example.androidexample.R;
 
 public class Attack extends Circle{
 
-    private final double SPEED_PIXELS_PER_SECONDS = 200;
-    public final double MAX_SPEED = SPEED_PIXELS_PER_SECONDS / GameLoop.MAX_UPS;
+    private static final double SPEED_PIXELS_PER_SECONDS = 200;
+    public static final double MAX_SPEED = SPEED_PIXELS_PER_SECONDS / GameLoop.MAX_UPS;
 
     public Attack(Context context, Player attacker, double velocityX, double velocityY) {
         super(attacker.positionX, attacker.positionY, context, ContextCompat.getColor(context, R.color.white), 10);
