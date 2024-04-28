@@ -30,6 +30,7 @@ public class Room {
         this.isStart = isStart;
         this.isExit = isExit;
 
+
     }
 
     public int getId() {
@@ -96,19 +97,7 @@ public class Room {
     public boolean isExit() {
         return isExit;
     }
-//    public void setExit(boolean exit) {
-//        isExit = exit;
-//    }
-// Method to check if this room is connected to another room
-public boolean isConnectedTo(Room otherRoom, ArrayList<Room> roomsAndHalls) {
-    for (Room room : roomsAndHalls) {
-        if (!room.isRoom() && (room.getX() >= this.getX() && room.getX() <= this.getX() + this.getxLen() && room.getY() >= this.getY() && room.getY() <= this.getY() + this.getyLen()) &&
-                (room.getX() >= otherRoom.getX() && room.getX() <= otherRoom.getX() + otherRoom.getxLen() && room.getY() >= otherRoom.getY() && room.getY() <= otherRoom.getY() + otherRoom.getyLen())) {
-            return true;
-        }
-    }
-    return false;
-}
+
 }
 
 
