@@ -133,15 +133,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
 
         //GENERATE ROOMS
-        //generateRoomsRequest();
+        //generateRoomsRequest(); //not working yet - backend stuff
+        rooms.add(new Room(20, 20, 500, 500, true, 1, false, true, context, player)); //exit
+        rooms.add(new Room(220, 520, 200, 700, false, 0, false, false, context, player)); // hallway
+        rooms.add(new Room(0, 1220, 1000, 500, true, 1, true, false, context, player));
         //if room is start, set offsets and set it as player current room
-        rooms.add(new Room(20, 20, 500, 500, 0, true, 0, true, false, context, player));
         for(Room room:rooms){
             if(room.isStart()){
                 player.setCurrRoom(room);
 
-                int centerX = (room.getX() + room.getxLen()) / 2;
-                int centerY = (room.getY() + room.getyLen()) / 2;
+                int centerX = room.getX() + (room.getxLen() / 2);
+                int centerY = room.getY() + (room.getyLen() / 2);
 
                 offsetRoomX = 1000 - centerX;
                 offsetRoomY = 500 - centerY;
@@ -152,10 +154,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             room.setX(offsetRoomX);
             room.setY(offsetRoomY);
         }
-
-        //testing
-//        rooms.add(new Room(20, 20, 500, 500, 0, true, 0, true, false, context, player));
-//        player.setCurrRoom(rooms.get(0));
     }
 
     @Override
@@ -274,6 +272,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             joystick.update();
 
+            //player.update();
+
             if(canUpdatePlayer(player.getCurrRoom(), player)){
                 player.update();
             }else{
@@ -363,22 +363,20 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         try {
                             // Parse each JSON object in the array
                             for (int i = 0; i < response.length(); i++) {
-                                if(response.getJSONObject(i) != null) {
-                                    JSONObject jsonObject = response.getJSONObject(i);
-                                    /*Extract values from JSON and create Room object*/
-                                    int id = jsonObject.getInt("id");
-                                    int x = 30 * jsonObject.getInt("x");
-                                    int y = 30 * jsonObject.getInt("y");
-                                    int xLen = 30 * jsonObject.getInt("xLen");
-                                    int yLen = 30 * jsonObject.getInt("yLen");
-                                    int hallCount = jsonObject.getInt("hallCount");
-                                    boolean isRoom = jsonObject.getBoolean("room");
-                                    boolean isStart = jsonObject.getBoolean("isStart");
-                                    boolean isExit = jsonObject.getBoolean("isExit");
-                                    Room room = new Room(x, y, xLen, yLen, i, isRoom, hallCount, isStart, isExit, context, player);
-                                    rooms.add(room);
-                                    Log.d("parsed in x value data", String.valueOf((int)rooms.get(i).getPositionX()));
-                                }
+                                JSONObject jsonObject = response.getJSONObject(i);
+                                Log.d("JSON Object", jsonObject.toString());
+                                /*Extract values from JSON and create Room object*/
+                                int x = 30 * jsonObject.getInt("x");
+                                int y = 30 * jsonObject.getInt("y");
+                                int xLen = 30 * jsonObject.getInt("xLen");
+                                int yLen = 30 * jsonObject.getInt("yLen");
+                                int hallCount = jsonObject.getInt("hallCount");
+                                boolean isRoom = jsonObject.getBoolean("room");
+                                boolean isStart = jsonObject.getBoolean("start");
+                                boolean isExit = jsonObject.getBoolean("exit");
+                                Room room = new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player);
+                                rooms.add(room);
+                                Log.d("parsed in x value data", String.valueOf((int)rooms.get(i).getPositionX()));
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();

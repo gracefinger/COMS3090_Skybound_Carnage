@@ -15,7 +15,7 @@ public class Room extends GameObject{
     protected Paint paint;
     protected Rect rect;
     protected int left, top, right, bottom;
-    private int id;
+    //private int id;
     private int x;
     private int y;
     private int xLen;
@@ -27,10 +27,9 @@ public class Room extends GameObject{
     private Player player;
 
     //positionX and positionY represent the left corner coordinates of the room
-    public Room(int positionX, int positionY, int xLen, int yLen, int id, boolean isRoom, int hallCount, boolean isStart, boolean isExit, Context context, Player player) {
+    public Room(int positionX, int positionY, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit, Context context, Player player) {
         super(positionX, positionY);
 
-        this.id = id;
         this.x = positionX;
         this.y = positionY;
         this.xLen = xLen;
