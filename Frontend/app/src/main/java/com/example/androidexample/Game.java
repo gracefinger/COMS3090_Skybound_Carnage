@@ -274,7 +274,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             //player.update();
 
-            if(canUpdatePlayer(player.getCurrRoom(), player)){
+            if(canUpdatePlayer(rooms, player)){
                 player.update();
             }else{
                 //need to bump player back in bounds so that they can keep moving in the room and not get stuck on the edge
@@ -344,10 +344,30 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     //TODO - need to update to account for moving into another room
-    public boolean canUpdatePlayer(Room room, Player player){
-        //int r = (int)player.getRadius(); //might update to have the player stop moving when the edges touch rather than its center
-        return (player.getPositionX() > room.getLeft() && player.getPositionX() < room.getRight() &&
-                player.getPositionY() > room.getBottom() && player.getPositionY() < room.getTop());
+    //might update to have the player stop moving when the edges touch rather than its center
+        //int r = (int)player.getRadius();
+    public boolean canUpdatePlayer(ArrayList<Room> rooms, Player player){
+        double xPos = player.getPositionX();
+        double yPos = player.getPositionY();
+        //first check if player is in current room bounds
+        if(xPos > player.getCurrRoom().getLeft() && xPos < player.getCurrRoom().getRight() &&
+                yPos > player.getCurrRoom().getBottom() && yPos < player.getCurrRoom().getTop()){
+            return true;
+        }else{
+            //check if player is entering another room - check bounds of other rooms in array
+            for(Room room:rooms){
+                //if player is on boundary wall of current room and also wall of another room within other room's x or y bounds - four cases for each wall
+                if((xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) //left wall
+                        || (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop())//right wall
+                        || (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) //top wall
+                        || (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft())){//bottom wall
+                    //set room to player's current room and allow player to update location
+                    player.setCurrRoom(room);
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 
 
