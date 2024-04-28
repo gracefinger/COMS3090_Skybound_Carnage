@@ -272,23 +272,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             joystick.update();
 
-            //player.update();
-
-            if(canUpdatePlayer(rooms, player)){
+            if(inDoorway(rooms, player)){
+                player.update();
+            }else if (inBounds(player)){
                 player.update();
             }else{
-                //need to bump player back in bounds so that they can keep moving in the room and not get stuck on the edge
-                if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-                    player.scoochX(5);
-                }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-                    player.scoochX(-5);
-                }
-
-                if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-                    player.scoochY(5);
-                }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-                    player.scoochY(-5);
-                }
+                scooch(player);
             }
 
             for (Ally ally : allyArrayList) {
@@ -343,33 +332,45 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         gameLoop.stopLoop();
     }
 
-    //TODO - need to update to account for moving into another room
-    //might update to have the player stop moving when the edges touch rather than its center
-        //int r = (int)player.getRadius();
-    public boolean canUpdatePlayer(ArrayList<Room> rooms, Player player){
-        double xPos = player.getPositionX();
-        double yPos = player.getPositionY();
-        //first check if player is in current room bounds
-        if(xPos > player.getCurrRoom().getLeft() && xPos < player.getCurrRoom().getRight() &&
-                yPos > player.getCurrRoom().getBottom() && yPos < player.getCurrRoom().getTop()){
-            return true;
-        }else{
-            //check if player is entering another room - check bounds of other rooms in array
-            for(Room room:rooms){
-                //if player is on boundary wall of current room and also wall of another room within other room's x or y bounds - four cases for each wall
-                if((xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) //left wall
-                        || (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop())//right wall
-                        || (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) //top wall
-                        || (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft())){//bottom wall
-                    //set room to player's current room and allow player to update location
-                    player.setCurrRoom(room);
-                    return true;
-                }
-            }
-            return false;
-        }
+    //this method determines if the player is inside the boundaries of its current room
+    private boolean inBounds(Player player){
+        int xPos = (int)player.getPositionX();
+        int yPos = (int)player.getPositionY();
+        return (xPos >= player.getCurrRoom().getLeft() && xPos <= player.getCurrRoom().getRight() &&
+                yPos >= player.getCurrRoom().getBottom() && yPos <= player.getCurrRoom().getTop());
     }
 
+    //this method determines if the player is in a doorway
+    private boolean inDoorway(ArrayList<Room> rooms, Player player) {
+        double xPos = player.getPositionX();
+        double yPos = player.getPositionY();
+        for (Room room : rooms) {
+            //if player is on boundary wall of current room and also wall of another room within other room's x or y bounds - four cases for each wall
+            if (!(room.equals(player.getCurrRoom())) //skip if room is current room
+                    && (xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) //left wall
+                    || (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop())//right wall
+                    || (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) //top wall
+                    || (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft())) {//bottom wall
+                player.setCurrRoom(room);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //this method will scooch the player back into its room boundaries so it can keep playing and not get stuck
+    private void scooch(Player player){
+        if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
+            player.scoochX(5);
+        }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
+            player.scoochX(-5);
+        }
+        if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
+            player.scoochY(5);
+        }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
+            player.scoochY(-5);
+        }
+    }
 
     private void generateRoomsRequest() {
         JsonArrayRequest request = new JsonArrayRequest(
