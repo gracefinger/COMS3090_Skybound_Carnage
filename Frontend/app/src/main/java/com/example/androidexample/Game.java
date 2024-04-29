@@ -274,11 +274,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             if(inBounds(player)){
                 player.update();
-//            }else if (inDoorway(rooms, player)){
-//                //scooch(player, false);
-//                //player.update();
             }else{
-                scooch(player, true);
+                scooch(player);
             }
 
             for (Ally ally : allyArrayList) {
@@ -337,34 +334,53 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private boolean inBounds(Player player){
         int xPos = (int)player.getPositionX();
         int yPos = (int)player.getPositionY();
-        return (xPos >= player.getCurrRoom().getLeft() && xPos <= player.getCurrRoom().getRight() &&
-                yPos >= player.getCurrRoom().getTop() && yPos <= player.getCurrRoom().getBottom());
+        if(xPos >= player.getCurrRoom().getLeft() && xPos <= player.getCurrRoom().getRight() &&
+                yPos >= player.getCurrRoom().getTop() && yPos <= player.getCurrRoom().getBottom()) {
+            for (Room room : rooms) {
+                if (xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) { //player in left wall doorway
+                    player.setCurrRoom(room);
+                    return true;
+                } else if (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()) { //player in right wall doorway
+                    player.setCurrRoom(room);
+                    return true;
+                } else if (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) { //player in top wall doorway
+                    player.setCurrRoom(room);
+                    return true;
+                } else if (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()) { //player in bottom wall doorway
+                    player.setCurrRoom(room);
+                    return true;
+                }
+            }
+            return true;
+        }else{
+            return false;
+        }
     }
 
-    //this method determines if the player is in a doorway
-    private boolean inDoorway(ArrayList<Room> rooms, Player player) {
-        int xPos = (int) player.getPositionX();
-        int yPos = (int) player.getPositionY();
-        for (Room room : rooms) {
-            if(xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()){ //player in left wall doorway
-                player.setCurrRoom(room);
-                return true;
-            }else if(xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()){ //player in right wall doorway
-                player.setCurrRoom(room);
-                return true;
-            }else if(yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()){ //player in top wall doorway
-                player.setCurrRoom(room);
-                return true;
-            }else if(yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()){ //player in bottom wall doorway
-                player.setCurrRoom(room);
-                return true;
-            }
-        }
-        return false;
-    }
+//    //this method determines if the player is in a doorway
+//    private boolean inDoorway(ArrayList<Room> rooms, Player player) {
+//        int xPos = (int) player.getPositionX();
+//        int yPos = (int) player.getPositionY();
+//        for (Room room : rooms) {
+//            if(xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()){ //player in left wall doorway
+//                player.setCurrRoom(room);
+//                return true;
+//            }else if(xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()){ //player in right wall doorway
+//                player.setCurrRoom(room);
+//                return true;
+//            }else if(yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()){ //player in top wall doorway
+//                player.setCurrRoom(room);
+//                return true;
+//            }else if(yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()){ //player in bottom wall doorway
+//                player.setCurrRoom(room);
+//                return true;
+//            }
+//        }
+//        return false;
+//    }
 
     //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
-    private void scooch(Player player, boolean STAY){
+    private void scooch(Player player){
         if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
             player.scoochX(5);
         }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
