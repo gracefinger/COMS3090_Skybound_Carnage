@@ -11,20 +11,26 @@ import com.example.androidexample.R;
 
 public class Attack extends Circle{
 
-    private static final double SPEED_PIXELS_PER_SECONDS = 200;
+    private static final double SPEED_PIXELS_PER_SECONDS = 50;
     public static final double MAX_SPEED = SPEED_PIXELS_PER_SECONDS / GameLoop.MAX_UPS;
+    private final int groupID;
 
-    public Attack(Context context, Player attacker, double velocityX, double velocityY) {
+    public Attack(Context context, Player attacker, double velocityX, double velocityY, int groupID) {
         super(attacker.positionX, attacker.positionY, context, ContextCompat.getColor(context, R.color.white), 10);
 
         this.velocityX = velocityX + (attacker.getDirectionX() * MAX_SPEED);
         this.velocityY = velocityY + (attacker.getDirectionY() * MAX_SPEED);
+        this.groupID = groupID;
     }
 
 
     public void update() {
         positionX += velocityX;
         positionY += velocityY;
+    }
+
+    public int getGroupId() {
+        return groupID;
     }
 
     /*

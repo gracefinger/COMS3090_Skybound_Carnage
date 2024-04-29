@@ -53,6 +53,14 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Player player;
     //private final Ally ally;
 
+    private static final double LIFESPAN_SECONDS = 2; // lifespan of 2 seconds
+    private double lifespan;
+
+    private int groupID = 1;
+    private int groupIDToRemove = 0;
+
+    long attackCreationTime = System.currentTimeMillis();
+
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
 
     private int attackUpdateCounter = 0;
@@ -251,6 +259,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     public void update() {
         attackUpdateCounter++;
+        /*long timeSinceAttackCreation = currentTime - attackCreationTime;
+
+        if (timeSinceAttackCreation > 500) {
+            attackCreationTime = currentTime;
+        }*/
 
         if (!gameIsPaused) {
             //If player dead, stop updating
@@ -289,9 +302,14 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     attackList.add(new Attack(getContext(), player, 0, 5)); //STILL DON'T KNOW WHAT TO DO HERE
                 }*/
 
-                attackList.add(new Attack(getContext(), player, directionX, directionY));
-                attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0));
-                attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0));
+                attackList.add(new Attack(getContext(), player, directionX, directionY, groupID));
+                attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0, groupID));
+                attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0, groupID));
+
+                attackCreationTime = System.currentTimeMillis();
+                groupIDToRemove = groupID;
+
+                groupID++;
                 numberOfAttacksToCheck--;
             }
             for (Enemy enemy : enemyList) {
@@ -299,15 +317,26 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             for (Attack attack : attackList) {
-                if (attackUpdateCounter != 30) {
-                    attack.update();
-                } else {
+                attack.update();
+            }
+
+            Log.d("attacks", attackList.toString());
+            //Log.d("counter", String.valueOf(attackUpdateCounter));
+            //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
+
+            Iterator<Attack> iteratorAttack = attackList.iterator();
+            while (iteratorAttack.hasNext()) {
+                Attack attack = iteratorAttack.next();
+                long currentTime = System.currentTimeMillis();
+                long timeSinceAttackCreation = currentTime - attackCreationTime;
+                if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > 250)) {
+                    iteratorAttack.remove();
                     attackUpdateCounter = 0;
                 }
             }
 
             //Iterate and check if colliding with enemy
-            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            /*Iterator<Enemy> iteratorEnemy = enemyList.iterator();
             while (iteratorEnemy.hasNext()) {
                 Circle enemy = iteratorEnemy.next();
                 if (Circle.isColliding(enemy, player)) {
@@ -325,18 +354,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         iteratorEnemy.remove();
                         killCounter++;
                         break;
-                    } else if (attackUpdateCounter == 2) {
-                        iteratorAttack.remove();
-                        iteratorAttack.remove();
+                    } else if (attackUpdateCounter == 3) {
                         iteratorAttack.remove();
                         attackUpdateCounter = 0;
                     }
                 }
+            }*/
+            if (attackUpdateCounter == 500) {
+                attackUpdateCounter = 0;
             }
-
-            gameDisplay.update();
         }
-
+        gameDisplay.update();
     }
 
     public void pause() {
