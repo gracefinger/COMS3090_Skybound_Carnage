@@ -59,6 +59,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int groupID = 1;
     private int groupIDToRemove = 0;
 
+    private int classTimeToShoot = 0;
+
     long attackCreationTime = System.currentTimeMillis();
 
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
@@ -144,6 +146,15 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
+
+        //Setting milliseconds as 1500
+        if (userClassGlobal == 1) { //ranged
+            classTimeToShoot = 1500;
+        } else if (userClassGlobal == 2) { //magic
+            classTimeToShoot = 500;
+        } else if (userClassGlobal == 3) { //melee
+            classTimeToShoot = 250;
+        }
     }
 
     @Override
@@ -277,7 +288,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 ally.update();
             }
 
-            if (Enemy.readyToSpawn()) {
+            if (Enemy.readyToSpawn() && (enemyList.size() < 10)) {
                 enemyList.add(new Enemy(getContext(), player));
             }
 
@@ -287,30 +298,51 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
                 //ranged
                 /*if (userClassGlobal == 1) {
-                    attackList.add(new Attack(getContext(), player, directionX, directionY));
+                    attackList.add(new Attack(getContext(), player, directionX, directionY, groupID));
+                    attackCreationTime = System.currentTimeMillis();
+                    groupIDToRemove = groupID;
+                    groupID++;
                     numberOfAttacksToCheck--;
                 //magic
                 } else if (userClassGlobal == 2) {
-                    attackList.add(new Attack(getContext(), player, directionX, directionY));
-                    attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0));
-                    attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0));
-                    numberOfAttacksToCheck--;
-                //Melee
-                } else if (userClassGlobal == 3) {
-                    attackList.add(new Attack(getContext(), player, 0, 0));
-                    attackList.add(new Attack(getContext(), player, 5, 0));
-                    attackList.add(new Attack(getContext(), player, 0, 5)); //STILL DON'T KNOW WHAT TO DO HERE
-                }*/
+                    double directionAngle = Math.atan2(directionY, directionX);
+                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
 
-                attackList.add(new Attack(getContext(), player, directionX, directionY, groupID));
-                attackList.add(new Attack(getContext(), player, directionX + 1.0, directionY - 1.0, groupID));
-                attackList.add(new Attack(getContext(), player, directionX - 1.0, directionY + 1.0, groupID));
+                for (int i = -1; i <= 1; i++) {
+                    double attackAngle = directionAngle + i * offsetAngle;
+                    double attackDirectionX = Math.cos(attackAngle);
+                    double attackDirectionY = Math.sin(attackAngle);
+
+                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                }
 
                 attackCreationTime = System.currentTimeMillis();
                 groupIDToRemove = groupID;
-
                 groupID++;
                 numberOfAttacksToCheck--;
+                //Melee
+                } else if (userClassGlobal == 3) {
+                    double directionAngle = Math.atan2(directionY, directionX);
+                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
+
+                for (int i = -2; i <= 2; i++) {
+                    double attackAngle = directionAngle + i * offsetAngle;
+                    double attackDirectionX = Math.cos(attackAngle);
+                    double attackDirectionY = Math.sin(attackAngle);
+
+                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                }
+
+
+                attackCreationTime = System.currentTimeMillis();
+                groupIDToRemove = groupID;
+                groupID++;
+                numberOfAttacksToCheck--;
+                }*/
+
+
+
+
             }
             for (Enemy enemy : enemyList) {
                 enemy.update();
@@ -321,10 +353,43 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             Log.d("attacks", attackList.toString());
+            Log.d("enemies", enemyList.toString());
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
-            Iterator<Attack> iteratorAttack = attackList.iterator();
+            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            while (iteratorEnemy.hasNext()) {
+                Circle enemy = iteratorEnemy.next();
+                if (Circle.isColliding(enemy, player)) {
+                    iteratorEnemy.remove();
+                    player.setHealthPoints(player.getHealthPoints() - 1);
+                    continue;
+                }
+
+                if (attackList.size() > 12) {
+                    attackList.clear();
+                }
+
+                Iterator<Attack> iteratorAttack = attackList.iterator();
+                while (iteratorAttack.hasNext()) {
+                    Attack attack = iteratorAttack.next();
+                    long currentTime = System.currentTimeMillis();
+                    long timeSinceAttackCreation = currentTime - attackCreationTime;
+
+                    // remove
+                    if (Circle.isColliding(attack, enemy)) {
+                        iteratorAttack.remove();
+                        iteratorEnemy.remove();
+                        killCounter++;
+                        break;
+                    } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > 1000)) {
+                        iteratorAttack.remove();
+                        attackUpdateCounter = 0;
+                    }
+                }
+
+                //What was working without enemies getting hit
+            /*Iterator<Attack> iteratorAttack = attackList.iterator();
             while (iteratorAttack.hasNext()) {
                 Attack attack = iteratorAttack.next();
                 long currentTime = System.currentTimeMillis();
@@ -333,9 +398,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     iteratorAttack.remove();
                     attackUpdateCounter = 0;
                 }
-            }
+            }*/
 
-            //Iterate and check if colliding with enemy
+                //Iterate and check if colliding with enemy
             /*Iterator<Enemy> iteratorEnemy = enemyList.iterator();
             while (iteratorEnemy.hasNext()) {
                 Circle enemy = iteratorEnemy.next();
@@ -360,11 +425,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     }
                 }
             }*/
-            if (attackUpdateCounter == 500) {
-                attackUpdateCounter = 0;
+                /*if (attackUpdateCounter == 500) {
+                    attackUpdateCounter = 0;
+                }*/
             }
+            gameDisplay.update();
         }
-        gameDisplay.update();
     }
 
     public void pause() {

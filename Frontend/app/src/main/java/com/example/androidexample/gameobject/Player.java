@@ -108,6 +108,8 @@ public class Player extends Circle {
         return velocityY;
     }
 
+    public double getRadius(){return radius;};
+
 
 
     private void getRequest() {
