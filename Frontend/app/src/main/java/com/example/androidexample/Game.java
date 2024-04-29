@@ -50,6 +50,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 // Game manages all objects in the game and is responsible for updating states and screen
 
@@ -58,6 +59,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     //private final Ally ally;
 
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
+
+    Random random = new Random();
 
     private final Joystick joystick;
     private final Performance performance;
@@ -267,11 +270,25 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 ally.update();
             }
 
-            if (Enemy.readyToSpawn()) {
+            while ((normalEnemyList.size() + smallEnemyList.size() + bigEnemyList.size()) < 10) {
+                int enemyType = random.nextInt(3);
+                switch (enemyType) {
+                    case 0:
+                        normalEnemyList.add(new NormalEnemy(getContext(), player));
+                        break;
+                    case 1:
+                        smallEnemyList.add(new SmallEnemy(getContext(), player));
+                        break;
+                    case 2:
+                        bigEnemyList.add(new BigEnemy(getContext(), player));
+                        break;
+                }
+            }
+            /*if (Enemy.readyToSpawn()) {
                 normalEnemyList.add(new NormalEnemy(getContext(), player));
                 bigEnemyList.add(new BigEnemy(getContext(), player));
                 smallEnemyList.add(new SmallEnemy(getContext(), player));
-            }
+            }*/
 
             while (numberOfAttacksToCheck > 0) {
                 attackList.add(new Attack(getContext(), player));
