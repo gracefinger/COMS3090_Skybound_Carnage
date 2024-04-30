@@ -20,6 +20,7 @@ public class Room {
     private boolean isStart;
     private boolean isExit;
 
+
     public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit){
         this.x = x;
         this.y = y;
@@ -29,8 +30,6 @@ public class Room {
         this.hallCount = hallCount;
         this.isStart = isStart;
         this.isExit = isExit;
-
-
     }
 
     public int getId() {
@@ -97,7 +96,13 @@ public class Room {
     public boolean isExit() {
         return isExit;
     }
+    private int connectedRoom1;
+    private int connectedRoom2;
+    public void setConnectedRoom1(int connectedRoom1) {
+        this.connectedRoom1 = connectedRoom1;
+    }
 
+    public void setConnectedRoom2(int connectedRoom2) {
+        this.connectedRoom2 = connectedRoom2;
+    }
 }
-
-

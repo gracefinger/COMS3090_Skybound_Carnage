@@ -111,6 +111,11 @@ public class RoomController {
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
                     }
+                    floor[i].setConnectedRoom1(j);
+                    floor[i].setConnectedRoom2(j);
+
+                    floor[j].setConnectedRoom1(i);
+                    floor[j].setConnectedRoom2(i);
                 }
 
                 //Check for overlapping Y
@@ -183,6 +188,11 @@ public class RoomController {
                         HallEndId = j;
                         shortestDist = distBetween;
                     }
+                    floor[i].setConnectedRoom1(j); // Assuming j is the ID of the room
+                    floor[i].setConnectedRoom2(j); // Assuming j is the ID of the room
+
+                    floor[j].setConnectedRoom1(i); // Assuming i is the ID of the room
+                    floor[j].setConnectedRoom2(i);
                 }
 
                 //We now break hallway creation into four sections, each one accounting
@@ -287,6 +297,7 @@ public class RoomController {
                     floor[i].setHallCount(floor[i].getHallCount() + 1);
                     floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
                 }
+
             }
 
 
@@ -295,7 +306,6 @@ public class RoomController {
         for(int i = 0; i <= floor.length - 1; i++){
             floorHalls.add(floor[i]);
         }
-
         return floorHalls;
     }
 }
