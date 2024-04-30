@@ -321,9 +321,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             joystick.update();
-
-            player.update();
-
+            
             if(inBounds(player)){
                 player.update();
             }else{
@@ -487,7 +485,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private boolean inBounds(Player player){
         int xPos = (int)player.getPositionX();
         int yPos = (int)player.getPositionY();
-
         for(Room room:rooms){
             if(xPos >= room.getLeft() && xPos <= room.getRight() &&
                 yPos >= room.getTop() && yPos <= room.getBottom()){
@@ -501,31 +498,15 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
     private void scooch(Player player){
         if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-            scoochRight(player);
+            player.scoochX(5);
         }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-            scoochLeft(player);
+            player.scoochX(-5);
         }
         if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-            scoochUp(player);
+            player.scoochY(5);
         }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-            scoochDown(player);
+            player.scoochY(-5);
         }
-    }
-
-    private void scoochLeft(Player player){
-        player.scoochX(-5);
-    }
-
-    private void scoochRight(Player player){
-        player.scoochX(5);
-    }
-
-    private void scoochUp(Player player){
-        player.scoochY(5);
-    }
-
-    private void scoochDown(Player player){
-        player.scoochY(-5);
     }
 
     private void generateRoomsRequest() {
