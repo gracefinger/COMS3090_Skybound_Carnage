@@ -1,5 +1,7 @@
 package com.example.androidexample.gameobject;
 
+import static com.example.androidexample.CharacterCustomization.userClassGlobal;
+
 import android.content.Context;
 import android.graphics.Canvas;
 
@@ -34,6 +36,7 @@ public class Player extends Circle {
     private int healthPoints;
     private String url;
     private String velocityString = "";
+    private int userClass = 0;
 
     private Room currRoom;
 
@@ -41,11 +44,12 @@ public class Player extends Circle {
     public static int totalPlayerIds = 1;
 
     private String userColor;
-    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int pColor){
+    public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int pColor, int userClass){
         super(positionX, positionY, context, ContextCompat.getColor(context, pColor), radius);
         this.joystick = joystick;
         this.healthBar = new HealthBar(this, context);
         this.healthPoints = MAX_HEALTH_POINTS;
+        this.userClass = userClassGlobal;
         //this.userColor = userColor;
     }
 
@@ -97,7 +101,7 @@ public class Player extends Circle {
     public double getRadius(){
         return radius;
     }
-
+    
     public Room getCurrRoom() {
         return currRoom;
     }
