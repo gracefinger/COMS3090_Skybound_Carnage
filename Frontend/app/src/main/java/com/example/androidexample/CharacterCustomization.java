@@ -45,7 +45,10 @@ public class CharacterCustomization extends AppCompatActivity{
 
     private String userColor = "";
     private int userColorInt = 0;
+    private int userClassInt = 0; //FOR SENDING CLASS TO THE BACKEND, MELEE = 1, RANGED = 2, MAGIC = 3
     public static int userColorGlobal = R.color.blue;
+
+    public static int userClassGlobal = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -143,6 +146,14 @@ public class CharacterCustomization extends AppCompatActivity{
             userColorGlobal = R.color.blue;
         }
 
+        if (classText.equals("melee")) {
+            userClassGlobal = 1;
+        } else if (classText.equals("ranged")) {
+            userClassGlobal = 2;
+        } else if (classText.equals("magic")) {
+            userClassGlobal = 3;
+        }
+
         Log.d("user diff", userDifficulty);
 
         if (userDifficulty.equals("easy")) {
@@ -161,7 +172,7 @@ public class CharacterCustomization extends AppCompatActivity{
         try{
             putBody.put("color", userColorInt);
             putBody.put("difficulty", userDifficultyInt);
-            //putBody.put("class", classText);
+            //putBody.put("class", userClassGlobal);
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
