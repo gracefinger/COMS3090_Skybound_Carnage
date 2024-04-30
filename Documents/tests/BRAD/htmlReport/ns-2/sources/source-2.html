@@ -1,0 +1,167 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > SettingsController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">onetomany.AccSettings</a>
+</div>
+
+<h1>Coverage Summary for Class: SettingsController (onetomany.AccSettings)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SettingsController</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/22)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package onetomany.AccSettings;
+&nbsp;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;/**
+&nbsp; * 
+&nbsp; * @author Vivek Bengre
+&nbsp; * 
+&nbsp; */ 
+&nbsp;
+&nbsp;@RestController
+<b class="nc">&nbsp;public class SettingsController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    SettingsRepository SettingsRepository;
+&nbsp;    
+<b class="nc">&nbsp;    private String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="nc">&nbsp;    private String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Settings&quot;)
+&nbsp;    List&lt;Settings&gt; getAllSettingss(){
+<b class="nc">&nbsp;        return SettingsRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/Settings/{id}&quot;)
+&nbsp;    Settings getSettingsById(@PathVariable int id){
+<b class="nc">&nbsp;        return SettingsRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PostMapping(path = &quot;/Settings&quot;)
+&nbsp;    String createSettings(@RequestBody Settings Settings){
+<b class="nc">&nbsp;        if (Settings == null)</b>
+<b class="nc">&nbsp;            return failure;</b>
+<b class="nc">&nbsp;        SettingsRepository.save(Settings);</b>
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @PutMapping(path = &quot;/Settings/{id}&quot;)
+&nbsp;    Settings updateSettings(@PathVariable int id, @RequestBody Settings request){
+<b class="nc">&nbsp;        Settings Settings = SettingsRepository.findById(id);</b>
+<b class="nc">&nbsp;        if(Settings == null)</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;//        SettingsRepository.save(request);
+&nbsp;//        return SettingsRepository.findById(id);
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setMasterSound(request.getMasterSound());</b>
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setMasterVolume(request.getMasterVolume());</b>
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setMusicSound(request.getMusicSound());</b>
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setMusicVolume(request.getMusicVolume());</b>
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setSfxSound(request.getSfxSound());</b>
+<b class="nc">&nbsp;        SettingsRepository.findById(id).setSfxVolume(request.getSfxVolume());</b>
+<b class="nc">&nbsp;        SettingsRepository.save(SettingsRepository.findById(id));</b>
+<b class="nc">&nbsp;        return SettingsRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @DeleteMapping(path = &quot;/Settings/{id}&quot;)
+&nbsp;    String deleteSettings(@PathVariable int id){
+<b class="nc">&nbsp;        SettingsRepository.deleteById(id);</b>
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-26 22:26</div>
+</div>
+</body>
+</html>

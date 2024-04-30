@@ -16,19 +16,22 @@ public class Room {
     private int xLen;
     private int yLen;
     private boolean isRoom;
-
     private int hallCount;
+    private boolean isStart;
+    private boolean isExit;
 
-
-    public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount){
+    public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit){
         this.x = x;
         this.y = y;
         this.xLen = xLen;
         this.yLen = yLen;
         this.isRoom = isRoom;
         this.hallCount = hallCount;
-    }
+        this.isStart = isStart;
+        this.isExit = isExit;
 
+
+    }
 
     public int getId() {
         return id;
@@ -85,6 +88,16 @@ public class Room {
     public void setHallCount(int hallCount) {
         this.hallCount = hallCount;
     }
+    public boolean isStart() {
+        return isStart;
+    }
+    public void setStart(boolean start) {
+        isStart = start;
+    }
+    public boolean isExit() {
+        return isExit;
+    }
+
 }
 
 
