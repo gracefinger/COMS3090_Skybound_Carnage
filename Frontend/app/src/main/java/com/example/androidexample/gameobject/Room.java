@@ -43,9 +43,9 @@ public class Room extends GameObject{
         paint = new Paint();
         paint.setColor(ContextCompat.getColor(context, R.color.gray));
         left = positionX;
-        top = positionY - yLen;
+        top = positionY;
         right = positionX + xLen;
-        bottom = positionY;
+        bottom = positionY + yLen;
         rect = new Rect(left, top, right, bottom);
     }
 

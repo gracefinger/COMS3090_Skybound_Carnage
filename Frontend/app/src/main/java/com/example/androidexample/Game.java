@@ -85,7 +85,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private JSONObject JObject = new JSONObject();
 
-    private ArrayList<Room> rooms = new ArrayList<>();
+    private ArrayList<Room> rooms = new ArrayList<Room>();
 
     int offsetRoomX;
     int offsetRoomY;
@@ -134,16 +134,26 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         //GENERATE ROOMS
         //generateRoomsRequest(); //not working yet - backend stuff
-        rooms.add(new Room(20, 520, 500, 500, true, 1, false, true, context, player)); //exit
-        rooms.add(new Room(220, 1220, 200, 700, false, 0, false, false, context, player)); // hallway
-        rooms.add(new Room(0, 1720, 1000, 500, true, 1, true, false, context, player));
+
+        //TEST 1
+//        rooms.add(new Room(210, 100, 90, 50, false, 0, false, false, context, player)); //hall
+//        rooms.add(new Room(300, 75, 100, 100, true, 1, false, true, context, player)); // exit
+//        rooms.add(new Room(10, 10, 200, 200, true, 1, true, false, context, player)); //start
+
+        //TEST 2
+        rooms.add(new Room(200, 550, 200, 500, false, 0, false, false, context, player));//hall 1
+        rooms.add(new Room(550, 200, 500, 200, false, 0, false, false, context, player));//hall 2
+        rooms.add(new Room(1050, 100, 400, 400, true, 1, false, true, context, player));//exit
+        rooms.add(new Room(50, 50, 500, 500, true, 2, false, false, context, player));//room
+        rooms.add(new Room(50, 1050, 500, 500, true, 1, true, false, context, player));//start
+
         //if room is start, set offsets and set it as player current room
         for(Room room:rooms){
             if(room.isStart()){
                 player.setCurrRoom(room);
 
                 int centerX = room.getX() + (room.getxLen() / 2);
-                int centerY = room.getY() - (room.getyLen() / 2);
+                int centerY = room.getY() + (room.getyLen() / 2);
 
                 offsetRoomX = 1000 - centerX;
                 offsetRoomY = 500 - centerY;
@@ -245,9 +255,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             exitButton.draw(canvas);
         }
 
-//        for (Enemy enemy : enemyList) {
-//            enemy.draw(canvas, gameDisplay);
-//        }
+        for (Enemy enemy : enemyList) {
+            enemy.draw(canvas, gameDisplay);
+        }
 
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
@@ -272,18 +282,20 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             joystick.update();
 
-            if(inBounds(player)){
-                player.update();
-            }else{
-                scooch(player);
-            }
+            player.update();
+
+//            if(inBounds(player)){
+//                player.update();
+//            }else{
+//                scooch(player);
+//            }
 
             for (Ally ally : allyArrayList) {
                 ally.update();
             }
 
             if (Enemy.readyToSpawn()) {
-               // enemyList.add(new Enemy(getContext(), player));
+               enemyList.add(new Enemy(getContext(), player));
             }
 
             while (numberOfAttacksToCheck > 0) {
@@ -291,7 +303,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 numberOfAttacksToCheck--;
             }
             for (Enemy enemy : enemyList) {
-               // enemy.update();
+               enemy.update();
             }
 
             for (Attack attack : attackList) {
@@ -339,16 +351,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             for (Room room : rooms) {
                 if (xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) { //player in left wall doorway
                     player.setCurrRoom(room);
-                    return true;
                 } else if (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()) { //player in right wall doorway
                     player.setCurrRoom(room);
-                    return true;
                 } else if (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) { //player in top wall doorway
                     player.setCurrRoom(room);
-                    return true;
                 } else if (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()) { //player in bottom wall doorway
                     player.setCurrRoom(room);
-                    return true;
                 }
             }
             return true;
@@ -356,28 +364,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             return false;
         }
     }
-
-//    //this method determines if the player is in a doorway
-//    private boolean inDoorway(ArrayList<Room> rooms, Player player) {
-//        int xPos = (int) player.getPositionX();
-//        int yPos = (int) player.getPositionY();
-//        for (Room room : rooms) {
-//            if(xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()){ //player in left wall doorway
-//                player.setCurrRoom(room);
-//                return true;
-//            }else if(xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()){ //player in right wall doorway
-//                player.setCurrRoom(room);
-//                return true;
-//            }else if(yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()){ //player in top wall doorway
-//                player.setCurrRoom(room);
-//                return true;
-//            }else if(yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()){ //player in bottom wall doorway
-//                player.setCurrRoom(room);
-//                return true;
-//            }
-//        }
-//        return false;
-//    }
 
     //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
     private void scooch(Player player){
@@ -391,26 +377,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
             player.scoochY(-5);
         }
-
-
-//        int xPos = (int) player.getPositionX();
-//        int yPos = (int) player.getPositionY();
-//        int constant = 5;
-////        //if we need to scooch into the next room, negate the constant
-////        if(!STAY){
-////            constant *= -1;
-////        }
-//
-//        if (xPos >= player.getCurrRoom().getLeft()) { //player hit left barrier
-//            player.scoochX(constant);
-//        } else if (xPos <= player.getCurrRoom().getRight()) { //player hit right barrier
-//            player.scoochX(-constant);
-//        }
-//        if (yPos <= player.getCurrRoom().getBottom()) { //player hit bottom barrier
-//            player.scoochY(-constant);
-//        } else if (yPos >= player.getCurrRoom().getTop()) { //player hit top barrier
-//            player.scoochY(constant);
-//        }
     }
 
     private void generateRoomsRequest() {
@@ -428,13 +394,14 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 Log.d("JSON Object", jsonObject.toString());
                                 /*Extract values from JSON and create Room object*/
-                                int x = 30 * jsonObject.getInt("x");
-                                int y = 30 * jsonObject.getInt("y");
-                                int xLen = 30 * jsonObject.getInt("xLen");
-                                int yLen = 30 * jsonObject.getInt("yLen");
+                                int id = jsonObject.getInt("id");
+                                int x = 20 * jsonObject.getInt("x");
+                                int y = 20 * jsonObject.getInt("y");
+                                int xLen = 20 * jsonObject.getInt("xLen");
+                                int yLen = 20 * jsonObject.getInt("yLen");
                                 int hallCount = jsonObject.getInt("hallCount");
-                                boolean isRoom = jsonObject.getBoolean("room");
                                 boolean isStart = jsonObject.getBoolean("start");
+                                boolean isRoom = jsonObject.getBoolean("room");
                                 boolean isExit = jsonObject.getBoolean("exit");
                                 Room room = new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player);
                                 rooms.add(room);
