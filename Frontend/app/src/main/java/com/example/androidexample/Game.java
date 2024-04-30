@@ -147,6 +147,16 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
 
+        //Setting milliseconds as 1500
+        userClassGlobal = 2;
+        if (userClassGlobal == 1) { //ranged
+            classTimeToShoot = 1500;
+        } else if (userClassGlobal == 2) { //magic
+            classTimeToShoot = 500;
+        } else if (userClassGlobal == 3) { //melee
+            classTimeToShoot = 250;
+        }
+
         //GENERATE ROOMS
         //generateRoomsRequest(); //not working yet - backend stuff
 
@@ -314,11 +324,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             player.update();
 
-//            if(inBounds(player)){
-//                player.update();
-//            }else{
-//                scooch(player);
-//            }
+            if(inBounds(player)){
+                player.update();
+            }else{
+                scooch(player);
+            }
 
             for (Ally ally : allyArrayList) {
                 ally.update();
@@ -333,7 +343,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 double directionY = player.getDirectionY() * MAX_SPEED;
 
                 //ranged
-                /*if (userClassGlobal == 1) {
+                if (userClassGlobal == 1) {
                     attackList.add(new Attack(getContext(), player, directionX, directionY, groupID));
                     attackCreationTime = System.currentTimeMillis();
                     groupIDToRemove = groupID;
@@ -374,7 +384,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 groupIDToRemove = groupID;
                 groupID++;
                 numberOfAttacksToCheck--;
-                }*/
+                }
 
 
 
@@ -473,41 +483,49 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         gameLoop.stopLoop();
     }
 
-    //this method determines if the player is inside the boundaries of its current room
+    //this method determines if the player is inside the boundaries of the map
     private boolean inBounds(Player player){
         int xPos = (int)player.getPositionX();
         int yPos = (int)player.getPositionY();
-        if(xPos >= player.getCurrRoom().getLeft() && xPos <= player.getCurrRoom().getRight() &&
-                yPos >= player.getCurrRoom().getTop() && yPos <= player.getCurrRoom().getBottom()) {
-            for (Room room : rooms) {
-                if (xPos == player.getCurrRoom().getLeft() && xPos == room.getRight() && yPos < room.getBottom() && yPos > room.getTop()) { //player in left wall doorway
-                    player.setCurrRoom(room);
-                } else if (xPos == player.getCurrRoom().getRight() && xPos == room.getLeft() && yPos < room.getBottom() && yPos > room.getTop()) { //player in right wall doorway
-                    player.setCurrRoom(room);
-                } else if (yPos == player.getCurrRoom().getTop() && xPos == room.getBottom() && xPos < room.getRight() && xPos > room.getLeft()) { //player in top wall doorway
-                    player.setCurrRoom(room);
-                } else if (yPos == player.getCurrRoom().getBottom() && xPos == room.getTop() && xPos < room.getRight() && xPos > room.getLeft()) { //player in bottom wall doorway
-                    player.setCurrRoom(room);
-                }
+
+        for(Room room:rooms){
+            if(xPos >= room.getLeft() && xPos <= room.getRight() &&
+                yPos >= room.getTop() && yPos <= room.getBottom()){
+                player.setCurrRoom(room);
+                return true;
             }
-            return true;
-        }else{
-            return false;
         }
+        return false;
     }
 
     //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
     private void scooch(Player player){
         if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-            player.scoochX(5);
+            scoochRight(player);
         }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-            player.scoochX(-5);
+            scoochLeft(player);
         }
         if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-            player.scoochY(5);
+            scoochUp(player);
         }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-            player.scoochY(-5);
+            scoochDown(player);
         }
+    }
+
+    private void scoochLeft(Player player){
+        player.scoochX(-5);
+    }
+
+    private void scoochRight(Player player){
+        player.scoochX(5);
+    }
+
+    private void scoochUp(Player player){
+        player.scoochY(5);
+    }
+
+    private void scoochDown(Player player){
+        player.scoochY(-5);
     }
 
     private void generateRoomsRequest() {

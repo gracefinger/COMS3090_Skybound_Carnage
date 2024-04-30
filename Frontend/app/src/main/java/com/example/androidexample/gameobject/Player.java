@@ -101,7 +101,7 @@ public class Player extends Circle {
     public double getRadius(){
         return radius;
     }
-    
+
     public Room getCurrRoom() {
         return currRoom;
     }
