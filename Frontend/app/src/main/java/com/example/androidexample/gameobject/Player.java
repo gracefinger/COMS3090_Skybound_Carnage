@@ -4,7 +4,6 @@ import static com.example.androidexample.CharacterCustomization.userClassGlobal;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.util.Log;
 
 import androidx.core.content.ContextCompat;
 
@@ -12,29 +11,19 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.GameDisplay;
 import com.example.androidexample.GameLoop;
-import com.example.androidexample.LobbyChat;
-import com.example.androidexample.VolleySingleton;
-import com.example.androidexample.WebSocketListener;
+import com.example.androidexample.Utils;
 import com.example.androidexample.WebSocketManager;
 import com.example.androidexample.gamepanel.HealthBar;
 import com.example.androidexample.gamepanel.Joystick;
-import com.example.androidexample.R;
-import com.example.androidexample.Utils;
 
-import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import org.java_websocket.client.WebSocketClient;
-
-import java.net.URI;
 
 //Main player, extends Circle, which extends GameObject
 public class Player extends Circle {
@@ -49,6 +38,7 @@ public class Player extends Circle {
     private String velocityString = "";
     private int userClass = 0;
 
+    private Room currRoom;
 
     public static String[] playerIdArray = new String[3];
     public static int totalPlayerIds = 1;
@@ -108,9 +98,25 @@ public class Player extends Circle {
         return velocityY;
     }
 
-    public double getRadius(){return radius;};
+    public double getRadius(){
+        return radius;
+    }
 
+    public Room getCurrRoom() {
+        return currRoom;
+    }
 
+    public void setCurrRoom(Room room) {
+        currRoom = room;
+    }
+
+    public void scoochX(int pixels){
+        positionX+= pixels;
+    }
+
+    public void scoochY(int pixels){
+        positionY+= pixels;
+    }
 
     private void getRequest() {
         url = "http://coms-309-020.class.las.iastate.edu:8080/Players" + totalPlayerIds;
