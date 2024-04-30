@@ -154,11 +154,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
 
+        userClassGlobal = 3;
         //Setting milliseconds as 1500
         if (userClassGlobal == 1) { //ranged
             classTimeToShoot = 1500;
         } else if (userClassGlobal == 2) { //magic
-            classTimeToShoot = 500;
+            classTimeToShoot = 400;
         } else if (userClassGlobal == 3) { //melee
             classTimeToShoot = 250;
         }
@@ -327,7 +328,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 double directionY = player.getDirectionY() * MAX_SPEED;
 
                 //ranged
-                /*if (userClassGlobal == 1) {
+                if (userClassGlobal == 1) {
                     attackList.add(new Attack(getContext(), player, directionX, directionY, groupID));
                     attackCreationTime = System.currentTimeMillis();
                     groupIDToRemove = groupID;
@@ -368,9 +369,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 groupIDToRemove = groupID;
                 groupID++;
                 numberOfAttacksToCheck--;
-                }*/
-
-
+                }
 
 
             }
@@ -395,11 +394,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             Log.d("attacks", attackList.toString());
-            Log.d("enemies", enemyList.toString());
+            //Log.d("enemies", enemyList.toString());
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
-            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            Iterator<NormalEnemy> iteratorEnemy = normalEnemyList.iterator();
             while (iteratorEnemy.hasNext()) {
                 Circle enemy = iteratorEnemy.next();
                 if (Circle.isColliding(enemy, player)) {
@@ -424,9 +423,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         iteratorEnemy.remove();
                         killCounter++;
                         break;
-                    } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > 1000)) {
+                    } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
                         iteratorAttack.remove();
-                        attackUpdateCounter = 0;
                     }
                 }
 
@@ -468,144 +466,144 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 }
             } */
 
-            gameDisplay.update();
+                gameDisplay.update();
+            }
         }
     }
 
-    public void pause() {
-        gameLoop.stopLoop();
-    }
+        public void pause () {
+            gameLoop.stopLoop();
+        }
 
 
-
-
-    private void generateRoomsRequest() {
-        JsonArrayRequest request = new JsonArrayRequest(
-                Request.Method.GET,
-                "http://coms-309-020.class.las.iastate.edu:8080/floor/generate",
-                null, //GET request has no request body
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray response) {
-                        Log.d("JSONArray response", response.toString());
-                        try {
-                            //j will store the index of the Game.ArrayList<Room> so that there are no nulls
-                            //(j will only increment if it is not null, while i will always increment through the response array)
-                            int j = 0;
-                            // Parse each JSON object in the array
-                            for (int i = 0; i < response.length(); i++) {
-                                        //Log.d("FOR LOOP", response.getJSONObject(i).toString());
-                                if(response.getJSONObject(i) != null) {
-                                    JSONObject jsonObject = response.getJSONObject(i);
+        private void generateRoomsRequest () {
+            JsonArrayRequest request = new JsonArrayRequest(
+                    Request.Method.GET,
+                    "http://coms-309-020.class.las.iastate.edu:8080/floor/generate",
+                    null, //GET request has no request body
+                    new Response.Listener<JSONArray>() {
+                        @Override
+                        public void onResponse(JSONArray response) {
+                            Log.d("JSONArray response", response.toString());
+                            try {
+                                //j will store the index of the Game.ArrayList<Room> so that there are no nulls
+                                //(j will only increment if it is not null, while i will always increment through the response array)
+                                int j = 0;
+                                // Parse each JSON object in the array
+                                for (int i = 0; i < response.length(); i++) {
+                                    //Log.d("FOR LOOP", response.getJSONObject(i).toString());
+                                    if (response.getJSONObject(i) != null) {
+                                        JSONObject jsonObject = response.getJSONObject(i);
                                         //Log.d("INNER IF", jsonObject.toString());
-                                    /*Extract values from JSON and create Room object*/
-                                    int id = jsonObject.getInt("id");
-                                    int x = jsonObject.getInt("x");
-                                    int y = jsonObject.getInt("y");
-                                    int xLen = jsonObject.getInt("xLen");
-                                    int yLen = jsonObject.getInt("yLen");
-                                    int hallCount = jsonObject.getInt("hallCount");
-                                    boolean isRoom = jsonObject.getBoolean("room");
-                                    Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context);
-                                    rooms.add(room);
-                                    Log.d("parsed in x value data", String.valueOf((int)rooms.get(j).getPositionX()));
-                                    j++;
+                                        /*Extract values from JSON and create Room object*/
+                                        int id = jsonObject.getInt("id");
+                                        int x = jsonObject.getInt("x");
+                                        int y = jsonObject.getInt("y");
+                                        int xLen = jsonObject.getInt("xLen");
+                                        int yLen = jsonObject.getInt("yLen");
+                                        int hallCount = jsonObject.getInt("hallCount");
+                                        boolean isRoom = jsonObject.getBoolean("room");
+                                        Room room = new Room(x, y, xLen, yLen, j, isRoom, hallCount, context);
+                                        rooms.add(room);
+                                        Log.d("parsed in x value data", String.valueOf((int) rooms.get(j).getPositionX()));
+                                        j++;
+                                    }
                                 }
+                            } catch (JSONException e) {
+                                e.printStackTrace();
                             }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Log.e("Generate Rooms onError", error.toString());
                         }
                     }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("Generate Rooms onError", error.toString());
-                    }
+            ) {
+                @Override
+                public Map<String, String> getHeaders() throws AuthFailureError {
+                    HashMap<String, String> headers = new HashMap<String, String>();
+                    headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    headers.put("Content-Type", "application/json");
+                    return headers;
                 }
-        ) {
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                headers.put("Content-Type", "application/json");
-                return headers;
-            }
 
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-                params.put("param1", "value1");
-                params.put("param2", "value2");
-                return params;
-            }
-        };
-        VolleySingleton.getInstance(context).addToRequestQueue(request);
-    }
+                @Override
+                protected Map<String, String> getParams() {
+                    Map<String, String> params = new HashMap<String, String>();
+                    params.put("param1", "value1");
+                    params.put("param2", "value2");
+                    return params;
+                }
+            };
+            VolleySingleton.getInstance(context).addToRequestQueue(request);
+        }
 
 
-    private void exitGameGetRequest() {
-        Log.d("USERID", String.valueOf(User.id));
-        Log.d("GLOBALPLAYERID", String.valueOf(globalPlayerId));
-        StringRequest request = new StringRequest(
-                Request.Method.GET,
-                statsUrl + globalPlayerId,
-                new Response.Listener<String>() {
-                    @Override
-                    public void onResponse(String response) {
-                        JSONObject JObject;
-                        //firstKillsText.setText(response);
-                        try {
-                            JObject = new JSONObject(response);
+        private void exitGameGetRequest() {
+            Log.d("USERID", String.valueOf(User.id));
+            Log.d("GLOBALPLAYERID", String.valueOf(globalPlayerId));
+            StringRequest request = new StringRequest(
+                    Request.Method.GET,
+                    statsUrl + globalPlayerId,
+                    new Response.Listener<String>() {
+                        @Override
+                        public void onResponse(String response) {
+                            JSONObject JObject;
+                            //firstKillsText.setText(response);
+                            try {
+                                JObject = new JSONObject(response);
 
-                            gameUserId = JObject.getInt("id");
-                            userFloor = JObject.getInt("floor");
-                            userHealth = JObject.getDouble("health");
-                            userItems = JObject.getInt("items");
-                            userKills = JObject.getInt("kills");
-                            userLevel = JObject.getInt("level");
-                            userTimeLeft = JObject.getDouble("timeLeft");
-                            userxp = JObject.getDouble("xp");
+                                gameUserId = JObject.getInt("id");
+                                userFloor = JObject.getInt("floor");
+                                userHealth = JObject.getDouble("health");
+                                userItems = JObject.getInt("items");
+                                userKills = JObject.getInt("kills");
+                                userLevel = JObject.getInt("level");
+                                userTimeLeft = JObject.getDouble("timeLeft");
+                                userxp = JObject.getDouble("xp");
 
-                            Log.d("GETRESPONSE", response);
+                                Log.d("GETRESPONSE", response);
 
-                            exitGamePutRequest();
-                            Log.d("USERID", String.valueOf(User.id));
-                            Log.d("JSONOBJECT", JObject.toString());
-                            //Log.d("USERID", String.valueOf(User.id));
-                        } catch (JSONException e) {
-                            throw new RuntimeException(e);
+                                exitGamePutRequest();
+                                Log.d("USERID", String.valueOf(User.id));
+                                Log.d("JSONOBJECT", JObject.toString());
+                                //Log.d("USERID", String.valueOf(User.id));
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
+
                         }
-
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Log.d("VolleyDelete", error.toString());
+                        }
                     }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.d("VolleyDelete", error.toString());
-                    }
+            ) {
+                @Override
+                public Map<String, String> getHeaders() throws AuthFailureError {
+                    HashMap<String, String> headers = new HashMap<String, String>();
+                    //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
+                    //                headers.put("Content-Type", "application/json");
+                    return headers;
                 }
-        ){
-            @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<String, String>();
-                //                headers.put("Authorization", "Bearer YOUR_ACCESS_TOKEN");
-                //                headers.put("Content-Type", "application/json");
-                return headers;
-            }
 
-            @Override
-            protected Map<String, String> getParams() {
-                Map<String, String> params = new HashMap<String, String>();
-                //                params.put("param1", "value1");
-                //                params.put("param2", "value2");
-                return params;
-            }
-        };
+                @Override
+                protected Map<String, String> getParams() {
+                    Map<String, String> params = new HashMap<String, String>();
+                    //                params.put("param1", "value1");
+                    //                params.put("param2", "value2");
+                    return params;
+                }
+            };
 
-        // Adding request to request queue
-        VolleySingleton.getInstance(context).addToRequestQueue(request);
-    }
+            // Adding request to request queue
+            VolleySingleton.getInstance(context).addToRequestQueue(request);
+        }
+
     private void exitGamePutRequest() {
 
         //firstKillsText.setText(response);
