@@ -354,7 +354,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 player.update();
             }else{
                 player.scooch();
-
             }
 
             for (Ally ally : allyArrayList) {
@@ -437,7 +436,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             }
             for (Enemy enemy : enemyList) {
-                enemy.update();
+                if(enemy.inBounds(rooms)){
+                    enemy.update();
+                }else{
+                    enemy.scooch();
+                }
+                // enemy.update();
             }
 
             /*for (NormalEnemy enemy : normalEnemyList) {
