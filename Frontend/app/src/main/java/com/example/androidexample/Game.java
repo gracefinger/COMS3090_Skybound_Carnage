@@ -301,7 +301,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         for (BigEnemy enemy : bigEnemyList) {
             enemy.draw(canvas, gameDisplay);
-        }*/
+        }
 
         for (Enemy enemy : enemyList) {
             enemy.draw(canvas, gameDisplay);
@@ -497,7 +497,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
             gameDisplay.update();
         }
-    }
 
         public void pause () {
             gameLoop.stopLoop();
@@ -679,31 +678,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
 
-    public void generateEnemiesForRoom(Room room, int numEnemies, List<Enemy> enemyList) {
-        for (int i = 0; i < numEnemies; i++) {
-            if (room.isStart()) {
-                continue;
-            }
-            // Generate a random position for the enemy within the room.
-            // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
-            double enemyX = room.getX() + Math.random() * room.getxLen();
-            double enemyY = room.getY() + Math.random() * room.getyLen();
-
-            int enemyType = random.nextInt(3);
-
-            switch (enemyType) {
-                case 0:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.orange), 50));
-                    break;
-                case 1:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.green), 30));
-                    break;
-                case 2:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.yellow), 20));
-                    break;
-            }
-        }
-    }
 
 }
 
