@@ -27,7 +27,7 @@ public class HealthBar {
         borderPaint.setColor(borderColor);
 
         this.healthPaint = new Paint();
-        int healthColor = ContextCompat.getColor(context, R.color.yellow);
+        int healthColor = ContextCompat.getColor(context, R.color.red);
         healthPaint.setColor(healthColor);
     }
 
