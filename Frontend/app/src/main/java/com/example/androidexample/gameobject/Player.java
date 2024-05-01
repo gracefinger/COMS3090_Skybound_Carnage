@@ -27,13 +27,17 @@ import java.util.Map;
 
 //Main player, extends Circle, which extends GameObject
 public class Player extends Circle {
-    public static final int MAX_HEALTH_POINTS = 20;
+    public int MAX_HEALTH_POINTS = 100;
     private static final double SPEED_PIXELS_PER_SECOND = 40.0;
     //WILL HAVE TO ACCOUNT FOR PLAYER MOVEMENT SPEED VARIABLE
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
     private final Joystick joystick;
     private HealthBar healthBar;
     private int healthPoints;
+    private double exp = 0;
+    private int level = 1;
+    private double damage = 1;
+    private int floor = 1;
     private String url;
     private String velocityString = "";
     private int userClass = 0;
@@ -43,6 +47,8 @@ public class Player extends Circle {
     public static String[] playerIdArray = new String[3];
     public static int totalPlayerIds = 1;
 
+    int i = 0;
+
     private String userColor;
     public Player(double positionX, double positionY, double radius, Context context, Joystick joystick, int pColor, int userClass){
         super(positionX, positionY, context, ContextCompat.getColor(context, pColor), radius);
@@ -50,6 +56,7 @@ public class Player extends Circle {
         this.healthBar = new HealthBar(this, context);
         this.healthPoints = MAX_HEALTH_POINTS;
         this.userClass = userClassGlobal;
+        this.damage = 100 + Math.pow(2,1);
         //this.userColor = userColor;
     }
 
@@ -67,6 +74,21 @@ public class Player extends Circle {
         positionX += velocityX;
         positionY += velocityY;
 
+        //Update level
+        if(exp >= (100 + Math.pow(3,level))){
+            exp =- (100 + Math.pow(3,level));
+            level++;
+            MAX_HEALTH_POINTS += 15;
+        }
+
+        //Regen Health
+        if(i == 30 && healthPoints < MAX_HEALTH_POINTS){
+            healthPoints++;
+            i = 0;
+        }else{i++;}
+
+        //Update damage
+        damage = 100 + Math.pow(2,level);
 
         //Update direction
         if (velocityX != 0 || velocityY != 0){
@@ -164,5 +186,45 @@ public class Player extends Circle {
 
         // Adding request to request queue
        // VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(stringRequest);
+    }
+
+    public double getExp() {
+        return exp;
+    }
+
+    public void setExp(double exp) {
+        this.exp = exp;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public int getFloor() {
+        return floor;
+    }
+
+    public void setFloor(int floor) {
+        this.floor = floor;
+    }
+
+    public double getDamage() {
+        return damage;
+    }
+
+    public void setDamage(double damage) {
+        this.damage = damage;
+    }
+
+    public int getUserClass() {
+        return userClass;
+    }
+
+    public void setUserClass(int userClass) {
+        this.userClass = userClass;
     }
 }

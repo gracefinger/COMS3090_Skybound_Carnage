@@ -76,7 +76,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Performance performance;
     private boolean gameIsPaused = false;
     private GameLoop gameLoop;
-    //private List<Enemy> enemyList = new ArrayList<Enemy>();
+    private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<NormalEnemy> normalEnemyList = new ArrayList<NormalEnemy>();
     private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
     private List<SmallEnemy> smallEnemyList = new ArrayList<SmallEnemy>();
@@ -288,15 +288,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             exitButton.draw(canvas);
         }
 
-        for (NormalEnemy enemy : normalEnemyList) {
-            enemy.draw(canvas, gameDisplay);
-        }
-
-        for (SmallEnemy enemy : smallEnemyList) {
-            enemy.draw(canvas, gameDisplay);
-        }
-
-        for (BigEnemy enemy : bigEnemyList) {
+        for (Enemy enemy : enemyList) {
             enemy.draw(canvas, gameDisplay);
         }
 
@@ -347,25 +339,20 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 ally.update();
             }
 
-            while ((normalEnemyList.size() + smallEnemyList.size() + bigEnemyList.size()) < 10) {
+            while (enemyList.size() < 10) {
                 int enemyType = random.nextInt(3);
                 switch (enemyType) {
                     case 0:
-                        normalEnemyList.add(new NormalEnemy(getContext(), player));
+                        enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 30, R.color.orange, 100, 3));
                         break;
                     case 1:
-                        smallEnemyList.add(new SmallEnemy(getContext(), player));
+                        enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 20, R.color.yellow, 60, 5));
                         break;
                     case 2:
-                        bigEnemyList.add(new BigEnemy(getContext(), player));
+                        enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 50, R.color.green, 160, 10));
                         break;
                 }
             }
-            /*if (Enemy.readyToSpawn()) {
-                normalEnemyList.add(new NormalEnemy(getContext(), player));
-                bigEnemyList.add(new BigEnemy(getContext(), player));
-                smallEnemyList.add(new SmallEnemy(getContext(), player));
-            }*/
 
             while (numberOfAttacksToCheck > 0) {
                 double directionX = player.getDirectionX() * MAX_SPEED;
@@ -417,21 +404,21 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
             }
-            /* for (Enemy enemy : enemyList) {
-                enemy.update();
-            } */
-
-            for (NormalEnemy enemy : normalEnemyList) {
+             for (Enemy enemy : enemyList) {
                 enemy.update();
             }
 
-            for (BigEnemy enemy : bigEnemyList) {
-                enemy.update();
-            }
-
-            for (SmallEnemy enemy : smallEnemyList) {
-                enemy.update();
-            }
+//            for (NormalEnemy enemy : normalEnemyList) {
+//                enemy.update();
+//            }
+//
+//            for (BigEnemy enemy : bigEnemyList) {
+//                enemy.update();
+//            }
+//
+//            for (SmallEnemy enemy : smallEnemyList) {
+//                enemy.update();
+//            }
 
             for (Attack attack : attackList) {
                 attack.update();
@@ -442,12 +429,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
-                Iterator<NormalEnemy> iteratorNormalEnemy = normalEnemyList.iterator();
-                while (iteratorNormalEnemy.hasNext()) {
-                    Circle normalEnemy = iteratorNormalEnemy.next();
-                    if (Circle.isColliding(normalEnemy, player)) {
-                        iteratorNormalEnemy.remove();
-                        player.setHealthPoints(player.getHealthPoints() - 1);
+                Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+                while (iteratorEnemy.hasNext()) {
+                    Enemy enemy = iteratorEnemy.next();
+                    if (Circle.isColliding(enemy, player)) {
+                        iteratorEnemy.remove();
+                        player.setHealthPoints(player.getHealthPoints() - enemy.getDamage());
                         continue;
                     }
 
@@ -455,92 +442,22 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         attackList.clear();
                     }
 
-                    Iterator<Attack> iteratorNormalAttack = attackList.iterator();
-                    while (iteratorNormalAttack.hasNext()) {
-                        Attack attack = iteratorNormalAttack.next();
+                    Iterator<Attack> iteratorAttack = attackList.iterator();
+                    while (iteratorAttack.hasNext()) {
+                        Attack attack = iteratorAttack.next();
                         long currentTime = System.currentTimeMillis();
                         long timeSinceAttackCreation = currentTime - attackCreationTime;
 
                         // remove
-                        if (Circle.isColliding(attack, normalEnemy)) {
-                            iteratorNormalAttack.remove();
-                            iteratorNormalEnemy.remove();
-                            killCounter++;
-                            break;
-                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                            iteratorNormalAttack.remove();
-                        }
-                    }
-
-
-
-
-
-
-                Iterator<SmallEnemy> iteratorSmallEnemy = smallEnemyList.iterator();
-                while (iteratorSmallEnemy.hasNext()) {
-                    Circle smallEnemy = iteratorSmallEnemy.next();
-                    if (Circle.isColliding(smallEnemy, player)) {
-                        iteratorSmallEnemy.remove();
-                        player.setHealthPoints(player.getHealthPoints() - 1);
-                        continue;
-                    }
-
-                    if (attackList.size() > 12) {
-                        attackList.clear();
-                    }
-
-                    Iterator<Attack> iteratorSmallAttack = attackList.iterator();
-                    while (iteratorSmallAttack.hasNext()) {
-                        Attack attack = iteratorSmallAttack.next();
-                        long currentTime = System.currentTimeMillis();
-                        long timeSinceAttackCreation = currentTime - attackCreationTime;
-
-                        // remove
-                        if (Circle.isColliding(attack, smallEnemy)) {
-                            iteratorSmallAttack.remove();
-                            iteratorSmallEnemy.remove();
-                            killCounter++;
-                            break;
-                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                            iteratorSmallAttack.remove();
-                        }
-                    }
-                }
-
-
-
-
-
-
-                    Iterator<BigEnemy> iteratorBigEnemy = bigEnemyList.iterator();
-                    while (iteratorBigEnemy.hasNext()) {
-                        Circle BigEnemy = iteratorBigEnemy.next();
-                        if (Circle.isColliding(BigEnemy, player)) {
-                            iteratorBigEnemy.remove();
-                            player.setHealthPoints(player.getHealthPoints() - 1);
-                            continue;
-                        }
-
-                        if (attackList.size() > 12) {
-                            attackList.clear();
-                        }
-
-                        Iterator<Attack> iteratorBigAttack = attackList.iterator();
-                        while (iteratorBigAttack.hasNext()) {
-                            Attack attack = iteratorBigAttack.next();
-                            long currentTime = System.currentTimeMillis();
-                            long timeSinceAttackCreation = currentTime - attackCreationTime;
-
-                            // remove
-                            if (Circle.isColliding(attack, BigEnemy)) {
-                                iteratorBigAttack.remove();
-                                iteratorBigEnemy.remove();
-                                killCounter++;
-                                break;
-                            } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                                iteratorBigAttack.remove();
+                        if (Circle.isColliding(attack,enemy)) {
+                            iteratorAttack.remove();
+                            enemy.damage((float)player.getDamage());
+                            if(!enemy.getAlive()){
+                                iteratorEnemy.remove();
                             }
+                            break;
+                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
+                            iteratorAttack.remove();
                         }
                     }
 
