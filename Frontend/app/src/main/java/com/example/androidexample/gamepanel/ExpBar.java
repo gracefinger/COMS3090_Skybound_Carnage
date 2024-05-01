@@ -43,17 +43,17 @@ public class ExpBar {
         borderRight = (float) width /2;
         borderBottom =  distanceToPlayer;
         borderTop = borderBottom - height;
-        canvas.drawRect((float) gameDisplay.gameToDisplayCoordinatesX(borderLeft), (float) gameDisplay.gameToDisplayCoordinatesY(borderTop), (float) gameDisplay.gameToDisplayCoordinatesX(borderRight), (float) gameDisplay.gameToDisplayCoordinatesY(borderBottom), borderPaint);
+        canvas.drawRect((float) 30, (float) 30, (float) 230, (float) 70, borderPaint);
 
         // Draw exp
         float expLeft, expTop, expRight, expBottom, expWidth, expHeight;
         expWidth = width - 2*margin;
         expHeight = height - 2*margin;
         expLeft = borderLeft + margin;
-        expRight = expLeft +expWidth*expPointPercentage;
+        expRight = 32 + 228*expPointPercentage;
         expBottom = borderBottom - margin;
         expTop = expBottom - expHeight;
-        canvas.drawRect((float) gameDisplay.gameToDisplayCoordinatesX(expLeft), (float) gameDisplay.gameToDisplayCoordinatesY(expTop), (float) gameDisplay.gameToDisplayCoordinatesX(expRight), (float) gameDisplay.gameToDisplayCoordinatesY(expBottom), expPaint);
+        canvas.drawRect(32, 32, expRight, 70, expPaint);
 
     }
 }

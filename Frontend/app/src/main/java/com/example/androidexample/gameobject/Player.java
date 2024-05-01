@@ -16,6 +16,7 @@ import com.example.androidexample.GameDisplay;
 import com.example.androidexample.GameLoop;
 import com.example.androidexample.Utils;
 import com.example.androidexample.WebSocketManager;
+import com.example.androidexample.gamepanel.ExpBar;
 import com.example.androidexample.gamepanel.HealthBar;
 import com.example.androidexample.gamepanel.Joystick;
 
@@ -33,6 +34,7 @@ public class Player extends Circle {
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
     private final Joystick joystick;
     private HealthBar healthBar;
+    private ExpBar expBar;
     private int healthPoints;
     private double exp = 0;
     private int level = 1;
@@ -54,6 +56,7 @@ public class Player extends Circle {
         super(positionX, positionY, context, ContextCompat.getColor(context, pColor), radius);
         this.joystick = joystick;
         this.healthBar = new HealthBar(this, context);
+        this.expBar = new ExpBar(this, context);
         this.healthPoints = MAX_HEALTH_POINTS;
         this.userClass = userClassGlobal;
         this.damage = 100 + Math.pow(2,1);
@@ -74,6 +77,7 @@ public class Player extends Circle {
         positionX += velocityX;
         positionY += velocityY;
 
+        //Update level
         //Update level
         if(exp >= (100 + Math.pow(3,level))){
             exp =- (100 + Math.pow(3,level));
@@ -102,6 +106,7 @@ public class Player extends Circle {
     public void draw(Canvas canvas, GameDisplay gameDisplay){
         super.draw(canvas, gameDisplay);
         healthBar.draw(canvas, gameDisplay);
+        expBar.draw(canvas, gameDisplay);
     }
 
     public int getHealthPoints() {
