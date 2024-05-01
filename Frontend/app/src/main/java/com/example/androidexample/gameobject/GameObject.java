@@ -2,7 +2,6 @@ package com.example.androidexample.gameobject;
 
 import android.graphics.Canvas;
 
-import com.example.androidexample.Game;
 import com.example.androidexample.GameDisplay;
 
 //GameObject is an abstract class which is the foundation of objects in the game.
@@ -20,7 +19,7 @@ public abstract class GameObject {
         this.positionY = positionY;
     }
 
-    protected static double getDistanceBetweenObjects(GameObject obj1, GameObject obj2) {
+    public static double getDistanceBetweenObjects(GameObject obj1, GameObject obj2) {
         return Math.sqrt(
                 Math.pow(obj2.getPositionX() - obj1.getPositionX(), 2) +
                         Math.pow(obj2.getPositionY() - obj1.getPositionY(), 2)
@@ -44,11 +43,11 @@ public abstract class GameObject {
         return positionY;
     }
 
-    protected double getDirectionX() {
+    public double getDirectionX() {
         return directionX;
     }
 
-    protected double getDirectionY() {
+    public double getDirectionY() {
         return directionY;
     }
 
