@@ -1,0 +1,401 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > RoomController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">onetomany.Rooms</a>
+</div>
+
+<h1>Coverage Summary for Class: RoomController (onetomany.Rooms)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">RoomController</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/139)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package onetomany.Rooms;
+&nbsp;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Random;
+&nbsp;
+&nbsp;@RestController
+<b class="nc">&nbsp;public class RoomController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    RoomRepository RoomRepository;
+&nbsp;
+&nbsp;    @GetMapping(path = &quot;/floor/generate&quot;)
+&nbsp;    ArrayList&lt;Room&gt; floorGen() {
+<b class="nc">&nbsp;        Random rand = new Random();</b>
+&nbsp;
+&nbsp;        // Set amount of rooms on this floor between 7 and 15
+<b class="nc">&nbsp;        Room[] floor = new Room[7 + rand.nextInt(8)];</b>
+&nbsp;
+&nbsp;        //Room 0 should always be in the same to hold the exit
+<b class="nc">&nbsp;        floor[0] = new Room(-2, -2, 4, 4, true, 0);</b>
+&nbsp;
+<b class="nc">&nbsp;        for(int i = 1; i &lt;= floor.length - 1; i++){</b>
+<b class="nc">&nbsp;            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0);</b>
+<b class="nc">&nbsp;            for(int j = i - 1; j &gt;= 0; j--){</b>
+&nbsp;                // Coordinate stats of new room
+<b class="nc">&nbsp;                int xStart1 = floor[i].getX();</b>
+<b class="nc">&nbsp;                int xEnd1 = floor[i].getX() + floor[i].getxLen();</b>
+<b class="nc">&nbsp;                int yStart1 = floor[i].getY();</b>
+<b class="nc">&nbsp;                int yEnd1 = floor[i].getY() + floor[i].getyLen();</b>
+&nbsp;
+&nbsp;                // Coordinate stats of existing room
+<b class="nc">&nbsp;                int xStart2 = floor[j].getX();</b>
+<b class="nc">&nbsp;                int xEnd2 = floor[j].getX() + floor[j].getxLen();</b>
+<b class="nc">&nbsp;                int yStart2 = floor[j].getY();</b>
+<b class="nc">&nbsp;                int yEnd2 = floor[j].getY() + floor[j].getyLen();</b>
+&nbsp;
+&nbsp;                // Checking for overlap using the start and endpoints of each line that makes up the edges of rooms
+<b class="nc">&nbsp;                if(((xStart1 &lt;= xStart2 &amp;&amp; xStart2 &lt;= xEnd1) || (xStart1 &lt;= xEnd2 &amp;&amp; xEnd2 &lt;= xEnd1)) &amp;&amp; ((yStart1 &lt;= yStart2 &amp;&amp; yStart2 &lt;= yEnd1) || (yStart1 &lt;= yEnd2 &amp;&amp; yEnd2 &lt;= yEnd1))){</b>
+<b class="nc">&nbsp;                    floor[i] = null;</b>
+<b class="nc">&nbsp;                    i--;</b>
+<b class="nc">&nbsp;                    break;</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        //Rooms are generated, time to make the hallways
+<b class="nc">&nbsp;        ArrayList&lt;Room&gt; floorHalls = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;        //&quot;Simple&quot; hallways (Straight Lines)
+&nbsp;        //Go through the floors and check for x and y variable neighbors
+<b class="nc">&nbsp;        for(int i = 0; i &lt;= floor.length - 1; i++){</b>
+<b class="nc">&nbsp;            for(int j = 0; j &lt;= floor.length - 1; j++){</b>
+&nbsp;                //Ensure a room isn&#39;t looking at itself
+<b class="nc">&nbsp;                if(i == j){break;}</b>
+&nbsp;
+&nbsp;                //coordinate stats of room 1
+<b class="nc">&nbsp;                int xStart1 = floor[i].getX();</b>
+<b class="nc">&nbsp;                int xEnd1 = floor[i].getX() + floor[i].getxLen();</b>
+<b class="nc">&nbsp;                int yStart1 = floor[i].getY();</b>
+<b class="nc">&nbsp;                int yEnd1 = floor[i].getY() + floor[i].getyLen();</b>
+&nbsp;
+&nbsp;                //coordinate stats of room 2
+<b class="nc">&nbsp;                int xStart2 = floor[j].getX();</b>
+<b class="nc">&nbsp;                int xEnd2 = floor[j].getX() + floor[j].getxLen();</b>
+<b class="nc">&nbsp;                int yStart2 = floor[j].getY();</b>
+<b class="nc">&nbsp;                int yEnd2 = floor[j].getY() + floor[j].getyLen();</b>
+&nbsp;
+&nbsp;                //Check for overlapping X
+<b class="nc">&nbsp;                if((xStart1 &lt;= xStart2 &amp;&amp; xStart2 &lt;= xEnd1) || (xStart1 &lt;= xEnd2 &amp;&amp; xEnd2 &lt;= xEnd1)) {</b>
+&nbsp;                    Room start;
+&nbsp;                    Room stop;
+&nbsp;
+<b class="nc">&nbsp;                    int hallX = Math.max(xStart1, xStart2) + 1;</b>
+<b class="nc">&nbsp;                    int hallXLen = Math.min(xEnd1, xEnd2) - 1 - hallX;</b>
+&nbsp;
+&nbsp;
+&nbsp;                    //Start with the smaller of the two rooms on the X axis
+<b class="nc">&nbsp;                    if((xEnd1 - xStart1) &lt; (xEnd2 - xStart2)){ start = floor[i]; stop = floor[j];}</b>
+<b class="nc">&nbsp;                    else{start = floor[j]; stop = floor[i];}</b>
+&nbsp;
+&nbsp;                    //Prime the X values
+<b class="nc">&nbsp;                    Room hall = new Room( hallX, 0, hallXLen, 0, false, 0);</b>
+&nbsp;
+<b class="nc">&nbsp;                    int y = 0;</b>
+<b class="nc">&nbsp;                    int yLen = 0;</b>
+<b class="nc">&nbsp;                    if(start.getY() &lt; stop.getY()){</b>
+<b class="nc">&nbsp;                        y = start.getY() + start.getyLen();</b>
+<b class="nc">&nbsp;                        yLen = stop.getY() - start.getY() - start.getyLen();</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    if(start.getY() &gt; stop.getY()){</b>
+<b class="nc">&nbsp;                        y = stop.getY() + stop.getyLen();</b>
+<b class="nc">&nbsp;                        yLen = start.getY() - stop.getY() - stop.getyLen();</b>
+&nbsp;                    }
+&nbsp;
+<b class="nc">&nbsp;                    hall.setY(y);</b>
+<b class="nc">&nbsp;                    hall.setyLen(yLen);</b>
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;                    //Stop us from making very slim hallways
+<b class="nc">&nbsp;                    if(hallXLen &gt;= 3) {</b>
+<b class="nc">&nbsp;                        floorHalls.add(hall);</b>
+<b class="nc">&nbsp;                        floor[i].setHallCount(floor[i].getHallCount() + 1);</b>
+<b class="nc">&nbsp;                        floor[j].setHallCount(floor[j].getHallCount() + 1);</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;
+&nbsp;                //Check for overlapping Y
+<b class="nc">&nbsp;                if((yStart1 &lt;= yStart2 &amp;&amp; yStart2 &lt;= yEnd1) || (yStart1 &lt;= yEnd2 &amp;&amp; yEnd2 &lt;= yEnd1)) {</b>
+&nbsp;                    Room start;
+&nbsp;                    Room stop;
+&nbsp;
+<b class="nc">&nbsp;                    int hallY = Math.max(yStart1, yStart2) + 1;</b>
+<b class="nc">&nbsp;                    int hallYLen = Math.min(yEnd1, yEnd2) - 1 - hallY;</b>
+&nbsp;
+&nbsp;
+&nbsp;                    //Start with the smaller of the two rooms on the Y axis
+<b class="nc">&nbsp;                    if((yEnd1 - yStart1) &lt; (yEnd2 - yStart2)){ start = floor[i]; stop = floor[j];}</b>
+<b class="nc">&nbsp;                    else{start = floor[j]; stop = floor[i];}</b>
+&nbsp;
+&nbsp;                    //Prime the Y values
+<b class="nc">&nbsp;                    Room hall = new Room( 0, hallY, 0, hallYLen, false, 0);</b>
+&nbsp;
+<b class="nc">&nbsp;                    int x = 0;</b>
+<b class="nc">&nbsp;                    int xLen = 0;</b>
+<b class="nc">&nbsp;                    if(start.getX() &lt; stop.getX()){</b>
+<b class="nc">&nbsp;                        x = start.getX() + start.getxLen();</b>
+<b class="nc">&nbsp;                        xLen = stop.getX() - start.getX() - start.getxLen();</b>
+&nbsp;                    }
+<b class="nc">&nbsp;                    if(start.getX() &gt; stop.getX()){</b>
+<b class="nc">&nbsp;                        x = stop.getX() + stop.getxLen();</b>
+<b class="nc">&nbsp;                        xLen = start.getX() - stop.getX() - stop.getxLen();</b>
+&nbsp;                    }
+&nbsp;
+<b class="nc">&nbsp;                    hall.setX(x);</b>
+<b class="nc">&nbsp;                    hall.setxLen(xLen);</b>
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;                    //Stop us from making very slim hallways
+<b class="nc">&nbsp;                    if(hallYLen &gt;= 3) {</b>
+<b class="nc">&nbsp;                        floorHalls.add(hall);</b>
+<b class="nc">&nbsp;                        floor[i].setHallCount(floor[i].getHallCount() + 1);</b>
+<b class="nc">&nbsp;                        floor[j].setHallCount(floor[j].getHallCount() + 1);</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;            }
+&nbsp;
+&nbsp;
+&nbsp;        }
+&nbsp;
+&nbsp;        // &quot;Complex&quot; Hallways
+&nbsp;        // Rooms that don&#39;t overlap on the x-axis or y-axis with another room still need a corridor,
+&nbsp;        // This is done by finding one of the nearest rooms and then drawing 2 hallways one on each axis
+&nbsp;        // to overlap with each other effectively forming one hallway that turns at a 90-degree angle
+<b class="nc">&nbsp;        for(int i = 0; i &lt;= floor.length - 1; i++){</b>
+<b class="nc">&nbsp;            double shortestDist = 500;</b>
+<b class="nc">&nbsp;            Room HallEnd = floor[0];</b>
+<b class="nc">&nbsp;            int HallEndId = 0;</b>
+&nbsp;            //Look for rooms with no halls
+<b class="nc">&nbsp;            if(floor[i].getHallCount() == 0){</b>
+<b class="nc">&nbsp;                for(int j = 0; j &lt;= floor.length - 1; j++){</b>
+&nbsp;                    //Make sure the room doesn&#39;t look at itself
+<b class="nc">&nbsp;                    if(i == j){break;}</b>
+&nbsp;                    //Find the center point of our disconnected room
+<b class="nc">&nbsp;                    double Center1X = (floor[i].getX() + floor[i].getxLen()) - (floor[i].getxLen() / 2.0);</b>
+<b class="nc">&nbsp;                    double Center1Y = (floor[i].getY() + floor[i].getyLen()) - (floor[i].getyLen() / 2.0);</b>
+&nbsp;
+&nbsp;                    //Find the center point of our j room
+<b class="nc">&nbsp;                    double Center2X = (floor[j].getX() + floor[j].getxLen()) - (floor[j].getxLen() / 2.0);</b>
+<b class="nc">&nbsp;                    double Center2Y = (floor[j].getY() + floor[j].getyLen()) - (floor[j].getyLen() / 2.0);</b>
+&nbsp;
+&nbsp;                    //Using Pythagorean&#39;s Theorem we can find the distance between our room centers
+<b class="nc">&nbsp;                    double distBetween = Math.sqrt((Math.pow(Math.abs(Center1X - Center2X) ,2)) + Math.pow(Math.abs(Center1Y - Center2Y) ,2));</b>
+<b class="nc">&nbsp;                    if(distBetween &lt; shortestDist) {</b>
+<b class="nc">&nbsp;                        HallEnd = floor[j];</b>
+<b class="nc">&nbsp;                        HallEndId = j;</b>
+<b class="nc">&nbsp;                        shortestDist = distBetween;</b>
+&nbsp;                    }
+&nbsp;                }
+&nbsp;
+&nbsp;                //We now break hallway creation into four sections, each one accounting
+&nbsp;                //for a different quadrant using our first room as a relative zero
+&nbsp;                //Priming Variables
+&nbsp;                int HallXx, HallXxLen, HallXy, HallXyLen;
+&nbsp;                int HallYx, HallYxLen, HallYy, HallYyLen;
+<b class="nc">&nbsp;                Room HallX = null, HallY = null;</b>
+&nbsp;
+&nbsp;                //Quadrant 1 where the second room is +x and +y from initial room
+<b class="nc">&nbsp;                if(floor[i].getX() &lt; HallEnd.getX() &amp;&amp; floor[i].getY() &lt; HallEnd.getY()){</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the x-axis
+<b class="nc">&nbsp;                    HallXx = floor[i].getX() + floor[i].getxLen();</b>
+<b class="nc">&nbsp;                    HallXxLen = (HallEnd.getX() + HallEnd.getxLen() - 1) - HallXx;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallXy = floor[i].getY() + 1;</b>
+<b class="nc">&nbsp;                    HallXyLen = floor[i].getyLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the y-axis
+<b class="nc">&nbsp;                    HallYx = HallEnd.getX() + 1;</b>
+<b class="nc">&nbsp;                    HallYxLen = HallEnd.getxLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallYy = floor[i].getY() + 1;</b>
+<b class="nc">&nbsp;                    HallYyLen = HallEnd.getY() - HallYy;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                //Quadrant 2 where the second room is -x and +y from initial room
+<b class="nc">&nbsp;                if(floor[i].getX() &gt; HallEnd.getX() &amp;&amp; floor[i].getY() &lt; HallEnd.getY()){</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the x-axis
+<b class="nc">&nbsp;                    HallXx = HallEnd.getX() + 1;</b>
+<b class="nc">&nbsp;                    HallXxLen = floor[i].getX() - HallXx;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallXy = floor[i].getY() + 1;</b>
+<b class="nc">&nbsp;                    HallXyLen = floor[i].getyLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the y-axis
+<b class="nc">&nbsp;                    HallYx = HallEnd.getX() + 1;</b>
+<b class="nc">&nbsp;                    HallYxLen = HallEnd.getxLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallYy = floor[i].getY() + 1;</b>
+<b class="nc">&nbsp;                    HallYyLen = HallEnd.getY() - HallYy;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                //Quadrant 3 where the second room is -x and -y from initial room
+<b class="nc">&nbsp;                if(floor[i].getX() &gt; HallEnd.getX() &amp;&amp; floor[i].getY() &gt; HallEnd.getY()){</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the x-axis
+<b class="nc">&nbsp;                    HallXx = HallEnd.getX() + HallEnd.getxLen();</b>
+<b class="nc">&nbsp;                    HallXxLen = floor[i].getX() - HallXx;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallXy = HallEnd.getY() + 1;</b>
+<b class="nc">&nbsp;                    HallXyLen = floor[i].getyLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the y-axis
+<b class="nc">&nbsp;                    HallYx = floor[i].getX() + 1;</b>
+<b class="nc">&nbsp;                    HallYxLen = floor[i].getxLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallYy = HallEnd.getY() + 1;</b>
+<b class="nc">&nbsp;                    HallYyLen = floor[i].getY() - HallYy;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                //Quadrant 4 where the second room is +x and -y from initial room
+<b class="nc">&nbsp;                if(floor[i].getX() &lt; HallEnd.getX() &amp;&amp; floor[i].getY() &gt; HallEnd.getY()){</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the x-axis
+<b class="nc">&nbsp;                    HallXx = floor[i].getX() + 1;</b>
+<b class="nc">&nbsp;                    HallXxLen = HallXx - HallEnd.getX();</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallXy = HallEnd.getY() + 1;</b>
+<b class="nc">&nbsp;                    HallXyLen = floor[i].getyLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallX = new Room(HallXx, HallXxLen, HallXy, HallXyLen, false, 0);</b>
+&nbsp;
+&nbsp;                    //Generate the hall on the y-axis
+<b class="nc">&nbsp;                    HallYx = floor[i].getX() + 1;</b>
+<b class="nc">&nbsp;                    HallYxLen = floor[i].getxLen() - 2;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallYy = HallEnd.getY() + 1;</b>
+<b class="nc">&nbsp;                    HallYyLen = floor[i].getY() - HallYy;</b>
+&nbsp;
+<b class="nc">&nbsp;                    HallY = new Room(HallYx, HallYxLen, HallYy, HallYyLen, false, 0);</b>
+&nbsp;                }
+&nbsp;
+&nbsp;                //Add halls and increment Hall Counts
+<b class="nc">&nbsp;                floorHalls.add(HallX);</b>
+<b class="nc">&nbsp;                floorHalls.add(HallY);</b>
+<b class="nc">&nbsp;                floor[i].setHallCount(floor[i].getHallCount() + 1);</b>
+<b class="nc">&nbsp;                floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        for(int i = 0; i &lt;= floor.length - 1; i++){</b>
+<b class="nc">&nbsp;            floorHalls.add(floor[i]);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return floorHalls;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-26 22:29</div>
+</div>
+</body>
+</html>
