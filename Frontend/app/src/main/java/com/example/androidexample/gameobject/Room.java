@@ -26,7 +26,7 @@ public class Room extends GameObject{
     private boolean isExit;
     private Player player;
 
-    //positionX and positionY represent the left corner coordinates of the room
+    //positionX and positionY represent the top left corner coordinates of the room
     public Room(int positionX, int positionY, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit, Context context, Player player) {
         super(positionX, positionY);
 

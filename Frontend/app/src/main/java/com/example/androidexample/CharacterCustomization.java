@@ -1,15 +1,5 @@
 package com.example.androidexample;
 
-import static com.example.androidexample.User.id;
-import static com.example.androidexample.gameobject.Player.playerIdArray;
-import static com.example.androidexample.gameobject.Player.totalPlayerIds;
-
-import static java.security.AccessController.getContext;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -20,12 +10,13 @@ import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.StringRequest;
 
 import org.json.JSONObject;
 
@@ -146,11 +137,11 @@ public class CharacterCustomization extends AppCompatActivity{
             userColorGlobal = R.color.blue;
         }
 
-        if (classText.equals("melee")) {
+        if (classText.equals("ranged")) {
             userClassGlobal = 1;
-        } else if (classText.equals("ranged")) {
-            userClassGlobal = 2;
         } else if (classText.equals("magic")) {
+            userClassGlobal = 2;
+        } else if (classText.equals("melee")) {
             userClassGlobal = 3;
         }
 
@@ -177,7 +168,7 @@ public class CharacterCustomization extends AppCompatActivity{
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);
             //putBody.put("saveId", 2);
-            putBody.put("shape", 3);
+            putBody.put("shape", userClassGlobal);
             putBody.put("xp", 0);
             putBody.put("active", true);
             Log.d("Volley Array", putBody.toString());
