@@ -347,11 +347,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 ally.update();
             }
 
-//            for (Room room : rooms) {
-//                if (!allEnemiesGenerated && room.getIsRoom()) {
-//                    generateEnemiesForRoom(room, 3, enemyList);
-//                }
-//            }
+            for (Room room : rooms) {
+                if (!allEnemiesGenerated && room.isRoom()) {
+                    generateEnemiesForRoom(room, 3, enemyList);
+                }
+            }
             allEnemiesGenerated = true;
 
             /*while ((enemyList.size()) < 10) {
@@ -713,8 +713,33 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Adding request to request queue
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
+    public void generateEnemiesForRoom(Room room, int numEnemies, List<Enemy> enemyList) {
+        for (int i = 0; i < numEnemies; i++) {
+            if (room.isStart()) {
+                continue;
+            }
+            // Generate a random position for the enemy within the room.
+            // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
+            double enemyX = room.getX() + Math.random() * room.getxLen();
+            double enemyY = room.getY() + Math.random() * room.getyLen();
 
+            int enemyType = random.nextInt(3);
 
+            switch (enemyType) {
+                case 0:
+                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 30, R.color.orange, 100, 3));
+                    break;
+                case 1:
+                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 20, R.color.yellow, 60, 5));
+                    break;
+                case 2:
+                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 50, R.color.green, 160, 10));
+                    break;
+            }
+
+        }
+
+    }
 }
 
 
