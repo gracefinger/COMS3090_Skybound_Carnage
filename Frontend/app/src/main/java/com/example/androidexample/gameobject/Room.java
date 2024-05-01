@@ -41,7 +41,12 @@ public class Room extends GameObject{
         this.player = player;
 
         paint = new Paint();
-        paint.setColor(ContextCompat.getColor(context, R.color.gray));
+        if(isExit){
+            paint.setColor(ContextCompat.getColor(context, R.color.exit_purple));
+        }else {
+            paint.setColor(ContextCompat.getColor(context, R.color.gray));
+        }
+
         left = positionX;
         top = positionY;
         right = positionX + xLen;
@@ -111,7 +116,12 @@ public class Room extends GameObject{
         return bottom;
     }
 
-    public boolean getIsRoom() {
+    public boolean isRoom() {
         return isRoom;
     }
+
+    public boolean isExit(){
+        return isExit;
+    }
 }
+

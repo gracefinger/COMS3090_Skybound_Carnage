@@ -111,7 +111,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private JSONObject JObject = new JSONObject();
 
     private ArrayList<Room> rooms = new ArrayList<Room>();
-
+    private Room exitRoom;
     int offsetRoomX;
     int offsetRoomY;
 
@@ -176,12 +176,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 //        rooms.add(new Room(300, 75, 100, 100, true, 1, false, true, context, player)); // exit
 //        rooms.add(new Room(10, 10, 200, 200, true, 1, true, false, context, player)); //start
 
-        //TEST 2
-        rooms.add(new Room(200, 550, 200, 500, false, 0, false, false, context, player));//hall 1
-        rooms.add(new Room(550, 200, 500, 200, false, 0, false, false, context, player));//hall 2
-        rooms.add(new Room(1050, 100, 400, 400, true, 1, false, true, context, player));//exit
-        rooms.add(new Room(50, 50, 500, 500, true, 2, false, false, context, player));//room
-        rooms.add(new Room(50, 1050, 500, 500, true, 1, true, false, context, player));//start
+        rooms.add(new Room(410, 100, 300, 200, false, 0, false, false, context, player)); //hall
+        rooms.add(new Room(710, 10, 400, 500, true, 1, false, true, context, player)); // exit
+        rooms.add(new Room(10, 10, 400, 400, true, 1, true, false, context, player)); //start
 
         //if room is start, set offsets and set it as player current room
         for(Room room:rooms){
@@ -193,13 +190,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
                 offsetRoomX = 1000 - centerX;
                 offsetRoomY = 500 - centerY;
+            }else if (room.isExit()){
+                exitRoom = room;
             }
         }
-        //offset every room in array to move to center of player
-        for(Room room:rooms){
-            room.setX(offsetRoomX);
-            room.setY(offsetRoomY);
-        }
+
     }
 
     @Override
@@ -427,7 +422,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
             }
-            for(Enemy enemy : enemyList){
+            for (Enemy enemy : enemyList) {
                 enemy.update();
             }
 
@@ -485,6 +480,57 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 }
             }
             gameDisplay.update();
+
+            if (player.getCurrRoom().equals(exitRoom)) {
+                userFloor++;
+                rooms.clear();
+                //generateRoomsRequest();
+
+                //////////DELETE LATER//////////////////////////////////////////////////////////////
+                if (userFloor == 2) {
+                    rooms.add(new Room(200, 550, 200, 500, false, 0, false, false, context, player));//hall 1
+                    rooms.add(new Room(550, 200, 500, 200, false, 0, false, false, context, player));//hall 2
+                    rooms.add(new Room(1050, 100, 400, 400, true, 1, false, true, context, player));//exit
+                    rooms.add(new Room(50, 50, 500, 500, true, 2, false, false, context, player));//room
+                    rooms.add(new Room(50, 1050, 500, 500, true, 1, true, false, context, player));//start
+                    allEnemiesGenerated = false;
+                } else if (userFloor == 3) {
+                    rooms.add(new Room(500, 150, 300, 200, false, 0, false, false, context, player));//hall 1
+                    rooms.add(new Room(150, 500, 200, 300, false, 0, false, false, context, player));//hall 2
+                    rooms.add(new Room(400, 900, 300, 200, false, 0, false, false, context, player));//hall 3
+                    rooms.add(new Room(700, 800, 200, 400, true, 1, false, true, context, player));//exit
+                    rooms.add(new Room(0, 0, 500, 500, true, 2, false, false, context, player));//room 1
+                    rooms.add(new Room(100, 800, 300, 400, true, 2, false, false, context, player));//room 2
+                    rooms.add(new Room(800, 100, 400, 300, true, 1, true, false, context, player));//start
+                    allEnemiesGenerated = false;
+                } else {
+                    rooms.add(new Room(410, 100, 300, 200, false, 0, false, false, context, player)); //hall
+                    rooms.add(new Room(710, 10, 400, 500, true, 1, false, true, context, player)); // exit
+                    rooms.add(new Room(10, 10, 400, 400, true, 1, true, false, context, player)); //start
+                    allEnemiesGenerated = true;
+                }
+
+                //if room is start, set offsets and set it as player current room
+                for (Room room : rooms) {
+                    if (room.isStart()) {
+                        player.setCurrRoom(room);
+
+                        int centerX = room.getX() + (room.getxLen() / 2);
+                        int centerY = room.getY() + (room.getyLen() / 2);
+
+                        offsetRoomX = 1000 - centerX;
+                        offsetRoomY = 500 - centerY;
+                    } else if (room.isExit()) {
+                        exitRoom = room;
+                    }
+                }
+                //offset every room in array to move to center of player
+                for (Room room : rooms) {
+                    room.setX(offsetRoomX);
+                    room.setY(offsetRoomY);
+                }
+
+            }
         }
     }
 
