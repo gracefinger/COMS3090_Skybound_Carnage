@@ -483,8 +483,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         iteratorAttack.remove();
                     }
                 }
-                gameDisplay.update();
             }
+            gameDisplay.update();
         }
     }
 
