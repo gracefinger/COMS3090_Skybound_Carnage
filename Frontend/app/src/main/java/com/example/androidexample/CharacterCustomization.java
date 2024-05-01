@@ -172,7 +172,7 @@ public class CharacterCustomization extends AppCompatActivity{
         try{
             putBody.put("color", userColorInt);
             putBody.put("difficulty", userDifficultyInt);
-            //putBody.put("class", userClassGlobal);
+           // putBody.put("job", userClassGlobal);
             putBody.put("health", 100);
             putBody.put("isSingleplayer", true);
             putBody.put("level", 1);

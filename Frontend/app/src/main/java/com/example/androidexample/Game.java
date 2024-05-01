@@ -157,13 +157,13 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
 
-        userClassGlobal = 3;
-        //Setting milliseconds as 1500
         userClassGlobal = 2;
+        //Setting milliseconds as 1500
+        //userClassGlobal = 2;
         if (userClassGlobal == 1) { //ranged
             classTimeToShoot = 1500;
         } else if (userClassGlobal == 2) { //magic
-            classTimeToShoot = 400;
+            classTimeToShoot = 350;
         } else if (userClassGlobal == 3) { //melee
             classTimeToShoot = 250;
         }
@@ -448,7 +448,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             //Log.d("attacks", attackList.toString());
-            //Log.d("enemies", enemyList.toString());
+            Log.d("enemies", enemyList.toString());
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
@@ -491,6 +491,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         public void pause () {
             gameLoop.stopLoop();
         }
+
+    public void resume() {
+        gameLoop.startLoop();
+    }
+
+
 
     private void generateRoomsRequest() {
         JsonArrayRequest request = new JsonArrayRequest(
