@@ -61,9 +61,8 @@ public class SinglePlayerGameplay extends AppCompatActivity {
     @Override
     protected void onPause(){
         Log.d("SinglePlayerGameplay.java","onPause()");
-        game.pause();
         super.onPause();
-
+        game.pause();
     }
 
     @Override
