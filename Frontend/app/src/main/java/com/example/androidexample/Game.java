@@ -415,16 +415,14 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     groupID++;
                     numberOfAttacksToCheck--;
                 }
-
-
             }
+
             for (Enemy enemy : enemyList) {
                 if(enemy.inBounds(rooms)){
                     enemy.update();
                 }else{
                     enemy.scooch();
                 }
-                // enemy.update();
             }
 
             for (Attack attack : attackList) {
