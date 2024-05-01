@@ -423,8 +423,13 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             }
             for (Enemy enemy : enemyList) {
-                enemy.update();
+                if(enemy.inBounds(rooms)){
+                    enemy.update();
+                }else{
+                    enemy.scooch();
+                }
             }
+
 
             /*for (NormalEnemy enemy : normalEnemyList) {
                 enemy.update();
