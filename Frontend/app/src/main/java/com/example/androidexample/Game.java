@@ -17,7 +17,6 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -28,8 +27,8 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
-import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.Circle;
+import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.NormalEnemy;
 import com.example.androidexample.gameobject.Player;
 import com.example.androidexample.gameobject.Room;
@@ -307,6 +306,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 enemyList.get(i).draw(canvas, gameDisplay);
             //}
         }*/
+
+        for (Enemy enemy : enemyList) {
+            enemy.draw(canvas, gameDisplay);
+        }
 
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
