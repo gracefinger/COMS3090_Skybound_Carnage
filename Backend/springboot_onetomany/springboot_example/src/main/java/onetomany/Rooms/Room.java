@@ -1,9 +1,6 @@
 package onetomany.Rooms;
 
 import javax.persistence.*;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 @Entity
 public class Room {
@@ -20,9 +17,8 @@ public class Room {
     private boolean isStart;
     private boolean isExit;
     private int numRoom;
-
-    @ElementCollection
-    private List<Integer> connectedRooms = new ArrayList<>();
+    private int r1;
+    private int r2;
 
     public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit){
         this.x = x;
@@ -34,7 +30,6 @@ public class Room {
         this.isStart = isStart;
         this.isExit = isExit;
         this.numRoom= numRoom;
-        this.connectedRooms = connectedRooms;
     }
 
     public int getId() {
@@ -110,15 +105,17 @@ public class Room {
         return isExit;
     }
 
-    public List<Integer> getConnectedRooms() {
-        return connectedRooms;
+    public int getR1() {
+        return r1;
+    }
+    public int getR2() {
+        return r2;
     }
 
-    public void addConnectedRoom(int numRoom) {
-        this.connectedRooms.add(numRoom);
+    public void addR1(int numRoom) {
+        this.r1 = numRoom;
     }
-
-    public void removeConnectedRoom(int numRoom) {
-        this.connectedRooms.remove(Integer.valueOf(numRoom));
+    public void addR2(int numRoom) {
+        this.r2 = numRoom;
     }
 }

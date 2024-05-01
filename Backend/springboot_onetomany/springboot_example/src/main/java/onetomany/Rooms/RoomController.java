@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Random;
 
 @RestController
@@ -12,19 +13,20 @@ public class RoomController {
 
     @Autowired
     RoomRepository RoomRepository;
-
+    ArrayList<Integer> criticalPath = new ArrayList<>();
+    //Rooms are generated, time to make the hallways
+    ArrayList<Room> floorHalls = new ArrayList<>();
     @GetMapping(path = "/floor/generate")
     ArrayList<Room> floorGen() {
         Random rand = new Random();
 //        Save save = new Save();
-
+        floorHalls.clear();
+        criticalPath.clear();
         // Set amount of rooms on this floor between 7 and 15
-        Room[] floor = new Room[7 + rand.nextInt(8)];
-
+        Room[] floor = new Room[10 + rand.nextInt(14)];
         //Room 0 should always be in the same to hold the exit
         floor[0] = new Room(-2, -2, 4, 4, true, 0, false,true);
-
-
+        criticalPath.add(0);
         for(int i = 1; i <= floor.length - 1; i++){
             int s = i;
             floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0, false,false);
@@ -53,9 +55,6 @@ public class RoomController {
         //Creates the start room at random
         int startRoomIndex = rand.nextInt(floor.length-1 )+1 ;
         floor[startRoomIndex].setStart(true);
-
-        //Rooms are generated, time to make the hallways
-        ArrayList<Room> floorHalls = new ArrayList<>();
         
         //"Simple" hallways (Straight Lines)
         //Go through the floors and check for x and y variable neighbors
@@ -110,6 +109,8 @@ public class RoomController {
                     //Stop us from making very slim hallways
                     if(hallXLen >= 3) {
                         floorHalls.add(hall);
+                        hall.addR2(floor[i].getnumRoom());
+                        hall.addR1(floor[j].getnumRoom());
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
                     }
@@ -148,13 +149,13 @@ public class RoomController {
                     //Stop us from making very slim hallways
                     if(hallYLen >= 3) {
                         floorHalls.add(hall);
+                        hall.addR2(floor[i].getnumRoom());
+                        hall.addR1(floor[j].getnumRoom());
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
                     }
                 }
             }
-
-
         }
 
         // "Complex" Hallways
@@ -291,19 +292,65 @@ public class RoomController {
                     floor[i].setHallCount(floor[i].getHallCount() + 1);
                     floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
                     // Update connectedRooms for both rooms
-                    floor[i].addConnectedRoom(floor[HallEndId].getnumRoom());
-                    floor[HallEndId].addConnectedRoom(floor[i].getnumRoom());
+                    HallX.addR2(floor[HallEndId].getnumRoom());
+                    HallY.addR1(floor[HallEndId].getnumRoom());
+                    HallY.addR2(floor[i].getnumRoom());
+                    HallX.addR1(floor[i].getnumRoom());
                 }
             }
-
-
         }
 
         for(int i = 0; i <= floor.length - 1; i++){
             floorHalls.add(floor[i]);
         }
-
+        CriticalPath(0);
+        System.out.println(criticalPath);
+        criticalDelete();
         return floorHalls;
     }
-}
+    public void CriticalPath(int r1){
+//        for (Room r2 : floorHalls) {
+//            if (!r2.isRoom() && (r2.getR1() == r1 || r2.getR2() == r1)) {
+//                if (criticalPath.contains(r2.getR1()) && criticalPath.contains(r2.getR2())) {
+//                    break;}
+//                    if (criticalPath.contains(r2.getR1())) {
+//                        criticalPath.add(r2.getR2());
+//                        CriticalPath(r2.getR2());
+//                    } else {
+//                        criticalPath.add(r2.getR1());
+//                        CriticalPath(r2.getR1());
+//                    }
+//            }
+//            }
+        for (Room r2 : floorHalls) {
+            if (!r2.isRoom() && (r2.getR1() == r1 || r2.getR2() == r1)) {
+                if (criticalPath.contains(r2.getR1()) && criticalPath.contains(r2.getR2())) {
+                    continue;
+                }
+                if (criticalPath.contains(r2.getR1())) {
+                    criticalPath.add(r2.getR2());
+                    CriticalPath(r2.getR2());
+                } else {
+                    criticalPath.add(r2.getR1());
+                    CriticalPath(r2.getR1());
+                }
+            }
+        }
+        }
+        public void criticalDelete(){
+            synchronized(floorHalls) {
+                Iterator<Room> iterator = floorHalls.iterator();
+                while (iterator.hasNext()) {
+                    Room room = iterator.next();
+                    if (!criticalPath.contains(room.getnumRoom())) {
+                        iterator.remove();
+                    }
+                }
+            }
+            if (!criticalPath.contains(0) || criticalPath.size() < 5){
+                floorGen();
+            }
+        }
+    }
+
 
