@@ -1,7 +1,5 @@
 package com.example.androidexample.gameobject;
 
-import static com.example.androidexample.CharacterCustomization.userClassGlobal;
-
 import android.content.Context;
 
 import androidx.core.content.ContextCompat;

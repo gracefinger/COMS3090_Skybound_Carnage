@@ -28,7 +28,7 @@ import java.util.Map;
 //Main player, extends Circle, which extends GameObject
 public class Player extends Circle {
     public static final int MAX_HEALTH_POINTS = 20;
-    private static final double SPEED_PIXELS_PER_SECOND = 40.0;
+    private static final double SPEED_PIXELS_PER_SECOND = 20.0;
     //WILL HAVE TO ACCOUNT FOR PLAYER MOVEMENT SPEED VARIABLE
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
     private final Joystick joystick;

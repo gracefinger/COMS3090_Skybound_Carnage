@@ -1,11 +1,11 @@
 package com.example.androidexample;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 /*
 import com.android.volley.AuthFailureError;
@@ -58,7 +58,7 @@ public class Home extends AppCompatActivity {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Home.this, SinglePlayerGameplay.class);
+                Intent intent = new Intent(Home.this, Login.class);
                 startActivity(intent);
             }
         });
