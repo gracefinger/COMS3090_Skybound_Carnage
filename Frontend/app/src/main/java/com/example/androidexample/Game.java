@@ -487,6 +487,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     }
                 }
             }
+            
             gameDisplay.update();
 
             if (player.getCurrRoom().equals(exitRoom)) {
