@@ -29,7 +29,7 @@ public class PlayerController {
     private String failure = "{\"message\":\"failure\"}";
 
     @GetMapping(path = "/Players")
-    List<Player> getAllPlayers(){
+    public List<Player> getAllPlayers(){
         return PlayerRepository.findAll();
     }
 
@@ -60,7 +60,7 @@ public class PlayerController {
     }
 
     @PostMapping(path = "/Players")
-    String createPlayer(Player Player){
+    public String createPlayer(Player Player){
         if (Player == null)
             return failure;
         PlayerRepository.save(Player);
@@ -81,7 +81,7 @@ public class PlayerController {
     }
 
     @PutMapping("/Players/{id}")
-    Player updatePlayer(@PathVariable int id, @RequestBody Player request){
+    public Player updatePlayer(@PathVariable int id, @RequestBody Player request){
         Player Player = PlayerRepository.findById(id);
         if(Player == null)
             return null;

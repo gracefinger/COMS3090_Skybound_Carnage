@@ -24,9 +24,12 @@ public class RoomController {
         //Room 0 should always be in the same to hold the exit
         floor[0] = new Room(-2, -2, 4, 4, true, 0, false,true);
 
+
         for(int i = 1; i <= floor.length - 1; i++){
+            int s = i;
             floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0, false,false);
             for(int j = i - 1; j >= 0; j--){
+                floor[i].setnumRoom(s);
                 // Coordinate stats of new room
                 int xStart1 = floor[i].getX();
                 int xEnd1 = floor[i].getX() + floor[i].getxLen();
@@ -46,9 +49,6 @@ public class RoomController {
                     break;
                 }
             }
-//            if (floor[i] != null) {
-//                RoomRepository.save(floor[i]); // Save the room if it's not null (i.e., it doesn't overlap with any existing room)
-//            }
         }
         //Creates the start room at random
         int startRoomIndex = rand.nextInt(floor.length-1 )+1 ;
@@ -56,7 +56,7 @@ public class RoomController {
 
         //Rooms are generated, time to make the hallways
         ArrayList<Room> floorHalls = new ArrayList<>();
-
+        
         //"Simple" hallways (Straight Lines)
         //Go through the floors and check for x and y variable neighbors
         for(int i = 0; i <= floor.length - 1; i++){
@@ -69,12 +69,14 @@ public class RoomController {
                 int xEnd1 = floor[i].getX() + floor[i].getxLen();
                 int yStart1 = floor[i].getY();
                 int yEnd1 = floor[i].getY() + floor[i].getyLen();
+                int room1 = floor[i].getnumRoom();
 
                 //coordinate stats of room 2
                 int xStart2 = floor[j].getX();
                 int xEnd2 = floor[j].getX() + floor[j].getxLen();
                 int yStart2 = floor[j].getY();
                 int yEnd2 = floor[j].getY() + floor[j].getyLen();
+                int room2 = floor[j].getnumRoom();
 
                 //Check for overlapping X
                 if((xStart1 <= xStart2 && xStart2 <= xEnd1) || (xStart1 <= xEnd2 && xEnd2 <= xEnd1)) {
@@ -111,8 +113,6 @@ public class RoomController {
                         floor[i].setHallCount(floor[i].getHallCount() + 1);
                         floor[j].setHallCount(floor[j].getHallCount() + 1);
                     }
-                    floor[i].setConnectedRoom1(j);
-                    floor[j].setConnectedRoom2(i);
                 }
 
                 //Check for overlapping Y
@@ -167,7 +167,9 @@ public class RoomController {
             int HallEndId = 0;
             //Look for rooms with no halls
             if(floor[i].getHallCount() == 0){
+
                 for(int j = 0; j <= floor.length - 1; j++){
+
                     //Make sure the room doesn't look at itself
                     if(i == j){break;}
                     //Find the center point of our disconnected room
@@ -185,9 +187,6 @@ public class RoomController {
                         HallEndId = j;
                         shortestDist = distBetween;
                     }
-                    floor[i].setConnectedRoom1(j);
-                    floor[j].setConnectedRoom2(i);
-
                 }
 
                 //We now break hallway creation into four sections, each one accounting
@@ -291,17 +290,20 @@ public class RoomController {
                     floorHalls.add(HallY);
                     floor[i].setHallCount(floor[i].getHallCount() + 1);
                     floor[HallEndId].setHallCount(floor[HallEndId].getHallCount() + 1);
+                    // Update connectedRooms for both rooms
+                    floor[i].addConnectedRoom(floor[HallEndId].getnumRoom());
+                    floor[HallEndId].addConnectedRoom(floor[i].getnumRoom());
                 }
-
             }
+
+
         }
 
         for(int i = 0; i <= floor.length - 1; i++){
             floorHalls.add(floor[i]);
         }
+
         return floorHalls;
     }
 }
-
-
 

@@ -39,7 +39,7 @@ public class StatsController {
     }
 
     @GetMapping(path = "/Stats/Player/{id}")
-    Stats getStatsByPlayer(@PathVariable int id) {
+    public Stats getStatsByPlayer(@PathVariable int id) {
         return PlayerRepository.findById(id).getStats();
     }
 

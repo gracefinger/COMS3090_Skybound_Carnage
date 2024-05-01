@@ -19,7 +19,10 @@ public class Room {
     private int hallCount;
     private boolean isStart;
     private boolean isExit;
+    private int numRoom;
 
+    @ElementCollection
+    private List<Integer> connectedRooms = new ArrayList<>();
 
     public Room(int x, int y, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit){
         this.x = x;
@@ -30,6 +33,8 @@ public class Room {
         this.hallCount = hallCount;
         this.isStart = isStart;
         this.isExit = isExit;
+        this.numRoom= numRoom;
+        this.connectedRooms = connectedRooms;
     }
 
     public int getId() {
@@ -38,6 +43,13 @@ public class Room {
 
     public void setId(int id) {
         this.id = id;
+    }
+    public int getnumRoom() {
+        return numRoom;
+    }
+
+    public void setnumRoom(int numRoom) {
+        this.numRoom= numRoom;
     }
 
     public boolean isRoom() {
@@ -87,6 +99,7 @@ public class Room {
     public void setHallCount(int hallCount) {
         this.hallCount = hallCount;
     }
+
     public boolean isStart() {
         return isStart;
     }
@@ -96,13 +109,16 @@ public class Room {
     public boolean isExit() {
         return isExit;
     }
-    private int connectedRoom1;
-    private int connectedRoom2;
-    public void setConnectedRoom1(int connectedRoom1) {
-        this.connectedRoom1 = connectedRoom1;
+
+    public List<Integer> getConnectedRooms() {
+        return connectedRooms;
     }
 
-    public void setConnectedRoom2(int connectedRoom2) {
-        this.connectedRoom2 = connectedRoom2;
+    public void addConnectedRoom(int numRoom) {
+        this.connectedRooms.add(numRoom);
+    }
+
+    public void removeConnectedRoom(int numRoom) {
+        this.connectedRooms.remove(Integer.valueOf(numRoom));
     }
 }
