@@ -342,9 +342,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             joystick.update();
 
-            if(player.inBounds(rooms)){
+            if (player.inBounds(rooms)) {
                 player.update();
-            }else{
+            } else {
                 player.scooch();
             }
 
@@ -417,13 +417,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
 
             }
-            for (Enemy enemy : enemyList) {
-                if(enemy.inBounds(rooms)){
-                    enemy.update();
-                }else{
-                    enemy.scooch();
-                }
-                // enemy.update();
+            for(Enemy enemy : enemyList){
+                enemy.update();
             }
 
             /*for (NormalEnemy enemy : normalEnemyList) {
@@ -447,41 +442,41 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
-                Iterator<Enemy> iteratorEnemy = enemyList.iterator();
-                while (iteratorEnemy.hasNext()) {
-                    Enemy enemy = iteratorEnemy.next();
-                    if (Circle.isColliding(enemy, player)) {
-                        iteratorEnemy.remove();
-                        player.setHealthPoints(player.getHealthPoints() - enemy.getDamage());
-                        continue;
-                    }
+            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            while (iteratorEnemy.hasNext()) {
+                Enemy enemy = iteratorEnemy.next();
+                if (Circle.isColliding(enemy, player)) {
+                    iteratorEnemy.remove();
+                    player.setHealthPoints(player.getHealthPoints() - enemy.getDamage());
+                    continue;
+                }
 
-                    if (attackList.size() > 12) {
-                        attackList.clear();
-                    }
+                if (attackList.size() > 12) {
+                    attackList.clear();
+                }
 
-                    Iterator<Attack> iteratorAttack = attackList.iterator();
-                    while (iteratorAttack.hasNext()) {
-                        Attack attack = iteratorAttack.next();
-                        long currentTime = System.currentTimeMillis();
-                        long timeSinceAttackCreation = currentTime - attackCreationTime;
+                Iterator<Attack> iteratorAttack = attackList.iterator();
+                while (iteratorAttack.hasNext()) {
+                    Attack attack = iteratorAttack.next();
+                    long currentTime = System.currentTimeMillis();
+                    long timeSinceAttackCreation = currentTime - attackCreationTime;
 
-                        // remove
-                        if (Circle.isColliding(attack,enemy)) {
-                            iteratorAttack.remove();
-                            enemy.damage((float)player.getDamage());
-                            if(!enemy.getAlive()){
-                                iteratorEnemy.remove();
-                            }
-                            break;
-                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                            iteratorAttack.remove();
+                    // remove
+                    if (Circle.isColliding(attack, enemy)) {
+                        iteratorAttack.remove();
+                        enemy.damage((float) player.getDamage());
+                        if (!enemy.getAlive()) {
+                            iteratorEnemy.remove();
                         }
+                        break;
+                    } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
+                        iteratorAttack.remove();
                     }
                 }
+                gameDisplay.update();
             }
-            gameDisplay.update();
         }
+    }
 
         public void pause () {
             gameLoop.stopLoop();
