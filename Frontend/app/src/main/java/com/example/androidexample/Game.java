@@ -316,15 +316,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
         }
-
-        /*for (Attack attack : attackList) {
-            if (attackUpdateCounter != 3) {
-                attack.draw(canvas, gameDisplay);
-            } else {
-                attackUpdateCounter = 0;
-                attack.draw(canvas, gameDisplay);
-            }
-        }*/
+        
         for (Ally ally : allyArrayList) {
             ally.draw(canvas, gameDisplay);
         }
