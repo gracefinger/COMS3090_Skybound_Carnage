@@ -13,15 +13,21 @@ public class Enemy extends Circle{
     private static final double UPDATES_PER_SPAWN = GameLoop.MAX_UPS/SPAWNS_PER_SECOND;
     private static double updatesUntilNextSpawn = UPDATES_PER_SPAWN;
     private final Player player;
-    private int color;
+
+    private float health;
+
+    private int damage;
+    private Boolean isAlive;
 
     private static final double SPEED_PIXELS_PER_SECOND = 20.0;
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
 
-    public Enemy(double positionX, double positionY, Context context, Player player, int color, double radius) {
-        super(positionX, positionY, context, color, radius);
+    public Enemy(double positionX, double positionY, Context context, Player player, double radius, int color, float health, int damage) {
+        super(positionX, positionY, context, ContextCompat.getColor(context, color), radius);
         this.player = player;
-        //ContextCompat.getColor(context, R.color.orange), was passed in super constructor originally
+        this.health = health;
+        this.isAlive = true;
+        this.damage = damage;
     }
 
     public Enemy(Context context, Player player) {
@@ -37,6 +43,15 @@ public class Enemy extends Circle{
             updatesUntilNextSpawn--;
             return false;
         }
+    }
+
+    public void damage(float damage){
+        this.health = this.health - damage;
+        if(this.health <= 0.00){
+            this.isAlive = false;
+            player.setExp(player.getExp() + (this.radius + Math.log(80 * player.getFloor())));
+        }
+
     }
 
     @Override
@@ -60,4 +75,21 @@ public class Enemy extends Circle{
         positionX += velocityX;
         positionY += velocityY;
     }
+
+    public int getDamage() {
+        return damage;
+    }
+
+    public void setDamage(int damage) {
+        this.damage = damage;
+    }
+
+    public Boolean getAlive() {
+        return isAlive;
+    }
+
+    public void setAlive(Boolean alive) {
+        isAlive = alive;
+    }
 }
+

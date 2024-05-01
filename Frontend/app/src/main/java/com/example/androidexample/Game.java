@@ -352,11 +352,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 ally.update();
             }
 
-            for (Room room : rooms) {
-                if (!allEnemiesGenerated && room.getIsRoom()) {
-                    generateEnemiesForRoom(room, 3, enemyList);
-                }
-            }
+//            for (Room room : rooms) {
+//                if (!allEnemiesGenerated && room.getIsRoom()) {
+//                    generateEnemiesForRoom(room, 3, enemyList);
+//                }
+//            }
             allEnemiesGenerated = true;
 
             /*while ((enemyList.size()) < 10) {
