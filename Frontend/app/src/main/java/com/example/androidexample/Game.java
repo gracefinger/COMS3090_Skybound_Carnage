@@ -482,9 +482,16 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                             iteratorEnemy.remove();
                         }
                         break;
-                    } else if (((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) || (!attack.inBounds(rooms))) {
+                    } else if (((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot))) {
                         iteratorAttack.remove();
                     }
+                }
+            }
+            Iterator<Attack> iteratorAttack = attackList.iterator();
+            while (iteratorAttack.hasNext()) {
+                Attack attack = iteratorAttack.next();
+                if (!attack.inBounds(rooms)){
+                    iteratorAttack.remove();
                 }
             }
             gameDisplay.update();
