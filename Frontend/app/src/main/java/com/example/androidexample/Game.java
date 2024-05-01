@@ -361,7 +361,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             for (Room room : rooms) {
-                if (!allEnemiesGenerated && room.getIsRoom()) {
+                if (!allEnemiesGenerated && room.isRoom()) {
                     generateEnemiesForRoom(room, 3, enemyList);
                 }
             }

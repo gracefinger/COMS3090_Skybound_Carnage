@@ -11,4 +11,5 @@
     <color name="blue">#0000FF</color>
     <color name="gameover">#710901</color>
     <color name="green">#49F519</color>
+    <color name="exit_purple">#B026FF</color>
 </resources>

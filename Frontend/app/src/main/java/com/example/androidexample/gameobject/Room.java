@@ -26,6 +26,9 @@ public class Room extends GameObject{
     private boolean isExit;
     private Player player;
 
+//    private int offsetRoomX;
+//    private int offsetRoomY;
+
     //positionX and positionY represent the left corner coordinates of the room
     public Room(int positionX, int positionY, int xLen, int yLen, boolean isRoom, int hallCount, boolean isStart, boolean isExit, Context context, Player player) {
         super(positionX, positionY);
@@ -41,7 +44,12 @@ public class Room extends GameObject{
         this.player = player;
 
         paint = new Paint();
-        paint.setColor(ContextCompat.getColor(context, R.color.gray));
+        if(isExit){
+            paint.setColor(ContextCompat.getColor(context, R.color.exit_purple));
+        }else {
+            paint.setColor(ContextCompat.getColor(context, R.color.gray));
+        }
+
         left = positionX;
         top = positionY;
         right = positionX + xLen;
@@ -62,6 +70,20 @@ public class Room extends GameObject{
     public void update() {
 
     }
+
+//    public void adjustCoordinates() {
+//        //if room is start, set offsets and set it as player current room
+//            if (this.isStart()) {
+//                int centerX = this.getX() + (this.getxLen() / 2);
+//                int centerY = this.getY() + (this.getyLen() / 2);
+//
+//                offsetRoomX = 1000 - centerX;
+//                offsetRoomY = 500 - centerY;
+//            }
+//        //offset every room in array to move to center of player
+//            this.setX(offsetRoomX);
+//            this.setY(offsetRoomY);
+//    }
 
     public int getX(){
         return x;
@@ -111,7 +133,11 @@ public class Room extends GameObject{
         return bottom;
     }
 
-    public boolean getIsRoom() {
+    public boolean isRoom() {
         return isRoom;
+    }
+
+    public boolean isExit(){
+        return isExit;
     }
 }
