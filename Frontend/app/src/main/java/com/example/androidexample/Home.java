@@ -58,7 +58,7 @@ public class Home extends AppCompatActivity {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Home.this, SinglePlayerGameplay.class);
+                Intent intent = new Intent(Home.this, Login.class);
                 startActivity(intent);
             }
         });
