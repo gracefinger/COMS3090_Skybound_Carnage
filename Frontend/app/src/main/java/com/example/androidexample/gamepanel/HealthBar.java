@@ -20,14 +20,14 @@ public class HealthBar {
         this.player = player;
         this.width = 100;
         this.height = 20;
-        this.margin = 4;
+        this.margin = 2;
 
         this.borderPaint = new Paint();
         int borderColor = ContextCompat.getColor(context, R.color.gray);
         borderPaint.setColor(borderColor);
 
         this.healthPaint = new Paint();
-        int healthColor = ContextCompat.getColor(context, R.color.red);
+        int healthColor = ContextCompat.getColor(context, R.color.yellow);
         healthPaint.setColor(healthColor);
     }
 
