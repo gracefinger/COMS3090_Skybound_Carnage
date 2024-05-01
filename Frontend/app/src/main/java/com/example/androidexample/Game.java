@@ -17,6 +17,7 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -27,9 +28,8 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
-import com.example.androidexample.gameobject.BigEnemy;
-import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.Enemy;
+import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.NormalEnemy;
 import com.example.androidexample.gameobject.Player;
 import com.example.androidexample.gameobject.Room;
@@ -66,6 +66,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private int classTimeToShoot = 0;
 
+    private int enemiesInRoom = 0;
+
     long attackCreationTime = System.currentTimeMillis();
 
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
@@ -78,7 +80,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private GameLoop gameLoop;
     private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<NormalEnemy> normalEnemyList = new ArrayList<NormalEnemy>();
-    private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
+    //private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
     private List<SmallEnemy> smallEnemyList = new ArrayList<SmallEnemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
     private Context context;
@@ -95,6 +97,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int killCounter = 0;
     private int levelCounter = 0;
     private int floorCounter = 0;
+    private boolean allEnemiesGenerated = false;
 
     private int userFloor = 0;
     private double userHealth = 0.0;
@@ -290,7 +293,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         for (Enemy enemy : enemyList) {
             enemy.draw(canvas, gameDisplay);
+        }*/
+
+        for (Enemy enemy : enemyList) {
+            enemy.draw(canvas, gameDisplay);
         }
+
+        /*for (int i = 0; i < enemyList.size(); i++) {
+             //if (rooms.get(i).getIsRoom()) {
+                enemyList.get(i).draw(canvas, gameDisplay);
+            //}
+        }*/
 
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
@@ -328,11 +341,11 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             joystick.update();
-            
-            if(inBounds(player)){
+
+            if(player.inBounds(rooms)){
                 player.update();
             }else{
-                scooch(player);
+                player.scooch();
             }
 
             for (Ally ally : allyArrayList) {
@@ -365,66 +378,71 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     groupIDToRemove = groupID;
                     groupID++;
                     numberOfAttacksToCheck--;
-                //magic
+                    //magic
                 } else if (userClassGlobal == 2) {
                     double directionAngle = Math.atan2(directionY, directionX);
-                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
+                    double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
 
-                for (int i = -1; i <= 1; i++) {
-                    double attackAngle = directionAngle + i * offsetAngle;
-                    double attackDirectionX = Math.cos(attackAngle);
-                    double attackDirectionY = Math.sin(attackAngle);
+                    for (int i = -1; i <= 1; i++) {
+                        double attackAngle = directionAngle + i * offsetAngle;
+                        double attackDirectionX = Math.cos(attackAngle);
+                        double attackDirectionY = Math.sin(attackAngle);
 
-                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
-                }
+                        attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                    }
 
-                attackCreationTime = System.currentTimeMillis();
-                groupIDToRemove = groupID;
-                groupID++;
-                numberOfAttacksToCheck--;
-                //Melee
+                    attackCreationTime = System.currentTimeMillis();
+                    groupIDToRemove = groupID;
+                    groupID++;
+                    numberOfAttacksToCheck--;
+                    //Melee
                 } else if (userClassGlobal == 3) {
                     double directionAngle = Math.atan2(directionY, directionX);
-                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
+                    double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
 
-                for (int i = -2; i <= 2; i++) {
-                    double attackAngle = directionAngle + i * offsetAngle;
-                    double attackDirectionX = Math.cos(attackAngle);
-                    double attackDirectionY = Math.sin(attackAngle);
+                    for (int i = -2; i <= 2; i++) {
+                        double attackAngle = directionAngle + i * offsetAngle;
+                        double attackDirectionX = Math.cos(attackAngle);
+                        double attackDirectionY = Math.sin(attackAngle);
 
-                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
-                }
+                        attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                    }
 
 
-                attackCreationTime = System.currentTimeMillis();
-                groupIDToRemove = groupID;
-                groupID++;
-                numberOfAttacksToCheck--;
+                    attackCreationTime = System.currentTimeMillis();
+                    groupIDToRemove = groupID;
+                    groupID++;
+                    numberOfAttacksToCheck--;
                 }
 
 
             }
-             for (Enemy enemy : enemyList) {
+            for (Enemy enemy : enemyList) {
+                if(enemy.inBounds(rooms)){
+                    enemy.update();
+                }else{
+                    enemy.scooch();
+                }
+                // enemy.update();
+            }
+
+            /*for (NormalEnemy enemy : normalEnemyList) {
                 enemy.update();
             }
 
-//            for (NormalEnemy enemy : normalEnemyList) {
-//                enemy.update();
-//            }
-//
-//            for (BigEnemy enemy : bigEnemyList) {
-//                enemy.update();
-//            }
-//
-//            for (SmallEnemy enemy : smallEnemyList) {
-//                enemy.update();
-//            }
+            for (BigEnemy enemy : bigEnemyList) {
+                enemy.update();
+            }
+
+            for (SmallEnemy enemy : smallEnemyList) {
+                enemy.update();
+            }*/
 
             for (Attack attack : attackList) {
                 attack.update();
             }
 
-            Log.d("attacks", attackList.toString());
+            //Log.d("attacks", attackList.toString());
             //Log.d("enemies", enemyList.toString());
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
@@ -460,29 +478,15 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                             iteratorAttack.remove();
                         }
                     }
-
-                gameDisplay.update();
+                }
             }
+            gameDisplay.update();
         }
     }
 
         public void pause () {
             gameLoop.stopLoop();
         }
-
-    //this method determines if the player is inside the boundaries of the map
-    private boolean inBounds(Player player){
-        int xPos = (int)player.getPositionX();
-        int yPos = (int)player.getPositionY();
-        for(Room room:rooms){
-            if(xPos >= room.getLeft() && xPos <= room.getRight() &&
-                yPos >= room.getTop() && yPos <= room.getBottom()){
-                player.setCurrRoom(room);
-                return true;
-            }
-        }
-        return false;
-    }
 
     private void generateRoomsRequest() {
         JsonArrayRequest request = new JsonArrayRequest(
@@ -508,12 +512,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                 boolean isStart = jsonObject.getBoolean("start");
                                 boolean isRoom = jsonObject.getBoolean("room");
                                 boolean isExit = jsonObject.getBoolean("exit");
-                                Room room = new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player);
-                                rooms.add(room);
+                                rooms.add(new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player));
                                 Log.d("parsed in x value data", String.valueOf((int)rooms.get(i).getPositionX()));
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
+                            Log.d("JSONException", e.toString());
                         }
                     }
                 },
@@ -542,22 +546,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         };
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
-
-    //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
-    private void scooch(Player player){
-        if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-            player.scoochX(5);
-        }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-            player.scoochX(-5);
-        }
-        if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-            player.scoochY(5);
-        }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-            player.scoochY(-5);
-        }
-    }
-
-
 
         private void exitGameGetRequest() {
             Log.d("USERID", String.valueOf(User.id));
@@ -675,5 +663,34 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Adding request to request queue
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
+
+    public void generateEnemiesForRoom(Room room, int numEnemies, List<Enemy> enemyList) {
+        for (int i = 0; i < numEnemies; i++) {
+            if (room.isStart()) {
+                continue;
+            }
+            // Generate a random position for the enemy within the room.
+            // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
+            double enemyX = room.getX() + Math.random() * room.getxLen();
+            double enemyY = room.getY() + Math.random() * room.getyLen();
+
+            int enemyType = random.nextInt(3);
+
+            switch (enemyType) {
+                case 0:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.orange), 50));
+                    break;
+                case 1:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.green), 30));
+                    break;
+                case 2:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.yellow), 20));
+                    break;
+            }
+        }
     }
+
+}
+
+
 

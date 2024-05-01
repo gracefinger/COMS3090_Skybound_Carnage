@@ -13,6 +13,7 @@ public class Enemy extends Circle{
     private static final double UPDATES_PER_SPAWN = GameLoop.MAX_UPS/SPAWNS_PER_SECOND;
     private static double updatesUntilNextSpawn = UPDATES_PER_SPAWN;
     private final Player player;
+    private int color;
 
     private float health;
 

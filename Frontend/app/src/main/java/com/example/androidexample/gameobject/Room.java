@@ -110,4 +110,8 @@ public class Room extends GameObject{
     public int getBottom() {
         return bottom;
     }
+
+    public boolean getIsRoom() {
+        return isRoom;
+    }
 }

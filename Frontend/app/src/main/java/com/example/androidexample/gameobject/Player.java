@@ -129,21 +129,21 @@ public class Player extends Circle {
         return radius;
     }
 
-    public Room getCurrRoom() {
-        return currRoom;
-    }
-
-    public void setCurrRoom(Room room) {
-        currRoom = room;
-    }
-
-    public void scoochX(int pixels){
-        positionX+= pixels;
-    }
-
-    public void scoochY(int pixels){
-        positionY+= pixels;
-    }
+//    public Room getCurrRoom() {
+//        return currRoom;
+//    }
+//
+//    public void setCurrRoom(Room room) {
+//        currRoom = room;
+//    }
+//
+//    public void scoochX(int pixels){
+//        positionX+= pixels;
+//    }
+//
+//    public void scoochY(int pixels){
+//        positionY+= pixels;
+//    }
 
     private void getRequest() {
         url = "http://coms-309-020.class.las.iastate.edu:8080/Players" + totalPlayerIds;
