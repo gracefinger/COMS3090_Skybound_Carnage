@@ -82,7 +82,7 @@ public class Player extends Circle {
         }
 
         //Regen Health
-        if(i == 30 && healthPoints < MAX_HEALTH_POINTS){
+        if(i >= 1200 && healthPoints < MAX_HEALTH_POINTS){
             healthPoints++;
             i = 0;
         }else{i++;}
