@@ -29,7 +29,6 @@ import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
 import com.example.androidexample.gameobject.BigEnemy;
 import com.example.androidexample.gameobject.Circle;
-import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.NormalEnemy;
 import com.example.androidexample.gameobject.Player;
 import com.example.androidexample.gameobject.Room;
@@ -337,10 +336,10 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             joystick.update();
             
-            if(inBounds(player)){
+            if(player.inBounds(rooms)){
                 player.update();
             }else{
-                scooch(player);
+                player.scooch();
             }
 
             for (Ally ally : allyArrayList) {
@@ -437,7 +436,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 attack.update();
             }
 
-            Log.d("attacks", attackList.toString());
+            //Log.d("attacks", attackList.toString());
             //Log.d("enemies", enemyList.toString());
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
@@ -472,11 +471,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         }
                     }
 
-
-
-
-
-
                 Iterator<SmallEnemy> iteratorSmallEnemy = smallEnemyList.iterator();
                 while (iteratorSmallEnemy.hasNext()) {
                     Circle smallEnemy = iteratorSmallEnemy.next();
@@ -507,11 +501,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                         }
                     }
                 }
-
-
-
-
-
 
                     Iterator<BigEnemy> iteratorBigEnemy = bigEnemyList.iterator();
                     while (iteratorBigEnemy.hasNext()) {
@@ -553,20 +542,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             gameLoop.stopLoop();
         }
 
-    //this method determines if the player is inside the boundaries of the map
-    private boolean inBounds(Player player){
-        int xPos = (int)player.getPositionX();
-        int yPos = (int)player.getPositionY();
-        for(Room room:rooms){
-            if(xPos >= room.getLeft() && xPos <= room.getRight() &&
-                yPos >= room.getTop() && yPos <= room.getBottom()){
-                player.setCurrRoom(room);
-                return true;
-            }
-        }
-        return false;
-    }
-
     private void generateRoomsRequest() {
         JsonArrayRequest request = new JsonArrayRequest(
                 Request.Method.GET,
@@ -591,12 +566,12 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                 boolean isStart = jsonObject.getBoolean("start");
                                 boolean isRoom = jsonObject.getBoolean("room");
                                 boolean isExit = jsonObject.getBoolean("exit");
-                                Room room = new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player);
-                                rooms.add(room);
+                                rooms.add(new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player));
                                 Log.d("parsed in x value data", String.valueOf((int)rooms.get(i).getPositionX()));
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
+                            Log.d("JSONException", e.toString());
                         }
                     }
                 },
@@ -626,19 +601,19 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
 
-    //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
-    private void scooch(Player player){
-        if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-            player.scoochX(5);
-        }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-            player.scoochX(-5);
-        }
-        if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-            player.scoochY(5);
-        }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-            player.scoochY(-5);
-        }
-    }
+//    //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
+//    private void scooch(Player player){
+//        if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
+//            player.scoochX(5);
+//        }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
+//            player.scoochX(-5);
+//        }
+//        if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
+//            player.scoochY(5);
+//        }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
+//            player.scoochY(-5);
+//        }
+//    }
 
 
 
