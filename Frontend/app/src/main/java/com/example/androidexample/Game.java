@@ -732,13 +732,13 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             switch (enemyType) {
                 case 0:
-                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 30, R.color.orange, 100, 3));
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 30, R.color.orange, 100, 3));
                     break;
                 case 1:
-                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 20, R.color.yellow, 60, 5));
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 20, R.color.yellow, 60, 5));
                     break;
                 case 2:
-                    enemyList.add(new Enemy(Math.random() * 3000, Math.random() * 3000, getContext(), player, 50, R.color.green, 160, 10));
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 50, R.color.green, 160, 10));
                     break;
             }
 
