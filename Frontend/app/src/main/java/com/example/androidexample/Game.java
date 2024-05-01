@@ -17,6 +17,7 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
@@ -27,7 +28,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.androidexample.gameobject.Ally;
 import com.example.androidexample.gameobject.Attack;
-import com.example.androidexample.gameobject.BigEnemy;
+import com.example.androidexample.gameobject.Enemy;
 import com.example.androidexample.gameobject.Circle;
 import com.example.androidexample.gameobject.NormalEnemy;
 import com.example.androidexample.gameobject.Player;
@@ -65,6 +66,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
     private int classTimeToShoot = 0;
 
+    private int enemiesInRoom = 0;
+
     long attackCreationTime = System.currentTimeMillis();
 
     public static ArrayList<Ally> allyArrayList = new ArrayList<>();
@@ -75,9 +78,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private final Performance performance;
     private boolean gameIsPaused = false;
     private GameLoop gameLoop;
-    //private List<Enemy> enemyList = new ArrayList<Enemy>();
+    private List<Enemy> enemyList = new ArrayList<Enemy>();
     private List<NormalEnemy> normalEnemyList = new ArrayList<NormalEnemy>();
-    private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
+    //private List<BigEnemy> bigEnemyList = new ArrayList<BigEnemy>();
     private List<SmallEnemy> smallEnemyList = new ArrayList<SmallEnemy>();
     private List<Attack> attackList = new ArrayList<Attack>();
     private Context context;
@@ -94,6 +97,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
     private int killCounter = 0;
     private int levelCounter = 0;
     private int floorCounter = 0;
+    private boolean allEnemiesGenerated = false;
 
     private int userFloor = 0;
     private double userHealth = 0.0;
@@ -287,7 +291,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             exitButton.draw(canvas);
         }
 
-        for (NormalEnemy enemy : normalEnemyList) {
+        /*for (NormalEnemy enemy : normalEnemyList) {
             enemy.draw(canvas, gameDisplay);
         }
 
@@ -297,7 +301,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
         for (BigEnemy enemy : bigEnemyList) {
             enemy.draw(canvas, gameDisplay);
+        }*/
+
+        for (Enemy enemy : enemyList) {
+            enemy.draw(canvas, gameDisplay);
         }
+
+        /*for (int i = 0; i < enemyList.size(); i++) {
+             //if (rooms.get(i).getIsRoom()) {
+                enemyList.get(i).draw(canvas, gameDisplay);
+            //}
+        }*/
 
         for (Attack attack : attackList) {
             attack.draw(canvas, gameDisplay);
@@ -335,35 +349,41 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             }
 
             joystick.update();
-            
+
             if(player.inBounds(rooms)){
                 player.update();
             }else{
                 player.scooch();
+
             }
 
             for (Ally ally : allyArrayList) {
                 ally.update();
             }
 
-            while ((normalEnemyList.size() + smallEnemyList.size() + bigEnemyList.size()) < 10) {
-                int enemyType = random.nextInt(3);
-                switch (enemyType) {
-                    case 0:
-                        normalEnemyList.add(new NormalEnemy(getContext(), player));
-                        break;
-                    case 1:
-                        smallEnemyList.add(new SmallEnemy(getContext(), player));
-                        break;
-                    case 2:
-                        bigEnemyList.add(new BigEnemy(getContext(), player));
-                        break;
+            for (Room room : rooms) {
+                if (!allEnemiesGenerated && room.getIsRoom()) {
+                    generateEnemiesForRoom(room, 3, enemyList);
                 }
             }
-            /*if (Enemy.readyToSpawn()) {
-                normalEnemyList.add(new NormalEnemy(getContext(), player));
-                bigEnemyList.add(new BigEnemy(getContext(), player));
-                smallEnemyList.add(new SmallEnemy(getContext(), player));
+            allEnemiesGenerated = true;
+
+            /*while ((enemyList.size()) < 10) {
+                int enemyType = random.nextInt(3);
+                while(enemiesInRoom != 5) {
+                    switch (enemyType) {
+                        case 0:
+                            //enemyList.add(new Enemy(1000, 0, getContext(), player, ContextCompat.getColor(context, R.color.orange), 100));
+                            generateEnemiesForRoom(room, );
+                            break;
+                        case 1:
+                            enemyList.add(new Enemy(1000, 0, getContext(), player, ContextCompat.getColor(context, R.color.green), 30));
+                            break;
+                        case 2:
+                            enemyList.add(new Enemy(1000, 0, getContext(), player, ContextCompat.getColor(context, R.color.yellow), 20));
+                            break;
+                    }
+                }
             }*/
 
             while (numberOfAttacksToCheck > 0) {
@@ -377,50 +397,50 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     groupIDToRemove = groupID;
                     groupID++;
                     numberOfAttacksToCheck--;
-                //magic
+                    //magic
                 } else if (userClassGlobal == 2) {
                     double directionAngle = Math.atan2(directionY, directionX);
-                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
+                    double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
 
-                for (int i = -1; i <= 1; i++) {
-                    double attackAngle = directionAngle + i * offsetAngle;
-                    double attackDirectionX = Math.cos(attackAngle);
-                    double attackDirectionY = Math.sin(attackAngle);
+                    for (int i = -1; i <= 1; i++) {
+                        double attackAngle = directionAngle + i * offsetAngle;
+                        double attackDirectionX = Math.cos(attackAngle);
+                        double attackDirectionY = Math.sin(attackAngle);
 
-                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
-                }
+                        attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                    }
 
-                attackCreationTime = System.currentTimeMillis();
-                groupIDToRemove = groupID;
-                groupID++;
-                numberOfAttacksToCheck--;
-                //Melee
+                    attackCreationTime = System.currentTimeMillis();
+                    groupIDToRemove = groupID;
+                    groupID++;
+                    numberOfAttacksToCheck--;
+                    //Melee
                 } else if (userClassGlobal == 3) {
                     double directionAngle = Math.atan2(directionY, directionX);
-                double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
+                    double offsetAngle = Math.PI / 12; // Offset angle for the attacks, adjust as needed
 
-                for (int i = -2; i <= 2; i++) {
-                    double attackAngle = directionAngle + i * offsetAngle;
-                    double attackDirectionX = Math.cos(attackAngle);
-                    double attackDirectionY = Math.sin(attackAngle);
+                    for (int i = -2; i <= 2; i++) {
+                        double attackAngle = directionAngle + i * offsetAngle;
+                        double attackDirectionX = Math.cos(attackAngle);
+                        double attackDirectionY = Math.sin(attackAngle);
 
-                    attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
-                }
+                        attackList.add(new Attack(getContext(), player, attackDirectionX, attackDirectionY, groupID));
+                    }
 
 
-                attackCreationTime = System.currentTimeMillis();
-                groupIDToRemove = groupID;
-                groupID++;
-                numberOfAttacksToCheck--;
+                    attackCreationTime = System.currentTimeMillis();
+                    groupIDToRemove = groupID;
+                    groupID++;
+                    numberOfAttacksToCheck--;
                 }
 
 
             }
-            /* for (Enemy enemy : enemyList) {
+            for (Enemy enemy : enemyList) {
                 enemy.update();
-            } */
+            }
 
-            for (NormalEnemy enemy : normalEnemyList) {
+            /*for (NormalEnemy enemy : normalEnemyList) {
                 enemy.update();
             }
 
@@ -430,7 +450,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
 
             for (SmallEnemy enemy : smallEnemyList) {
                 enemy.update();
-            }
+            }*/
 
             for (Attack attack : attackList) {
                 attack.update();
@@ -441,100 +461,37 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
             //Log.d("counter", String.valueOf(attackUpdateCounter));
             //Log.d("attacks creation", String.valueOf(timeSinceAttackCreation));
 
-                Iterator<NormalEnemy> iteratorNormalEnemy = normalEnemyList.iterator();
-                while (iteratorNormalEnemy.hasNext()) {
-                    Circle normalEnemy = iteratorNormalEnemy.next();
-                    if (Circle.isColliding(normalEnemy, player)) {
-                        iteratorNormalEnemy.remove();
-                        player.setHealthPoints(player.getHealthPoints() - 1);
-                        continue;
-                    }
-
-                    if (attackList.size() > 12) {
-                        attackList.clear();
-                    }
-
-                    Iterator<Attack> iteratorNormalAttack = attackList.iterator();
-                    while (iteratorNormalAttack.hasNext()) {
-                        Attack attack = iteratorNormalAttack.next();
-                        long currentTime = System.currentTimeMillis();
-                        long timeSinceAttackCreation = currentTime - attackCreationTime;
-
-                        // remove
-                        if (Circle.isColliding(attack, normalEnemy)) {
-                            iteratorNormalAttack.remove();
-                            iteratorNormalEnemy.remove();
-                            killCounter++;
-                            break;
-                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                            iteratorNormalAttack.remove();
-                        }
-                    }
-
-                Iterator<SmallEnemy> iteratorSmallEnemy = smallEnemyList.iterator();
-                while (iteratorSmallEnemy.hasNext()) {
-                    Circle smallEnemy = iteratorSmallEnemy.next();
-                    if (Circle.isColliding(smallEnemy, player)) {
-                        iteratorSmallEnemy.remove();
-                        player.setHealthPoints(player.getHealthPoints() - 1);
-                        continue;
-                    }
-
-                    if (attackList.size() > 12) {
-                        attackList.clear();
-                    }
-
-                    Iterator<Attack> iteratorSmallAttack = attackList.iterator();
-                    while (iteratorSmallAttack.hasNext()) {
-                        Attack attack = iteratorSmallAttack.next();
-                        long currentTime = System.currentTimeMillis();
-                        long timeSinceAttackCreation = currentTime - attackCreationTime;
-
-                        // remove
-                        if (Circle.isColliding(attack, smallEnemy)) {
-                            iteratorSmallAttack.remove();
-                            iteratorSmallEnemy.remove();
-                            killCounter++;
-                            break;
-                        } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                            iteratorSmallAttack.remove();
-                        }
-                    }
+            Iterator<Enemy> iteratorEnemy = enemyList.iterator();
+            while (iteratorEnemy.hasNext()) {
+                Circle enemy = iteratorEnemy.next();
+                if (Circle.isColliding(enemy, player)) {
+                    iteratorEnemy.remove();
+                    player.setHealthPoints(player.getHealthPoints() - 1);
+                    continue;
                 }
 
-                    Iterator<BigEnemy> iteratorBigEnemy = bigEnemyList.iterator();
-                    while (iteratorBigEnemy.hasNext()) {
-                        Circle BigEnemy = iteratorBigEnemy.next();
-                        if (Circle.isColliding(BigEnemy, player)) {
-                            iteratorBigEnemy.remove();
-                            player.setHealthPoints(player.getHealthPoints() - 1);
-                            continue;
-                        }
+                if (attackList.size() > 12) {
+                    attackList.clear();
+                }
 
-                        if (attackList.size() > 12) {
-                            attackList.clear();
-                        }
+                Iterator<Attack> iteratorAttack = attackList.iterator();
+                while (iteratorAttack.hasNext()) {
+                    Attack attack = iteratorAttack.next();
+                    long currentTime = System.currentTimeMillis();
+                    long timeSinceAttackCreation = currentTime - attackCreationTime;
 
-                        Iterator<Attack> iteratorBigAttack = attackList.iterator();
-                        while (iteratorBigAttack.hasNext()) {
-                            Attack attack = iteratorBigAttack.next();
-                            long currentTime = System.currentTimeMillis();
-                            long timeSinceAttackCreation = currentTime - attackCreationTime;
-
-                            // remove
-                            if (Circle.isColliding(attack, BigEnemy)) {
-                                iteratorBigAttack.remove();
-                                iteratorBigEnemy.remove();
-                                killCounter++;
-                                break;
-                            } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
-                                iteratorBigAttack.remove();
-                            }
-                        }
+                    // remove
+                    if (Circle.isColliding(attack, enemy)) {
+                        iteratorAttack.remove();
+                        iteratorEnemy.remove();
+                        killCounter++;
+                        break;
+                    } else if ((attack.getGroupId() == groupIDToRemove) && (timeSinceAttackCreation > classTimeToShoot)) {
+                        iteratorAttack.remove();
                     }
-
-                gameDisplay.update();
+                }
             }
+            gameDisplay.update();
         }
     }
 
@@ -600,22 +557,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         };
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
-
-//    //this method will scooch the player back into its room boundaries so they can keep playing and not get stuck
-//    private void scooch(Player player){
-//        if(player.getPositionX() <= player.getCurrRoom().getLeft()){ //player hit left barrier
-//            player.scoochX(5);
-//        }else if(player.getPositionX() >= player.getCurrRoom().getRight()){ //player hit right barrier
-//            player.scoochX(-5);
-//        }
-//        if(player.getPositionY() <= player.getCurrRoom().getBottom()){ //player hit bottom barrier
-//            player.scoochY(5);
-//        }else if(player.getPositionY() >= player.getCurrRoom().getTop()){ //player hit top barrier
-//            player.scoochY(-5);
-//        }
-//    }
-
-
 
         private void exitGameGetRequest() {
             Log.d("USERID", String.valueOf(User.id));
@@ -733,5 +674,34 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Adding request to request queue
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
+
+    public void generateEnemiesForRoom(Room room, int numEnemies, List<Enemy> enemyList) {
+        for (int i = 0; i < numEnemies; i++) {
+            if (room.isStart()) {
+                continue;
+            }
+            // Generate a random position for the enemy within the room.
+            // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
+            double enemyX = room.getX() + Math.random() * room.getxLen();
+            double enemyY = room.getY() + Math.random() * room.getyLen();
+
+            int enemyType = random.nextInt(3);
+
+            switch (enemyType) {
+                case 0:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.orange), 50));
+                    break;
+                case 1:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.green), 30));
+                    break;
+                case 2:
+                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, ContextCompat.getColor(context, R.color.yellow), 20));
+                    break;
+            }
+        }
     }
+
+}
+
+
 

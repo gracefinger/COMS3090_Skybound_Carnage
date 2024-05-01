@@ -1,4 +1,4 @@
-package com.example.androidexample.gameobject;
+/*package com.example.androidexample.gameobject;
 
 import android.content.Context;
 
@@ -7,7 +7,7 @@ import androidx.core.content.ContextCompat;
 import com.example.androidexample.GameLoop;
 import com.example.androidexample.R;
 
-public class BigEnemy extends Circle{
+public class BigEnemy extends Enemy{
     private static final double SPAWNS_PER_MINUTE = 20;
     private static final double SPAWNS_PER_SECOND = SPAWNS_PER_MINUTE / 60.0;
     private static final double UPDATES_PER_SPAWN = GameLoop.MAX_UPS/SPAWNS_PER_SECOND;
@@ -59,3 +59,4 @@ public class BigEnemy extends Circle{
         positionY += velocityY* .5;
     }
 }
+*/

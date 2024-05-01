@@ -13,13 +13,15 @@ public class Enemy extends Circle{
     private static final double UPDATES_PER_SPAWN = GameLoop.MAX_UPS/SPAWNS_PER_SECOND;
     private static double updatesUntilNextSpawn = UPDATES_PER_SPAWN;
     private final Player player;
+    private int color;
 
     private static final double SPEED_PIXELS_PER_SECOND = 20.0;
     private static final double MAX_SPEED = SPEED_PIXELS_PER_SECOND / GameLoop.MAX_UPS;
 
-    public Enemy(double positionX, double positionY, Context context, Player player, double radius) {
-        super(positionX, positionY, context, ContextCompat.getColor(context, R.color.orange), radius);
+    public Enemy(double positionX, double positionY, Context context, Player player, int color, double radius) {
+        super(positionX, positionY, context, color, radius);
         this.player = player;
+        //ContextCompat.getColor(context, R.color.orange), was passed in super constructor originally
     }
 
     public Enemy(Context context, Player player) {
