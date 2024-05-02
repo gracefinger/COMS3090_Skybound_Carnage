@@ -5,6 +5,8 @@ import onetomany.Chat.Lobby;
 import onetomany.Chat.LobbyRepository;
 import onetomany.Stats.Stats;
 import onetomany.Stats.StatsRepository;
+import onetomany.Saves.Save;
+import onetomany.Saves.SaveRepository;
 import onetomany.Accounts.Account;
 import onetomany.Accounts.AccountRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,8 @@ public class PlayerController {
     @Autowired
     PlayerRepository PlayerRepository;
     @Autowired
+    SaveRepository SaveRepository;
+    @Autowired
     AccountRepository AccountRepository;
     @Autowired
     StatsRepository StatsRepository;
@@ -29,7 +33,7 @@ public class PlayerController {
     private String failure = "{\"message\":\"failure\"}";
 
     @GetMapping(path = "/Players")
-    public List<Player> getAllPlayers(){
+    List<Player> getAllPlayers(){
         return PlayerRepository.findAll();
     }
 
@@ -60,7 +64,7 @@ public class PlayerController {
     }
 
     @PostMapping(path = "/Players")
-    public String createPlayer(Player Player){
+    String createPlayer(Player Player){
         if (Player == null)
             return failure;
         PlayerRepository.save(Player);
@@ -73,15 +77,19 @@ public class PlayerController {
         Player.setAccount(AccountRepository.findById(id));
         PlayerRepository.save(Player);
         Stats stats = new Stats();
+        Save saves = new Save();
+        saves.setPlayer(PlayerRepository.findById(Player.getId()));
         stats.setPlayer(PlayerRepository.findById(Player.getId()));
+        SaveRepository.save(saves);
         StatsRepository.save(stats);
+        Player.setSave(SaveRepository.findById(saves.getId()));
         Player.setStats(StatsRepository.findById(stats.getId()));
         PlayerRepository.save(Player);
         return String.valueOf(Player.getId());
     }
 
     @PutMapping("/Players/{id}")
-    public Player updatePlayer(@PathVariable int id, @RequestBody Player request){
+    Player updatePlayer(@PathVariable int id, @RequestBody Player request){
         Player Player = PlayerRepository.findById(id);
         if(Player == null)
             return null;
@@ -109,3 +117,4 @@ public class PlayerController {
     }
 
 }
+
