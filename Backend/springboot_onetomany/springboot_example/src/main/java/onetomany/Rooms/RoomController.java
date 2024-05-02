@@ -1,6 +1,6 @@
 package onetomany.Rooms;
 
-//import onetomany.Saves.*;
+import onetomany.Saves.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +19,7 @@ public class RoomController {
     @GetMapping(path = "/floor/generate")
     ArrayList<Room> floorGen() {
         Random rand = new Random();
-//        Save save = new Save();
+        Save save = new Save();
         floorHalls.clear();
         criticalPath.clear();
         // Set amount of rooms on this floor between 7 and 15
@@ -29,7 +29,7 @@ public class RoomController {
         criticalPath.add(0);
         for(int i = 1; i <= floor.length - 1; i++){
             int s = i;
-            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0, false,false);
+            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (Math.abs(rand.nextInt(20) + 10)), (Math.abs(rand.nextInt(20) + 10)), true, 0, false,false);
             for(int j = i - 1; j >= 0; j--){
                 floor[i].setnumRoom(s);
                 // Coordinate stats of new room
@@ -304,24 +304,10 @@ public class RoomController {
             floorHalls.add(floor[i]);
         }
         CriticalPath(0);
-        System.out.println(criticalPath);
         criticalDelete();
         return floorHalls;
     }
     public void CriticalPath(int r1){
-//        for (Room r2 : floorHalls) {
-//            if (!r2.isRoom() && (r2.getR1() == r1 || r2.getR2() == r1)) {
-//                if (criticalPath.contains(r2.getR1()) && criticalPath.contains(r2.getR2())) {
-//                    break;}
-//                    if (criticalPath.contains(r2.getR1())) {
-//                        criticalPath.add(r2.getR2());
-//                        CriticalPath(r2.getR2());
-//                    } else {
-//                        criticalPath.add(r2.getR1());
-//                        CriticalPath(r2.getR1());
-//                    }
-//            }
-//            }
         for (Room r2 : floorHalls) {
             if (!r2.isRoom() && (r2.getR1() == r1 || r2.getR2() == r1)) {
                 if (criticalPath.contains(r2.getR1()) && criticalPath.contains(r2.getR2())) {
@@ -352,5 +338,3 @@ public class RoomController {
             }
         }
     }
-
-
