@@ -170,7 +170,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         //GENERATE ROOMS
         //generateRoomsRequest(); //not working yet - backend stuff
 
-
         rooms.add(new Room(410, 100, 300, 200, false, 0, false, false, context, player)); //hall
         rooms.add(new Room(710, 10, 400, 500, true, 1, false, true, context, player)); // exit
         rooms.add(new Room(10, 10, 400, 400, true, 1, true, false, context, player)); //start
