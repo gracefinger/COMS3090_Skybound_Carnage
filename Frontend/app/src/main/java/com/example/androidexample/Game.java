@@ -156,9 +156,9 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         ((Activity) getContext()).getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         gameDisplay = new GameDisplay(displayMetrics.widthPixels, displayMetrics.heightPixels, player);
 
-        userClassGlobal = 3;
+        //userClassGlobal = 3;
         //Setting milliseconds as 1500
-        userClassGlobal = 2;
+        //userClassGlobal = 2;
         if (userClassGlobal == 1) { //ranged
             classTimeToShoot = 1500;
         } else if (userClassGlobal == 2) { //magic
@@ -502,6 +502,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 userFloor++;
                 rooms.clear();
                 //generateRoomsRequest();
+                //allEnemiesGenerated = false;
 
                 //////////DELETE LATER//////////////////////////////////////////////////////////////
                 if (userFloor == 2) {
@@ -570,7 +571,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                 JSONObject jsonObject = response.getJSONObject(i);
                                 Log.d("JSON Object", jsonObject.toString());
                                 /*Extract values from JSON and create Room object*/
-                                int id = jsonObject.getInt("id");
                                 int x = 20 * jsonObject.getInt("x");
                                 int y = 20 * jsonObject.getInt("y");
                                 int xLen = 20 * jsonObject.getInt("xLen");
@@ -579,9 +579,26 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                                 boolean isStart = jsonObject.getBoolean("start");
                                 boolean isRoom = jsonObject.getBoolean("room");
                                 boolean isExit = jsonObject.getBoolean("exit");
-                                rooms.add(new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player));
+                                Room room = new Room(x, y, xLen, yLen, isRoom, hallCount, isStart, isExit, context, player);
+                                rooms.add(room);
                                 Log.d("parsed in x value data", String.valueOf((int)rooms.get(i).getPositionX()));
+
+//                                if(room.isStart()){
+//                                    player.setCurrRoom(room);
+//
+//                                    int centerX = room.getX() + (room.getxLen() / 2);
+//                                    int centerY = room.getY() + (room.getyLen() / 2);
+//
+//                                    offsetRoomX = 1000 - centerX;
+//                                    offsetRoomY = 500 - centerY;
+//                                }else if (room.isExit()){
+//                                    exitRoom = room;
+//                                }
                             }
+//                            for(Room room:rooms){
+//                                room.setX(offsetRoomX);
+//                                room.setY(offsetRoomY);
+//                            }
                         } catch (JSONException e) {
                             e.printStackTrace();
                             Log.d("JSONException", e.toString());
@@ -591,7 +608,7 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Generate Rooms onError", error.toString());
+                        Log.d("Generate Rooms onError", error.toString());
                     }
                 }
         ) {
@@ -730,28 +747,28 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         // Adding request to request queue
         VolleySingleton.getInstance(context).addToRequestQueue(request);
     }
+
     public void generateEnemiesForRoom(Room room, int numEnemies, List<Enemy> enemyList) {
         for (int i = 0; i < numEnemies; i++) {
-            if (room.isStart()) {
-                continue;
-            }
-            // Generate a random position for the enemy within the room.
-            // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
-            double enemyX = room.getX() + Math.random() * room.getxLen();
-            double enemyY = room.getY() + Math.random() * room.getyLen();
+            if (!room.isStart()) {
+                // Generate a random position for the enemy within the room.
+                // This assumes that the Room class has getX(), getY(), getWidth(), and getHeight() methods.
+                double enemyX = room.getX() + Math.random() * room.getxLen();
+                double enemyY = room.getY() + Math.random() * room.getyLen();
 
-            int enemyType = random.nextInt(3);
+                int enemyType = random.nextInt(3);
 
-            switch (enemyType) {
-                case 0:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 30, R.color.orange, 100, 3));
-                    break;
-                case 1:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 20, R.color.yellow, 60, 5));
-                    break;
-                case 2:
-                    enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 50, R.color.green, 160, 10));
-                    break;
+                switch (enemyType) {
+                    case 0:
+                        enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 30, R.color.orange, 100, 3));
+                        break;
+                    case 1:
+                        enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 20, R.color.yellow, 60, 5));
+                        break;
+                    case 2:
+                        enemyList.add(new Enemy(enemyX, enemyY, getContext(), player, 50, R.color.green, 160, 10));
+                        break;
+                }
             }
 
         }
