@@ -1,5 +1,7 @@
 package onetomany.Rooms;
 
+import onetomany.Saves.Save;
+
 import javax.persistence.*;
 
 @Entity
@@ -8,6 +10,9 @@ public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @ManyToOne
+    @JoinColumn(name = "save_id")
+    private Save save;
     private int x;
     private int y;
     private int xLen;
@@ -56,19 +61,19 @@ public class Room {
     }
 
     public int getyLen() {
-        return yLen;
+        return Math.abs(yLen);
     }
 
     public void setyLen(int yLen) {
-        this.yLen = yLen;
+        this.yLen = Math.abs(yLen);
     }
 
     public int getxLen() {
-        return xLen;
+        return Math.abs(xLen);
     }
 
     public void setxLen(int xLen) {
-        this.xLen = xLen;
+        this.xLen = Math.abs(xLen);
     }
 
     public int getY() {

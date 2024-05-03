@@ -15,6 +15,7 @@ public class RoomController {
     RoomRepository RoomRepository;
     ArrayList<Integer> criticalPath = new ArrayList<>();
     ArrayList<Room> floorHalls = new ArrayList<>();
+
     @GetMapping(path = "/floor/generate")
     ArrayList<Room> floorGen() {
         Random rand = new Random();
@@ -33,15 +34,15 @@ public class RoomController {
                 floor[i].setnumRoom(s);
                 // Coordinate stats of new room
                 int xStart1 = floor[i].getX();
-                int xEnd1 = floor[i].getX() + Math.abs(floor[i].getxLen());
+                int xEnd1 = floor[i].getX() + floor[i].getxLen();
                 int yStart1 = floor[i].getY();
-                int yEnd1 = floor[i].getY() + Math.abs(floor[i].getyLen());
+                int yEnd1 = floor[i].getY() + floor[i].getyLen();
 
                 // Coordinate stats of existing room
                 int xStart2 = floor[j].getX();
-                int xEnd2 = floor[j].getX() + Math.abs(floor[j].getxLen());
+                int xEnd2 = floor[j].getX() + floor[j].getxLen();
                 int yStart2 = floor[j].getY();
-                int yEnd2 = floor[j].getY() + Math.abs(floor[j].getyLen());
+                int yEnd2 = floor[j].getY() + floor[j].getyLen();
 
                 // Checking for overlap using the start and endpoints of each line that makes up the edges of rooms
                 if(((xStart1 <= xStart2 && xStart2 <= xEnd1) || (xStart1 <= xEnd2 && xEnd2 <= xEnd1)) && ((yStart1 <= yStart2 && yStart2 <= yEnd1) || (yStart1 <= yEnd2 && yEnd2 <= yEnd1))){
@@ -51,9 +52,6 @@ public class RoomController {
                 }
             }
         }
-        //Creates the start room at random
-        int startRoomIndex = rand.nextInt(floor.length-1 )+1 ;
-        floor[startRoomIndex].setStart(true);
         
         //"Simple" hallways (Straight Lines)
         //Go through the floors and check for x and y variable neighbors
@@ -64,16 +62,16 @@ public class RoomController {
 
                 //coordinate stats of room 1
                 int xStart1 = floor[i].getX();
-                int xEnd1 = floor[i].getX() + Math.abs(floor[i].getxLen());
+                int xEnd1 = floor[i].getX() + floor[i].getxLen();
                 int yStart1 = floor[i].getY();
-                int yEnd1 = floor[i].getY() + Math.abs(floor[i].getyLen());
+                int yEnd1 = floor[i].getY() + floor[i].getyLen();
                 int room1 = floor[i].getnumRoom();
 
                 //coordinate stats of room 2
                 int xStart2 = floor[j].getX();
-                int xEnd2 = floor[j].getX() + Math.abs(floor[j].getxLen());
+                int xEnd2 = floor[j].getX() + floor[j].getxLen();
                 int yStart2 = floor[j].getY();
-                int yEnd2 = floor[j].getY() + Math.abs(floor[j].getyLen());
+                int yEnd2 = floor[j].getY() + floor[j].getyLen();
                 int room2 = floor[j].getnumRoom();
 
                 //Check for overlapping X
@@ -82,28 +80,28 @@ public class RoomController {
                     Room stop;
 
                     int hallX = Math.max(xStart1, xStart2) + 1;
-                    int hallXLen = Math.abs(Math.min(xEnd1, xEnd2) - 1 - hallX);
+                    int hallXLen = Math.min(xEnd1, xEnd2) - 1 - hallX;
 
                     //Start with the smaller of the two rooms on the X axis
                     if((xEnd1 - xStart1) < (xEnd2 - xStart2)){ start = floor[i]; stop = floor[j];}
                     else{start = floor[j]; stop = floor[i];}
 
                     //Prime the X values
-                    Room hall = new Room( hallX, 0, Math.abs(hallXLen), 0, false, 0, false,false);
+                    Room hall = new Room( hallX, 0, hallXLen, 0, false, 0, false,false);
 
                     int y = 0;
                     int yLen = 0;
                     if(start.getY() < stop.getY()){
                         y = start.getY() + start.getyLen();
-                        yLen = Math.abs(stop.getY() - start.getY() - start.getyLen());
+                        yLen = stop.getY() - start.getY() - start.getyLen();
                     }
                     if(start.getY() > stop.getY()){
                         y = stop.getY() + stop.getyLen();
-                        yLen = Math.abs(start.getY() - stop.getY() - stop.getyLen());
+                        yLen = start.getY() - stop.getY() - stop.getyLen();
                     }
 
                     hall.setY(y);
-                    hall.setyLen(Math.abs(yLen));
+                    hall.setyLen(yLen);
 
                     //Stop us from making very slim hallways
                     if(hallXLen >= 3) {
@@ -121,28 +119,28 @@ public class RoomController {
                     Room stop;
 
                     int hallY = Math.max(yStart1, yStart2) + 1;
-                    int hallYLen = Math.abs(Math.min(yEnd1, yEnd2) - 1 - hallY);
+                    int hallYLen = Math.min(yEnd1, yEnd2) - 1 - hallY;
 
                     //Start with the smaller of the two rooms on the Y axis
                     if((yEnd1 - yStart1) < (yEnd2 - yStart2)){ start = floor[i]; stop = floor[j];}
                     else{start = floor[j]; stop = floor[i];}
 
                     //Prime the Y values
-                    Room hall = new Room( 0, hallY, 0, Math.abs(hallYLen), false, 0, false,false);
+                    Room hall = new Room( 0, hallY, 0, hallYLen, false, 0, false,false);
 
                     int x = 0;
                     int xLen = 0;
                     if(start.getX() < stop.getX()){
-                        x = start.getX() + Math.abs(start.getxLen());
-                        xLen = Math.abs(stop.getX() - start.getX() - start.getxLen());
+                        x = start.getX() + start.getxLen();
+                        xLen = stop.getX() - start.getX() - start.getxLen();
                     }
                     if(start.getX() > stop.getX()){
-                        x = stop.getX() + Math.abs(stop.getxLen());
-                        xLen = Math.abs(start.getX() - stop.getX() - stop.getxLen());
+                        x = stop.getX() + stop.getxLen();
+                        xLen = start.getX() - stop.getX() - stop.getxLen();
                     }
 
                     hall.setX(x);
-                    hall.setxLen(Math.abs(xLen));
+                    hall.setxLen(xLen);
 
                 //Stop us from making very slim hallways
                     if(hallYLen >= 3) {
@@ -199,22 +197,22 @@ public class RoomController {
                 if(floor[i].getX() < HallEnd.getX() && floor[i].getY() < HallEnd.getY()){
 
                     //Generate the hall on the x-axis
-                    HallXx = floor[i].getX() + Math.abs(floor[i].getxLen());
-                    HallXxLen = Math.abs((HallEnd.getX() + HallEnd.getxLen() - 1) - HallXx);
+                    HallXx = floor[i].getX() + floor[i].getxLen();
+                    HallXxLen = (HallEnd.getX() + HallEnd.getxLen() - 1) - HallXx;
 
                     HallXy = floor[i].getY() + 1;
-                    HallXyLen = Math.abs(floor[i].getyLen() - 2);
+                    HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXy, Math.abs(HallXxLen), Math.abs(HallXyLen), false, 0,false,false);
+                    HallX = new Room(HallXx, HallXy, HallXxLen, HallXyLen, false, 0,false,false);
 
                     //Generate the hall on the y-axis
                     HallYx = HallEnd.getX() + 1;
-                    HallYxLen = Math.abs(HallEnd.getxLen() - 2);
+                    HallYxLen = HallEnd.getxLen() - 2;
 
                     HallYy = floor[i].getY() + 1;
-                    HallYyLen = Math.abs(HallEnd.getY() - HallYy);
+                    HallYyLen = HallEnd.getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYy, Math.abs(HallYxLen),Math.abs(HallYyLen), false, 0,false, false);
+                    HallY = new Room(HallYx, HallYy, HallYxLen,HallYyLen, false, 0,false, false);
                 }
 
 //Quadrant 2 where the second room is -x and +y from initial room
@@ -222,21 +220,21 @@ public class RoomController {
 
                     //Generate the hall on the x-axis
                     HallXx = HallEnd.getX() + 1;
-                    HallXxLen = Math.abs(floor[i].getX() - HallXx);
+                    HallXxLen = floor[i].getX() - HallXx;
 
                     HallXy = floor[i].getY() + 1;
-                    HallXyLen = Math.abs(floor[i].getyLen() - 2);
+                    HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXy, Math.abs(HallXxLen),Math.abs(HallXyLen), false, 0, false, false);
+                    HallX = new Room(HallXx, HallXy, HallXxLen,HallXyLen, false, 0, false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = HallEnd.getX() + 1;
-                    HallYxLen = Math.abs(HallEnd.getxLen() - 2);
+                    HallYxLen = HallEnd.getxLen() - 2;
 
                     HallYy = floor[i].getY() + 1;
-                    HallYyLen = Math.abs(HallEnd.getY() - HallYy);
+                    HallYyLen = HallEnd.getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYy, Math.abs(HallYxLen),Math.abs(HallYyLen), false, 0,false, false);
+                    HallY = new Room(HallYx, HallYy, HallYxLen,HallYyLen, false, 0,false, false);
                 }
 
 
@@ -244,22 +242,22 @@ public class RoomController {
                 if(floor[i].getX() > HallEnd.getX() && floor[i].getY() > HallEnd.getY()){
 
                     //Generate the hall on the x-axis
-                    HallXx = HallEnd.getX() + Math.abs(HallEnd.getxLen());
+                    HallXx = HallEnd.getX() + HallEnd.getxLen();
                     HallXxLen = Math.abs(floor[i].getX() - HallXx);
 
                     HallXy = HallEnd.getY() + 1;
-                    HallXyLen = Math.abs(floor[i].getyLen() - 2);
+                    HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx,  HallXy, Math.abs(HallXxLen),Math.abs(HallXyLen), false, 0, false, false);
+                    HallX = new Room(HallXx,  HallXy, HallXxLen,HallXyLen, false, 0, false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = floor[i].getX() + 1;
-                    HallYxLen = Math.abs(floor[i].getxLen() - 2);
+                    HallYxLen = floor[i].getxLen() - 2;
 
                     HallYy = HallEnd.getY() + 1;
-                    HallYyLen = Math.abs(floor[i].getY() - HallYy);
+                    HallYyLen = floor[i].getY() - HallYy;
 
-                    HallY = new Room(HallYx, HallYy, Math.abs(HallYxLen),Math.abs(HallYyLen), false, 0, false, false);
+                    HallY = new Room(HallYx, HallYy, HallYxLen,HallYyLen, false, 0, false, false);
                 }
 
 //Quadrant 4 where the second room is +x and -y from initial room
@@ -267,21 +265,21 @@ public class RoomController {
 
                     //Generate the hall on the x-axis
                     HallXx = floor[i].getX() + 1;
-                    HallXxLen = Math.abs(HallXx - HallEnd.getX());
+                    HallXxLen = HallXx - HallEnd.getX();
 
                     HallXy = HallEnd.getY() + 1;
-                    HallXyLen = Math.abs(floor[i].getyLen() - 2);
+                    HallXyLen = floor[i].getyLen() - 2;
 
-                    HallX = new Room(HallXx, HallXy,Math.abs(HallXxLen), Math.abs(HallXyLen), false, 0, false, false);
+                    HallX = new Room(HallXx, HallXy,HallXxLen, HallXyLen, false, 0, false, false);
 
                     //Generate the hall on the y-axis
                     HallYx = floor[i].getX() + 1;
-                    HallYxLen = Math.abs(floor[i].getxLen() - 2);
+                    HallYxLen = floor[i].getxLen() - 2;
 
                     HallYy = HallEnd.getY() + 1;
-                    HallYyLen = Math.abs(floor[i].getY() - HallYy);
+                    HallYyLen = floor[i].getY() - HallYy;
 
-                    HallY = new Room(HallYx,  HallYy, Math.abs(HallYxLen),Math.abs(HallYyLen), false, 0, false, false);
+                    HallY = new Room(HallYx,  HallYy, HallYxLen,HallYyLen, false, 0, false, false);
                 }
 
 
@@ -305,6 +303,8 @@ public class RoomController {
         }
         CriticalPath(0);
         criticalDelete();
+        int startRoomIndex = rand.nextInt(floor.length-1 )+1 ;
+        floor[startRoomIndex].setStart(true);
         return floorHalls;
     }
     public void CriticalPath(int r1){
@@ -337,4 +337,5 @@ public class RoomController {
                 floorGen();
             }
         }
+
     }
