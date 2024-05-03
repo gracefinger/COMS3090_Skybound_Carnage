@@ -45,7 +45,7 @@ public class PlayerController {
         for(Player player : PList){
             if(player.getAccount().getId() == id){
                 if(player.getActive()){
-                    String PInfo = player.getStats().getLevel() + ";" + player.getStats().getKills() + ";" + player.getStats().getFloor() + ";" + player.getId() + ";";
+                    String PInfo = player.getStats().getLevel() + ";" + player.getStats().getKills() + ";" + player.getStats().getFloor() + ";" + player.getId() + ";" + player.getShape() + ";";
                     PlayersList.add(PInfo);
                 }
             }

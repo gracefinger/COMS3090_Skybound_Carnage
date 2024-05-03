@@ -47,8 +47,8 @@ public class Player extends Circle {
 
     private String userColor;
     private double exp;
-    private int level;
-    private int floor;
+    private int level = 1;
+    private int floor = 1;
     private double damage;
 
     int i = 0;
