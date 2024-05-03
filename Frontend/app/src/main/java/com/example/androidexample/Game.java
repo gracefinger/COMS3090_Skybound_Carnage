@@ -170,11 +170,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         //GENERATE ROOMS
         //generateRoomsRequest(); //not working yet - backend stuff
 
-        //TEST 1
-//        rooms.add(new Room(210, 100, 90, 50, false, 0, false, false, context, player)); //hall
-//        rooms.add(new Room(300, 75, 100, 100, true, 1, false, true, context, player)); // exit
-//        rooms.add(new Room(10, 10, 200, 200, true, 1, true, false, context, player)); //start
-
         rooms.add(new Room(410, 100, 300, 200, false, 0, false, false, context, player)); //hall
         rooms.add(new Room(710, 10, 400, 500, true, 1, false, true, context, player)); // exit
         rooms.add(new Room(10, 10, 400, 400, true, 1, true, false, context, player)); //start
@@ -283,22 +278,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
         if (isPaused) {
             Pause.draw(canvas);
             exitButton.draw(canvas);
-        }
-
-        /*for (NormalEnemy enemy : normalEnemyList) {
-            enemy.draw(canvas, gameDisplay);
-        }
-
-        for (SmallEnemy enemy : smallEnemyList) {
-            enemy.draw(canvas, gameDisplay);
-        }
-
-        for (BigEnemy enemy : bigEnemyList) {
-            enemy.draw(canvas, gameDisplay);
-        }
-
-        for (Enemy enemy : enemyList) {
-            enemy.draw(canvas, gameDisplay);
         }
 
         /*for (int i = 0; i < enemyList.size(); i++) {
@@ -433,19 +412,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                 }
             }
 
-
-            /*for (NormalEnemy enemy : normalEnemyList) {
-                enemy.update();
-            }
-
-            for (BigEnemy enemy : bigEnemyList) {
-                enemy.update();
-            }
-
-            for (SmallEnemy enemy : smallEnemyList) {
-                enemy.update();
-            }*/
-
             for (Attack attack : attackList) {
                 attack.update();
             }
@@ -494,7 +460,6 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     iteratorAttack.remove();
                 }
             }
-            gameDisplay.update();
 
             if (player.getCurrRoom().equals(exitRoom)) {
                 userFloor++;
@@ -518,6 +483,17 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     rooms.add(new Room(0, 0, 500, 500, true, 2, false, false, context, player));//room 1
                     rooms.add(new Room(100, 800, 300, 400, true, 2, false, false, context, player));//room 2
                     rooms.add(new Room(800, 100, 400, 300, true, 1, true, false, context, player));//start
+                    allEnemiesGenerated = false;
+                }else if(userFloor == 4){
+                    rooms.add(new Room(0, 0, 600, 600, true, 1, true, false, context, player));//start
+                    rooms.add(new Room(1200, 0, 600, 600, true, 2, false, false, context, player));//R1
+                    rooms.add(new Room(1200, 1200, 600, 600, true, 2, false, false, context, player));//R2
+                    rooms.add(new Room(2400, 1200, 600, 600, true, 2, false, false, context, player));//R3
+                    rooms.add(new Room(2400, 2400, 600, 600, true, 1, false, true, context, player));//exit
+                    rooms.add(new Room(600, 200, 600, 200, false, 0, false, false, context, player));//H1
+                    rooms.add(new Room(1400, 600, 200, 600, false, 0, false, false, context, player));//H2
+                    rooms.add(new Room(1800, 1400, 600, 200, false, 0, false, false, context, player));//H3
+                    rooms.add(new Room(2600, 1800, 200, 600, false, 0, false, false, context, player));//H4
                     allEnemiesGenerated = false;
                 } else {
                     rooms.add(new Room(410, 100, 300, 200, false, 0, false, false, context, player)); //hall
@@ -545,8 +521,8 @@ public class Game extends SurfaceView implements SurfaceHolder.Callback {
                     room.setX(offsetRoomX);
                     room.setY(offsetRoomY);
                 }
-
             }
+            gameDisplay.update();
         }
     }
 
