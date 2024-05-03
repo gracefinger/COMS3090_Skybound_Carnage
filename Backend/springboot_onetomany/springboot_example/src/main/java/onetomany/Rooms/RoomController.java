@@ -27,9 +27,9 @@ public class RoomController {
         //Room 0 should always be in the same to hold the exit
         floor[0] = new Room(-2, -2, 4, 4, true, 0, false,true);
         criticalPath.add(0);
-        for(int i = 1; i <= floor.length - 1; i++){
+            for(int i = 1; i <= floor.length - 1; i++){
             int s = i;
-            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (rand.nextInt(20) + 10), (rand.nextInt(20) + 10), true, 0, false,false);
+            floor[i] = new Room (rand.nextInt(380) - 200, rand.nextInt(380) - 200, (Math.abs(rand.nextInt(20) + 10)), (Math.abs(rand.nextInt(20) + 10)), true, 0, false,false);
             for(int j = i - 1; j >= 0; j--){
                 floor[i].setnumRoom(s);
                 // Coordinate stats of new room
